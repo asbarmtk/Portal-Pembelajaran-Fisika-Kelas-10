@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Fisika Kelas X | SMAS Buq'atun Mubarakah - PP Darul Aman</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- KaTeX for accurate Physics & Math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#064e3b',
+            emeraldMid: '#065f46',
+            emeraldLight: '#047857',
+            goldWarm: '#d97706',
+            goldSoft: '#fef3c7',
+            creamBg: '#f8fafc',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .islamic-pattern {
+      background-color: #064e3b;
+      background-image: radial-gradient(rgba(217, 119, 6, 0.16) 1.5px, transparent 1.5px),
+                        radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, #064e3b 1.5px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #047857; border-radius: 999px; }
+    .fade-in { animation: fadeIn 0.3s ease-in-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #preview-print-area, #preview-print-area * { visibility: visible; }
+      #preview-print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 20px;
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+      }
+      .no-print { display: none !important; }
+    }
+    .katex { font-size: 1.05em; }
+  </style>
+</head>
+<body class="bg-creamBg text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[110] flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- ==================== 1. HALAMAN LOGIN (MODE SANTRI & MODE GURU) ==================== -->
+  <div id="login-screen" class="fixed inset-0 z-50 islamic-pattern flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-5 border border-amber-500/30 fade-in">
+      <!-- Sisi Kiri -->
+      <div class="md:col-span-2 bg-gradient-to-br from-emerald-950 via-emeraldDeep to-emerald-800 p-8 text-white flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -bottom-16 -right-16 w-48 h-48 rounded-full border-[12px] border-amber-400/10"></div>
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-semibold mb-5">
+            <i class="fa-solid fa-mosque"></i> Portal Sains Pesantren v2.0
+          </div>
+          <h1 class="text-2xl font-extrabold leading-tight tracking-tight">SMAS Buq'atun Mubarakah</h1>
+          <p class="text-emerald-200 text-sm font-medium mt-1">Pondok Pesantren Darul Aman</p>
+          <div class="h-1 w-16 bg-amber-500 rounded-full my-4"></div>
+          <p class="text-xs text-emerald-100/90 leading-relaxed">
+            Pembelajaran Fisika Kelas X (Fase E) — 40 Pertemuan Lengkap (Bab 1 Pengukuran, Bab 2 Usaha & Energi, Bab 3 Energi Terbarukan & Tak Terbarukan) dengan integrasi nilai kepesantrenan & KaTeX.
+          </p>
+        </div>
+        <div class="relative z-10 mt-8 pt-4 border-t border-emerald-700/60">
+          <p class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">Guru Pengampu</p>
+          <p class="text-sm font-bold text-white mt-0.5">Asbar, S.Pd., Gr.</p>
+          <p class="font-arabic text-base text-amber-200/90 mt-2">وَقُلْ رَبِّ زِدْنِي عِلْمًا</p>
+        </div>
+      </div>
+
+      <!-- Sisi Kanan: Tab Santri & Guru -->
+      <div class="md:col-span-3 p-8 sm:p-10 flex flex-col justify-center bg-white">
+        <div class="flex p-1 bg-slate-100 rounded-2xl mb-6">
+          <button type="button" id="tab-login-santri" onclick="switchLoginTab('santri')"
+            class="flex-1 py-2.5 rounded-xl text-sm font-bold bg-emeraldDeep text-white shadow-sm transition">
+            <i class="fa-solid fa-user-graduate mr-1.5"></i> Mode Santri
+          </button>
+          <button type="button" id="tab-login-guru" onclick="switchLoginTab('guru')"
+            class="flex-1 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:text-emeraldDeep transition">
+            <i class="fa-solid fa-chalkboard-user mr-1.5"></i> Mode Guru
+          </button>
+        </div>
+
+        <!-- Form Login Santri -->
+        <form id="login-form-santri" class="space-y-4">
+          <div>
+            <h2 class="text-xl font-bold text-emeraldDeep">Masuk Ruang Belajar Santri</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Akses perangkat 40 pertemuan, kuis TKA, tes sumatif, dan kumpul tugas.</p>
+          </div>
+          <div>
+            <label for="login-nama" class="block text-sm font-semibold text-slate-700 mb-1">Nama Lengkap Santri</label>
+            <input id="login-nama" type="text" required placeholder="Contoh: Muhammad Fauzan"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emeraldDeep focus:ring-2 focus:ring-emerald-200 outline-none text-sm" />
+          </div>
+          <div>
+            <label for="login-kelas" class="block text-sm font-semibold text-slate-700 mb-1">Kelas</label>
+            <select id="login-kelas" required
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emeraldDeep focus:ring-2 focus:ring-emerald-200 outline-none text-sm bg-white">
+              <option value="X-1 (Putra)">Kelas X-1 (Putra)</option>
+              <option value="X-2 (Putra)">Kelas X-2 (Putra)</option>
+              <option value="X-3 (Putri)">Kelas X-3 (Putri)</option>
+              <option value="X-4 (Putri)">Kelas X-4 (Putri)</option>
+            </select>
+          </div>
+          <div>
+            <label for="login-password" class="block text-sm font-semibold text-slate-700 mb-1">Password Santri</label>
+            <input id="login-password" type="password" required placeholder="Password demo: santri123"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emeraldDeep focus:ring-2 focus:ring-emerald-200 outline-none text-sm" />
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+            <i class="fa-solid fa-circle-info text-amber-600 mr-1"></i>
+            Demo Santri: password <code class="px-1.5 py-0.5 bg-amber-200/70 rounded font-bold">santri123</code> atau klik <strong>Masuk Cepat</strong>.
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <button type="submit" class="flex-1 bg-emeraldDeep hover:bg-emeraldMid text-white font-semibold py-3 px-5 rounded-xl shadow-lg transition">
+              <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Masuk sebagai Santri
+            </button>
+            <button type="button" id="btn-demo-login" class="sm:w-auto bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold py-3 px-4 rounded-xl transition text-sm">
+              Masuk Cepat
+            </button>
+          </div>
+        </form>
+
+        <!-- Form Login Guru -->
+        <form id="login-form-guru" class="space-y-4 hidden">
+          <div>
+            <h2 class="text-xl font-bold text-amber-700"><i class="fa-solid fa-shield-halved mr-1.5"></i> Akses Administrator Guru</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Hak akses penuh untuk mengedit & menghapus Promes, Modul Ajar, Bahan Ajar, LKPD, Nilai, dan Tugas.</p>
+          </div>
+          <div>
+            <label for="guru-nama" class="block text-sm font-semibold text-slate-700 mb-1">Nama Guru</label>
+            <input id="guru-nama" type="text" value="Asbar, S.Pd., Gr." required
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none text-sm" />
+          </div>
+          <div>
+            <label for="guru-password" class="block text-sm font-semibold text-slate-700 mb-1">Password Guru</label>
+            <input id="guru-password" type="password" required placeholder="Masukkan password guru"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none text-sm" />
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+            <i class="fa-solid fa-key text-emerald-700 mr-1"></i>
+            Gunakan password guru: <code class="px-1.5 py-0.5 bg-emerald-200/70 rounded font-bold">guru2025</code> atau <code class="px-1.5 py-0.5 bg-emerald-200/70 rounded font-bold">darulaman</code>.
+          </div>
+          <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-5 rounded-xl shadow-lg transition">
+            <i class="fa-solid fa-unlock-keyhole mr-1.5"></i> Aktifkan Mode Guru
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. MAIN APP SHELL ==================== -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col lg:flex-row">
+    
+    <!-- Mobile Header -->
+    <header class="lg:hidden sticky top-0 z-30 bg-emeraldDeep text-white px-4 py-3 flex items-center justify-between shadow-md">
+      <div class="flex items-center gap-3">
+        <button id="mobile-menu-btn" class="p-2 rounded-lg bg-emerald-800/80 hover:bg-emerald-700">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+        <div>
+          <h1 class="font-bold text-sm leading-none">Fisika Kelas X</h1>
+          <p class="text-[11px] text-amber-300 mt-0.5">SMAS Buq'atun Mubarakah</p>
+        </div>
+      </div>
+      <span id="mobile-user-badge" class="text-[11px] bg-emerald-800 px-2.5 py-1 rounded-full font-semibold truncate max-w-[130px]"></span>
+    </header>
+
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden"></div>
+
+    <!-- Sidebar Navigasi -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-emeraldDeep text-white flex flex-col justify-between transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-xl">
+      <div>
+        <div class="p-5 border-b border-emerald-800/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg text-emerald-950 font-bold text-xl">
+              <i class="fa-solid fa-atom"></i>
+            </div>
+            <div>
+              <h2 class="font-extrabold text-sm tracking-wide">DARUL AMAN</h2>
+              <p class="text-[11px] text-emerald-200 leading-tight">SMAS Buq'atun Mubarakah</p>
+            </div>
+          </div>
+          <button id="close-sidebar-btn" class="lg:hidden text-emerald-200 hover:text-white p-1">
+            <i class="fa-solid fa-xmark text-xl"></i>
+          </button>
+        </div>
+
+        <!-- Info User Aktif & Badge Mode Guru -->
+        <div class="px-5 py-4 bg-emerald-950/40 border-b border-emerald-800/60">
+          <div class="flex items-center gap-3">
+            <div id="nav-avatar" class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 font-bold">
+              <i class="fa-solid fa-user-graduate"></i>
+            </div>
+            <div class="overflow-hidden">
+              <p id="nav-student-name" class="text-sm font-bold text-white truncate">Santri</p>
+              <p id="nav-student-class" class="text-xs text-amber-300 font-medium">Kelas X-1</p>
+            </div>
+          </div>
+          <div id="teacher-mode-badge" class="hidden mt-3 px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/60 text-amber-300 text-[11px] font-bold flex items-center justify-between">
+            <span><i class="fa-solid fa-shield-halved mr-1"></i> Mode Guru Aktif</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          </div>
+        </div>
+
+        <nav class="p-3 space-y-1 overflow-y-auto max-h-[calc(100vh-280px)]">
+          <p class="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-emerald-400">Menu Utama</p>
+          <button data-page="beranda" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+            <i class="fa-solid fa-house w-5 text-center"></i> Beranda
+          </button>
+          <button data-page="perangkat" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+            <i class="fa-solid fa-book-open-reader w-5 text-center"></i> Perangkat Pembelajaran
+          </button>
+          <button data-page="kuis" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+            <i class="fa-solid fa-brain w-5 text-center"></i> Kuis Fisika (40 Pertemuan)
+          </button>
+          <button data-page="sumatif" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+            <i class="fa-solid fa-file-signature w-5 text-center"></i> Tes Sumatif
+          </button>
+          <p class="px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-emerald-400">Evaluasi & Tugas</p>
+          <button data-page="rekap" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+            <i class="fa-solid fa-chart-column w-5 text-center"></i> Rekap Nilai & Arsip
+          </button>
+          <button data-page="tugas" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+            <i class="fa-solid fa-cloud-arrow-up w-5 text-center"></i> Kumpul Tugas
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-emerald-800/80 bg-emerald-950/30 space-y-2">
+        <button id="btn-reset-data" onclick="confirmResetData()" class="hidden w-full py-2 px-3 rounded-xl bg-amber-600/90 hover:bg-amber-600 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-rotate-left"></i> Reset Data ke Awal
+        </button>
+        <div class="text-center pt-1">
+          <p class="text-[10px] text-emerald-300 uppercase tracking-wider">Guru Pengampu Fisika</p>
+          <p class="text-xs font-bold text-white">Asbar, S.Pd., Gr.</p>
+        </div>
+        <button id="btn-logout" class="w-full py-2 px-3 rounded-xl bg-rose-600/90 hover:bg-rose-600 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-right-from-bracket"></i> Keluar (Logout)
+        </button>
+      </div>
+    </aside>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+
+      <!-- ============ PAGE 1: BERANDA ============ -->
+      <section id="page-beranda" class="page-section space-y-6 fade-in">
+        <div class="islamic-pattern rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden shadow-xl border border-amber-500/20">
+          <div class="absolute right-0 bottom-0 opacity-10 pointer-events-none">
+            <i class="fa-solid fa-atom text-[220px] -mb-12 -mr-12"></i>
+          </div>
+          <div class="relative z-10 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold mb-4">
+              <i class="fa-solid fa-star-and-crescent"></i> Pondok Pesantren Darul Aman • SMAS Buq'atun Mubarakah
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+              Portal Pembelajaran <span class="text-amber-400">Fisika Kelas X</span> Berbasis Pesantren
+            </h1>
+            <p class="text-emerald-100 mt-3 text-sm sm:text-base leading-relaxed">
+              Selamat datang di ruang belajar digital interaktif yang diampu oleh <strong>Asbar, S.Pd., Gr.</strong> Tersusun atas <strong>40 Pertemuan Terstruktur</strong>: Semester Ganjil (<em>Bab 1: Pengukuran dalam Kerja Ilmiah</em>) serta Semester Genap (<em>Bab 2: Usaha dan Energi</em> & <em>Bab 3: Energi Terbarukan dan Tak Terbarukan</em>).
+            </p>
+            <div class="flex flex-wrap gap-3 mt-6">
+              <button onclick="navigateTo('perangkat')" class="bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold py-2.5 px-5 rounded-xl text-sm shadow-lg transition flex items-center gap-2">
+                <i class="fa-solid fa-book-open"></i> Perangkat 40 Pertemuan
+              </button>
+              <button onclick="navigateTo('kuis')" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold py-2.5 px-5 rounded-xl text-sm transition flex items-center gap-2">
+                <i class="fa-solid fa-bolt"></i> Kerjakan Kuis TKA
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Statistik -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emeraldDeep flex items-center justify-center text-xl">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 font-semibold">Total Pertemuan</p>
+              <p id="stat-total-pertemuan" class="text-2xl font-extrabold text-slate-800">40</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-list-check"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 font-semibold">Kuis & Tes Selesai</p>
+              <p id="stat-quiz-done" class="text-2xl font-extrabold text-slate-800">0</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 font-semibold">Rata-rata Nilai</p>
+              <p id="stat-avg-score" class="text-2xl font-extrabold text-slate-800">0</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-file-arrow-up"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 font-semibold">Tugas Terkumpul</p>
+              <p id="stat-task-done" class="text-2xl font-extrabold text-slate-800">0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Peta Kurikulum Baru -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl p-5 border-t-4 border-emeraldDeep shadow-sm">
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emeraldDeep">Semester Ganjil (P1–P20)</span>
+            <h3 class="font-extrabold text-emeraldDeep text-base mt-2">Bab 1: Pengukuran dalam Kerja Ilmiah</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Besaran, satuan SI, dimensi ($[M][L]^2[T]^{-2}$), angka penting, jangka sorong, mikrometer sekrup, neraca Ohaus, ketidakpastian ($\Delta x = \frac{1}{2}\text{NST}$), hingga pelaporan hasil ukur.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border-t-4 border-amber-500 shadow-sm">
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Semester Genap (P21–P30)</span>
+            <h3 class="font-extrabold text-emeraldDeep text-base mt-2">Bab 2: Usaha dan Energi</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Konsep usaha ($W = Fs\cos\theta$), energi kinetik ($E_k = \frac{1}{2}mv^2$), energi potensial ($E_p = mgh$), kekekalan energi mekanik, daya ($P = W/t$), dan efisiensi mesin ($\eta$).</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border-t-4 border-emerald-600 shadow-sm">
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emeraldDeep">Semester Genap (P31–P40)</span>
+            <h3 class="font-extrabold text-emeraldDeep text-base mt-2">Bab 3: Energi Terbarukan & Tak Terbarukan</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Energi fosil, dampak pemanasan global, PLTS (surya), PLTB (angin), PLTA & mikrohidro, geotermal, biomassa, konservasi energi, dan transisi energi hijau.</p>
+          </div>
+        </div>
+
+        <!-- Nilai-Nilai Kepesantrenan -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-amber-200/80 shadow-sm">
+          <div class="text-center max-w-2xl mx-auto mb-6">
+            <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Integrasi Sains & Islam</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-emeraldDeep mt-1">Nilai-Nilai Kepesantrenan dalam Fisika</h2>
+            <p class="font-arabic text-xl text-slate-700 mt-2">اِنَّا كُلَّ شَيْءٍ خَلَقْنٰهُ بِقَدَرٍ</p>
+            <p class="text-xs text-slate-500 italic mt-1">"Sesungguhnya Kami menciptakan segala sesuatu menurut ukuran (takdir/hukum pasti)." (QS. Al-Qamar: 49)</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+              <h3 class="font-bold text-emeraldDeep text-sm mb-1"><i class="fa-solid fa-scale-balanced mr-1.5"></i>Shiddiq dalam Mengukur</h3>
+              <p class="text-slate-600 leading-relaxed">Membaca skala alat ukur secara jujur dan akurat sesuai QS. Al-Muthaffifin: 1–3.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-100">
+              <h3 class="font-bold text-emeraldDeep text-sm mb-1"><i class="fa-solid fa-bolt mr-1.5"></i>Amanah Energi</h3>
+              <p class="text-slate-600 leading-relaxed">Menghindari pemborosan listrik & energi (QS. Al-A'raf: 31) dalam kehidupan asrama.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+              <h3 class="font-bold text-emeraldDeep text-sm mb-1"><i class="fa-solid fa-seedling mr-1.5"></i>Khalifah fil Ardh</h3>
+              <p class="text-slate-600 leading-relaxed">Mendorong energi terbarukan demi kelestarian bumi ciptaan Allah SWT.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-100">
+              <h3 class="font-bold text-emeraldDeep text-sm mb-1"><i class="fa-solid fa-hourglass-half mr-1.5"></i>Shabr & Teliti</h3>
+              <p class="text-slate-600 leading-relaxed">Kesabaran dalam melakukan pengukuran berulang dan pengolahan data ilmiah.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PAGE 2: PERANGKAT PEMBELAJARAN ============ -->
+      <section id="page-perangkat" class="page-section hidden space-y-5 fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Kurikulum Merdeka Fase E • Persisten</span>
+            <h1 class="text-2xl font-extrabold text-emeraldDeep">Perangkat Pembelajaran (40 Pertemuan)</h1>
+            <p class="text-sm text-slate-500">Promes (Tabel Lengkap), Modul Ajar Terbaru, Bahan Ajar (KaTeX), dan LKPD Lengkap.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="filter-semester" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium outline-none focus:border-emeraldDeep">
+              <option value="all">Semua Semester (P1–P40)</option>
+              <option value="Ganjil">Semester Ganjil (P1–P20)</option>
+              <option value="Genap">Semester Genap (P21–P40)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Tabs Perangkat -->
+        <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+          <button data-perangkat="promes" class="perangkat-tab px-4 py-2 rounded-xl text-sm font-semibold transition">
+            <i class="fa-solid fa-table mr-1.5"></i> Promes (Tabel 40 Pertemuan)
+          </button>
+          <button data-perangkat="modul" class="perangkat-tab px-4 py-2 rounded-xl text-sm font-semibold transition">
+            <i class="fa-solid fa-book mr-1.5"></i> Modul Ajar Terbaru
+          </button>
+          <button data-perangkat="bahan" class="perangkat-tab px-4 py-2 rounded-xl text-sm font-semibold transition">
+            <i class="fa-solid fa-square-root-variable mr-1.5"></i> Bahan Ajar Lengkap
+          </button>
+          <button data-perangkat="lkpd" class="perangkat-tab px-4 py-2 rounded-xl text-sm font-semibold transition">
+            <i class="fa-solid fa-flask mr-1.5"></i> LKPD Lengkap
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="relative flex-1 min-w-[240px] max-w-md">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input id="search-perangkat" type="text" placeholder="Cari topik, bab, atau pertemuan..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:border-emeraldDeep focus:ring-2 focus:ring-emerald-100" />
+          </div>
+          <div id="promes-export-actions" class="hidden flex gap-2">
+            <button onclick="previewFullPromes()" class="bg-emeraldDeep hover:bg-emeraldMid text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+              <i class="fa-solid fa-eye mr-1"></i> Pratinjau Tabel Promes
+            </button>
+            <button onclick="downloadFullPromesWord()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+              <i class="fa-solid fa-file-word mr-1"></i> Unduh Word
+            </button>
+          </div>
+        </div>
+
+        <!-- Container Konten Perangkat -->
+        <div id="perangkat-container"></div>
+      </section>
+
+      <!-- ============ PAGE 3: KUIS FISIKA (40 PERTEMUAN) ============ -->
+      <section id="page-kuis" class="page-section hidden space-y-6 fade-in">
+        <div id="kuis-catalog-view" class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Standar TKA (PG, PGK, MCMA, Menjodohkan)</span>
+              <h1 class="text-2xl font-extrabold text-emeraldDeep">Kuis Fisika (40 Pertemuan)</h1>
+              <p class="text-sm text-slate-500">Dilengkapi simbol fisika KaTeX, timer otomatis, pembahasan, dan tersimpan persisten.</p>
+            </div>
+            <select id="filter-kuis-semester" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium outline-none focus:border-emeraldDeep">
+              <option value="all">Semua Pertemuan</option>
+              <option value="Ganjil">Semester Ganjil (Bab 1)</option>
+              <option value="Genap">Semester Genap (Bab 2 & 3)</option>
+            </select>
+          </div>
+          <div id="kuis-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+        <div id="quiz-runner-view" class="hidden space-y-5"></div>
+      </section>
+
+      <!-- ============ PAGE 4: TES SUMATIF ============ -->
+      <section id="page-sumatif" class="page-section hidden space-y-6 fade-in">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Evaluasi Akhir Terstruktur</span>
+          <h1 class="text-2xl font-extrabold text-emeraldDeep">Tes Sumatif Berstandar TKA</h1>
+          <p class="text-sm text-slate-500">Sumatif Harian (Bab 1, 2, 3), STS, dan SAS dengan format PG, PGK, MCMA, dan Menjodohkan.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm w-fit">
+          <button data-sumatif="harian" class="sumatif-tab px-4 py-2 rounded-xl text-sm font-semibold transition">Sumatif Harian (Bab)</button>
+          <button data-sumatif="sts" class="sumatif-tab px-4 py-2 rounded-xl text-sm font-semibold transition">Sumatif Tengah Semester (STS)</button>
+          <button data-sumatif="sas" class="sumatif-tab px-4 py-2 rounded-xl text-sm font-semibold transition">Sumatif Akhir Semester (SAS)</button>
+        </div>
+        <div id="sumatif-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ============ PAGE 5: REKAP NILAI & ARSIP ============ -->
+      <section id="page-rekap" class="page-section hidden space-y-6 fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Transparansi Akademik</span>
+            <h1 class="text-2xl font-extrabold text-emeraldDeep">Rekap Nilai & Arsip Santri</h1>
+            <p class="text-sm text-slate-500">Data tersimpan persisten meskipun sudah logout. Guru dapat menghapus data di Mode Guru.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openRekapPreview()" class="bg-emeraldDeep hover:bg-emeraldMid text-white text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 transition shadow-sm">
+              <i class="fa-solid fa-eye"></i> Pratinjau Rapor
+            </button>
+            <button onclick="downloadRekapWord()" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 transition shadow-sm">
+              <i class="fa-solid fa-file-word"></i> Unduh Word
+            </button>
+            <button onclick="printRekapPDF()" class="bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 transition shadow-sm">
+              <i class="fa-solid fa-file-pdf"></i> Unduh PDF
+            </button>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <h2 class="font-bold text-slate-800 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-chart-simple text-emeraldDeep"></i> Grafik Performa Nilai Terbaru
+          </h2>
+          <div id="rekap-chart" class="flex items-end gap-3 h-40 pt-4 px-2 overflow-x-auto border-b border-slate-200"></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+            <h2 class="font-bold text-slate-800">Riwayat Nilai Kuis & Tes Sumatif</h2>
+            <span id="rekap-count-badge" class="text-xs font-bold bg-emerald-100 text-emeraldDeep px-3 py-1 rounded-full">0 Data</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider">
+                <tr>
+                  <th class="py-3.5 px-4">No</th>
+                  <th class="py-3.5 px-4">Tanggal</th>
+                  <th class="py-3.5 px-4">Kategori</th>
+                  <th class="py-3.5 px-4">Judul Evaluasi</th>
+                  <th class="py-3.5 px-4 text-center">Nilai</th>
+                  <th class="py-3.5 px-4 text-center">Predikat</th>
+                  <th class="py-3.5 px-4 text-center teacher-only-col hidden">Aksi Guru</th>
+                </tr>
+              </thead>
+              <tbody id="rekap-table-body" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PAGE 6: KUMPUL TUGAS ============ -->
+      <section id="page-tugas" class="page-section hidden space-y-6 fade-in">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Portofolio Santri</span>
+          <h1 class="text-2xl font-extrabold text-emeraldDeep">Kumpul Tugas Fisika</h1>
+          <p class="text-sm text-slate-500">Pengumpulan LKPD, proyek energi terbarukan, dan laporan praktikum secara digital.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+          <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm h-fit">
+            <h2 class="font-bold text-emeraldDeep text-lg mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-upload"></i> Formulir Pengumpulan
+            </h2>
+            <form id="form-tugas" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Pertemuan</label>
+                <select id="tugas-pertemuan" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white outline-none focus:border-emeraldDeep"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Judul Tugas</label>
+                <input id="tugas-judul" type="text" required placeholder="Misal: Laporan Praktikum Jangka Sorong"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-emeraldDeep" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Tugas</label>
+                <select id="tugas-jenis" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white outline-none focus:border-emeraldDeep">
+                  <option value="LKPD">LKPD</option>
+                  <option value="Proyek">Proyek Sains</option>
+                  <option value="Resume">Resume Materi</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Link Google Drive / File</label>
+                <input id="tugas-link" type="url" placeholder="https://drive.google.com/..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-emeraldDeep" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Santri</label>
+                <textarea id="tugas-catatan" rows="2" placeholder="Pesan singkat untuk guru..."
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-emeraldDeep"></textarea>
+              </div>
+              <button type="submit" class="w-full bg-emeraldDeep hover:bg-emeraldMid text-white font-bold py-3 rounded-xl text-sm shadow-md transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i> Kirim Tugas Sekarang
+              </button>
+            </form>
+          </div>
+          <div class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+              <h2 class="font-bold text-slate-800">Riwayat Pengumpulan Tugas</h2>
+              <span id="tugas-count-badge" class="text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">0 Tugas</span>
+            </div>
+            <div id="tugas-list" class="divide-y divide-slate-100"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL PRATINJAU DOKUMEN ==================== -->
+  <div id="preview-modal" class="fixed inset-0 z-[90] bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden fade-in">
+      <div class="no-print px-5 py-3.5 bg-emeraldDeep text-white flex items-center justify-between">
+        <div class="flex items-center gap-2 font-bold text-sm">
+          <i class="fa-solid fa-file-contract text-amber-400"></i>
+          <span id="preview-modal-title">Pratinjau Dokumen</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-modal-word" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-file-word"></i> Word
+          </button>
+          <button onclick="window.print()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-print"></i> Cetak / PDF
+          </button>
+          <button onclick="closePreviewModal()" class="ml-2 text-emerald-200 hover:text-white p-1">
+            <i class="fa-solid fa-xmark text-xl"></i>
+          </button>
+        </div>
+      </div>
+      <div id="preview-print-area" class="p-6 sm:p-10 overflow-y-auto bg-white text-slate-900"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL EDIT GURU (PROMES / MODUL / BAHAN / LKPD) ==================== -->
+  <div id="edit-modal" class="fixed inset-0 z-[95] bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden fade-in">
+      <div class="px-5 py-3.5 bg-amber-600 text-white flex items-center justify-between">
+        <span class="font-bold text-sm"><i class="fa-solid fa-pen-to-square mr-1.5"></i> <span id="edit-modal-title">Edit Data Pertemuan</span></span>
+        <button onclick="closeEditModal()" class="text-amber-100 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <form id="edit-form" class="p-6 overflow-y-auto space-y-4">
+        <input type="hidden" id="edit-p-num" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Bab</label>
+            <input id="edit-bab" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-amber-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Bulan / Minggu</label>
+            <input id="edit-bulan" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-amber-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Topik / Tujuan Pembelajaran (TP)</label>
+          <input id="edit-topic" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-amber-500" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Alokasi Waktu</label>
+            <input id="edit-alokasi" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-amber-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nilai Kepesantrenan</label>
+            <input id="edit-nilai" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-amber-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Ringkasan Bahan Ajar / Rumus (mendukung LaTeX `$ ... $`)</label>
+          <textarea id="edit-rumus" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-amber-500"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Tambahan Materi / LKPD</label>
+          <textarea id="edit-materi" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-amber-500"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-sm">
+            <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Perubahan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. HELPER RENDER KATEX
+    // =========================================================================
+    function renderMath(el) {
+      if (window.renderMathInElement && el) {
+        try {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+    }
+
+    // =========================================================================
+    // 2. DATA DEFAULT 40 PERTEMUAN (BAB 1 GANJIL; BAB 2 & BAB 3 GENAP)
+    // =========================================================================
+    function createDefaultTopics() {
+      return [
+        // SEMESTER GANJIL (P1–P20): BAB 1 PENGUKURAN DALAM KERJA ILMIAH
+        { p: 1, sem: 'Ganjil', bulan: 'Juli / M1', bab: 'Bab 1: Pengukuran', topic: 'Hakikat Fisika & Perannya dalam Kehidupan Santri', alokasi: '2 JP', nilaiIslam: 'Menuntut ilmu sebagai ibadah (QS. Al-Mujadilah: 11)', rumus: '$v = \\frac{s}{t}, \\; F = m \\cdot a$', materi: 'Fisika adalah ilmu fundamental yang mempelajari materi, energi, dan interaksinya sebagai bagian dari Sunnatullah di alam semesta.' },
+        { p: 2, sem: 'Ganjil', bulan: 'Juli / M2', bab: 'Bab 1: Pengukuran', topic: 'Metode Ilmiah & Keselamatan Kerja Laboratorium', alokasi: '2 JP', nilaiIslam: 'Tabayyun & ketelitian sebelum menyimpulkan', rumus: '$\\text{Observasi} \\rightarrow \\text{Hipotesis} \\rightarrow \\text{Eksperimen}$', materi: 'Langkah metode ilmiah meliputi perumusan masalah, hipotesis, eksperimen terkontrol, analisis data, dan penarikan kesimpulan jujur.' },
+        { p: 3, sem: 'Ganjil', bulan: 'Juli / M3', bab: 'Bab 1: Pengukuran', topic: 'Besaran Pokok & Satuan Sistem Internasional (SI)', alokasi: '2 JP', nilaiIslam: 'Ukuran yang pasti (QS. Al-Qamar: 49)', rumus: '$\\text{m}, \\; \\text{kg}, \\; \\text{s}, \\; \\text{A}, \\; \\text{K}, \\; \\text{mol}, \\; \\text{cd}$', materi: 'Tujuh besaran pokok SI menjadi fondasi seluruh besaran fisika lainnya: panjang, massa, waktu, kuat arus, suhu, jumlah zat, dan intensitas cahaya.' },
+        { p: 4, sem: 'Ganjil', bulan: 'Juli / M4', bab: 'Bab 1: Pengukuran', topic: 'Besaran Turunan & Konversi Satuan SI', alokasi: '2 JP', nilaiIslam: 'Keadilan dalam konversi ukuran & timbangan', rumus: '$1\\,\\text{km/jam} = \\frac{1000\\,\\text{m}}{3600\\,\\text{s}} = \\frac{5}{18}\\,\\text{m/s}$', materi: 'Besaran turunan diturunkan dari besaran pokok, misalnya luas ($\\text{m}^2$), volume ($\\text{m}^3$), kecepatan ($\\text{m/s}$), dan gaya ($\\text{N} = \\text{kg}\\cdot\\text{m/s}^2$).' },
+        { p: 5, sem: 'Ganjil', bulan: 'Agustus / M1', bab: 'Bab 1: Pengukuran', topic: 'Analisis Dimensi Besaran Fisika', alokasi: '2 JP', nilaiIslam: 'Keteraturan hukum Allah yang konsisten', rumus: '$[\\text{Energi}] = [M][L]^2[T]^{-2}, \\; [\\text{Gaya}] = [M][L][T]^{-2}$', materi: 'Dimensi digunakan untuk menguji kebenaran suatu persamaan fisika dan menentukan satuan besaran turunan secara sistematis.' },
+        { p: 6, sem: 'Ganjil', bulan: 'Agustus / M2', bab: 'Bab 1: Pengukuran', topic: 'Notasi Ilmiah & Awalan Satuan (Prefix)', alokasi: '2 JP', nilaiIslam: 'Kerapian dan efisiensi dalam pencatatan ilmu', rumus: '$x = a \\times 10^n, \\; 1 \\le a < 10$', materi: 'Notasi ilmiah mempermudah penulisan angka sangat besar atau sangat kecil, seperti kecepatan cahaya $c = 3 \\times 10^8\\,\\text{m/s}$.' },
+        { p: 7, sem: 'Ganjil', bulan: 'Agustus / M3', bab: 'Bab 1: Pengukuran', topic: 'Aturan Angka Penting (AP) dalam Pengukuran', alokasi: '2 JP', nilaiIslam: 'Kejujuran melaporkan tingkat ketelitian alat', rumus: '$2,50\\,\\text{cm} \\Rightarrow 3\\,\\text{AP}$', materi: 'Semua angka bukan nol adalah angka penting. Angka nol di antara angka bukan nol dan di sebelah kanan desimal setelah angka bukan nol adalah AP.' },
+        { p: 8, sem: 'Ganjil', bulan: 'Agustus / M4', bab: 'Bab 1: Pengukuran', topic: 'Operasi Hitung Angka Penting & Pembulatan', alokasi: '2 JP', nilaiIslam: 'Ketepatan dalam setiap perhitungan', rumus: '$\\text{Perkalian/Pembagian} \\rightarrow \\text{AP paling sedikit}$', materi: 'Hasil penjumlahan/pengurangan mengikuti desimal paling sedikit, sedangkan perkalian/pembagian mengikuti jumlah angka penting paling sedikit.' },
+        { p: 9, sem: 'Ganjil', bulan: 'September / M1', bab: 'Bab 1: Pengukuran', topic: 'Alat Ukur Panjang: Mistar & Nilai Skala Terkecil (NST)', alokasi: '2 JP', nilaiIslam: 'Shiddiq saat membaca skala (QS. Al-Muthaffifin: 1-3)', rumus: '$\\text{NST}_{\\text{mistar}} = 1\\,\\text{mm} = 0,1\\,\\text{cm}$', materi: 'Posisi mata pengamat harus tegak lurus terhadap skala mistar untuk menghindari kesalahan paralaks saat membaca hasil ukur.' },
+        { p: 10, sem: 'Ganjil', bulan: 'September / M2', bab: 'Bab 1: Pengukuran', topic: 'Praktikum Jangka Sorong (Skala Utama & Nonius)', alokasi: '2 JP', nilaiIslam: 'Amanah & teliti dalam praktikum kelompok', rumus: '$x = \\text{SU} + (\\text{SN} \\times 0,01\\,\\text{cm})$', materi: 'Jangka sorong memiliki ketelitian $0,01\\,\\text{cm}$ ($0,1\\,\\text{mm}$) untuk mengukur diameter luar, diameter dalam, dan kedalaman benda.' },
+        { p: 11, sem: 'Ganjil', bulan: 'September / M3', bab: 'Bab 1: Pengukuran', topic: 'Praktikum Mikrometer Sekrup', alokasi: '2 JP', nilaiIslam: 'Fokus dan kesabaran membaca skala sangat halus', rumus: '$x = \\text{SU} + (\\text{SN} \\times 0,01\\,\\text{mm})$', materi: 'Mikrometer sekrup mempunyai ketelitian tinggi hingga $0,01\\,\\text{mm}$, sangat cocok mengukur ketebalan kertas, plat logam, dan diameter kawat.' },
+        { p: 12, sem: 'Ganjil', bulan: 'September / M4', bab: 'Bab 1: Pengukuran', topic: 'Alat Ukur Massa: Neraca Ohaus & Neraca Digital', alokasi: '2 JP', nilaiIslam: 'Menyempurnakan takaran dan timbangan', rumus: '$m = m_1 + m_2 + m_3$', materi: 'Sebelum menimbang dengan neraca Ohaus tiga lengan, pastikan jarum penunjuk berada tepat di angka nol (kalibrasi awal).' },
+        { p: 13, sem: 'Ganjil', bulan: 'Oktober / M1', bab: 'Bab 1: Pengukuran', topic: 'Alat Ukur Waktu (Stopwatch) & Suhu (Termometer)', alokasi: '2 JP', nilaiIslam: 'Disiplin menghargai waktu (QS. Al-Ashr: 1-3)', rumus: '$T(\\text{K}) = t(^\\circ\\text{C}) + 273,15$', materi: 'Stopwatch digital mengukur selang waktu dengan ketelitian hingga $0,01\\,\\text{s}$, sementara termometer mengukur derajat panas dalam skala Celsius atau Kelvin.' },
+        { p: 14, sem: 'Ganjil', bulan: 'Oktober / M2', bab: 'Bab 1: Pengukuran', topic: 'Kesalahan Pengukuran (Sistematis & Acak)', alokasi: '2 JP', nilaiIslam: 'Tawadhu mengakui keterbatasan alat buatan manusia', rumus: '$\\text{Galat} = |x_{\\text{ukur}} - x_{\\text{benar}}|$', materi: 'Kesalahan sistematis meliputi kalibrasi, titik nol, dan paralaks; sedangkan kesalahan acak dipengaruhi fluktuasi lingkungan.' },
+        { p: 15, sem: 'Ganjil', bulan: 'Oktober / M3', bab: 'Bab 1: Pengukuran', topic: 'Ketidakpastian Pengukuran Tunggal', alokasi: '2 JP', nilaiIslam: 'Transparansi dan objektivitas data ilmiah', rumus: '$\\Delta x = \\frac{1}{2} \\text{NST}, \\quad x = x_0 \\pm \\Delta x$', materi: 'Pada pengukuran tunggal, ketidakpastian mutlak bernilai setengah dari Nilai Skala Terkecil (NST) alat ukur yang digunakan.' },
+        { p: 16, sem: 'Ganjil', bulan: 'Oktober / M4', bab: 'Bab 1: Pengukuran', topic: 'Ketidakpastian Pengukuran Berulang', alokasi: '2 JP', nilaiIslam: 'Shabr mengulang percobaan demi hasil terbaik', rumus: '$\\bar{x} = \\frac{\\sum x_i}{n}, \\quad \\Delta x = \\frac{1}{n}\\sqrt{\\frac{n\\sum x_i^2 - (\\sum x_i)^2}{n-1}}$', materi: 'Pengukuran berulang memperkecil risiko kesalahan acak. Nilai terbaik adalah rata-rata ($\\bar{x}$) dengan simpangan baku sampel.' },
+        { p: 17, sem: 'Ganjil', bulan: 'November / M1', bab: 'Bab 1: Pengukuran', topic: 'Ketidakpastian Relatif & Angka yang Berhak Dilaporkan', alokasi: '2 JP', nilaiIslam: 'Menjaga akurasi informasi ilmiah', rumus: '$\\text{KSR} = \\frac{\\Delta x}{\\bar{x}} \\times 100\\%$', materi: 'Ketidakpastian relatif (KSR) menentukan jumlah angka penting: $\\text{KSR} \\approx 0,1\\%$ berhak 4 AP, $\\approx 1\\%$ berhak 3 AP, $\\approx 10\\%$ berhak 2 AP.' },
+        { p: 18, sem: 'Ganjil', bulan: 'November / M2', bab: 'Bab 1: Pengukuran', topic: 'Pengolahan Data & Penyajian Grafik Linear', alokasi: '2 JP', nilaiIslam: 'Kejelasan menyampaikan ilmu kepada sesama', rumus: '$y = mx + c, \\quad m = \\frac{\\Delta y}{\\Delta x}$', materi: 'Grafik linear membantu menemukan hubungan matematis antar besaran fisika melalui kemiringan (gradien $m$) dan titik potong ($c$).' },
+        { p: 19, sem: 'Ganjil', bulan: 'November / M3', bab: 'Bab 1: Pengukuran', topic: 'Pelaporan Hasil Ukur & Presentasi Proyek Pengukuran', alokasi: '2 JP', nilaiIslam: 'Kerja sama dan tanggung jawab tim', rumus: '$\\rho = \\frac{m}{V} = \\frac{m}{\\frac{1}{6}\\pi d^3}$', materi: 'Santri menyusun laporan praktikum lengkap berisi data pengukuran panjang, massa, perhitungan massa jenis, dan analisis ketidakpastian.' },
+        { p: 20, sem: 'Ganjil', bulan: 'November / M4', bab: 'Bab 1: Pengukuran', topic: 'Review & Penguatan Bab 1 Persiapan SAS Ganjil', alokasi: '2 JP', nilaiIslam: 'Muhasabah dan evaluasi diri akhir semester', rumus: '$x = (\\bar{x} \\pm \\Delta x)\\,\\text{satuan}$', materi: 'Latihan terpadu soal-soal berstandar TKA (PG, PGK, MCMA, Menjodohkan) mencakup seluruh submateri Bab 1 Pengukuran.' },
+
+        // SEMESTER GENAP (P21–P30): BAB 2 USAHA DAN ENERGI
+        { p: 21, sem: 'Genap', bulan: 'Januari / M1', bab: 'Bab 2: Usaha & Energi', topic: 'Konsep Usaha oleh Gaya Konstan & Gaya Membentuk Sudut', alokasi: '2 JP', nilaiIslam: 'Ikhtiar yang tulus dan terarah membuahkan hasil', rumus: '$W = \\vec{F} \\cdot \\vec{s} = F s \\cos\\theta$', materi: 'Usaha ($W$, satuan Joule) terjadi jika gaya menghasilkan perpindahan. Usaha bernilai nol bila gaya tegak lurus perpindahan ($\\theta = 90^\\circ$).' },
+        { p: 22, sem: 'Genap', bulan: 'Januari / M2', bab: 'Bab 2: Usaha & Energi', topic: 'Usaha oleh Resultan Gaya & Grafik F terhadap s', alokasi: '2 JP', nilaiIslam: 'Sinergi amal kebaikan yang saling menguatkan', rumus: '$W = \\text{Luas di bawah grafik } F\\text{-}s$', materi: 'Usaha total merupakan jumlah aljabar usaha oleh masing-masing gaya, atau luas daerah di bawah kurva gaya terhadap perpindahan.' },
+        { p: 23, sem: 'Genap', bulan: 'Januari / M3', bab: 'Bab 2: Usaha & Energi', topic: 'Energi Kinetik & Faktor yang Mempengaruhinya', alokasi: '2 JP', nilaiIslam: 'Energi positif santri dalam bergerak & berkarya', rumus: '$E_k = \\frac{1}{2} m v^2$', materi: 'Energi kinetik adalah energi gerak benda bermassa $m$ dengan kelajuan $v$. Jika kecepatan dilipatgandakan, energi kinetik menjadi 4 kali lipat.' },
+        { p: 24, sem: 'Genap', bulan: 'Januari / M4', bab: 'Bab 2: Usaha & Energi', topic: 'Teorema Usaha – Energi Kinetik', alokasi: '2 JP', nilaiIslam: 'Perubahan nasib sebanding dengan usaha (Ar-Ra’d: 11)', rumus: '$W_{\\text{total}} = \\Delta E_k = \\frac{1}{2}m(v_2^2 - v_1^2)$', materi: 'Usaha total yang bekerja pada suatu benda sama dengan perubahan energi kinetiknya.' },
+        { p: 25, sem: 'Genap', bulan: 'Februari / M1', bab: 'Bab 2: Usaha & Energi', topic: 'Energi Potensial Gravitasi', alokasi: '2 JP', nilaiIslam: 'Mengoptimalkan potensi yang Allah titipkan', rumus: '$E_p = m g h, \\quad W_{\\text{grav}} = -\\Delta E_p$', materi: 'Energi potensial gravitasi bergantung pada massa ($m$), percepatan gravitasi ($g$), dan ketinggian ($h$) dari acuan.' },
+        { p: 26, sem: 'Genap', bulan: 'Februari / M2', bab: 'Bab 2: Usaha & Energi', topic: 'Energi Potensial Pegas & Hukum Hooke', alokasi: '2 JP', nilaiIslam: 'Kelenturan sikap dalam menghadapi ujian hidup', rumus: '$F = k\\Delta x, \\quad E_{pp} = \\frac{1}{2} k (\\Delta x)^2$', materi: 'Benda elastis seperti pegas menyimpan energi potensial ketika diregangkan atau ditekan sejauh $\\Delta x$.' },
+        { p: 27, sem: 'Genap', bulan: 'Februari / M3', bab: 'Bab 2: Usaha & Energi', topic: 'Hukum Kekekalan Energi Mekanik', alokasi: '2 JP', nilaiIslam: 'Keseimbangan alam yang dijaga Allah SWT', rumus: '$E_{m1} = E_{m2} \\Rightarrow E_{p1} + E_{k1} = E_{p2} + E_{k2}$', materi: 'Jika tidak ada gaya non-konservatif (gesekan), energi mekanik sistem selalu konstan.' },
+        { p: 28, sem: 'Genap', bulan: 'Februari / M4', bab: 'Bab 2: Usaha & Energi', topic: 'Gaya Konservatif vs Gaya Non-Konservatif', alokasi: '2 JP', nilaiIslam: 'Menghindari hambatan yang menguras energi kebaikan', rumus: '$W_{\\text{gesek}} = -f_k \\cdot s = \\Delta E_m$', materi: 'Usaha gaya gesek mengubah sebagian energi mekanik menjadi energi panas dan bunyi.' },
+        { p: 29, sem: 'Genap', bulan: 'Maret / M1', bab: 'Bab 2: Usaha & Energi', topic: 'Konsep Daya & Efisiensi Mesin', alokasi: '2 JP', nilaiIslam: 'Efisiensi waktu & tidak mubazir (Al-Isra: 27)', rumus: '$P = \\frac{W}{t} = F \\cdot v, \\quad \\eta = \\frac{W_{\\text{out}}}{W_{\\text{in}}} \\times 100\\%$', materi: 'Daya ($P$, Watt) menyatakan laju usaha per detik. Efisiensi ($\\eta$) mengukur seberapa baik energi masukan diubah menjadi keluaran berguna.' },
+        { p: 30, sem: 'Genap', bulan: 'Maret / M2', bab: 'Bab 2: Usaha & Energi', topic: 'Aplikasi Usaha, Energi & Daya di Lingkungan Pesantren', alokasi: '2 JP', nilaiIslam: 'Tanggung jawab mengelola listrik asrama', rumus: '$E = P \\cdot t \\; (\\text{kWh})$', materi: 'Perhitungan konsumsi energi lampu, kipas angin, dan pompa air pesantren untuk menghemat biaya dan menjaga lingkungan.' },
+
+        // SEMESTER GENAP (P31–P40): BAB 3 ENERGI TERBARUKAN & TAK TERBARUKAN
+        { p: 31, sem: 'Genap', bulan: 'Maret / M3', bab: 'Bab 3: Energi Terbarukan', topic: 'Kebutuhan Energi Global & Konsep Energi Tak Terbarukan', alokasi: '2 JP', nilaiIslam: 'Larangan berbuat kerusakan di bumi (QS. Al-A’raf: 56)', rumus: '$\\text{Fosil} \\rightarrow \\text{Minyak, Batubara, Gas Alam}$', materi: 'Energi tak terbarukan terbentuk jutaan tahun lalu dan jumlahnya terbatas serta menghasilkan emisi karbon tinggi.' },
+        { p: 32, sem: 'Genap', bulan: 'Maret / M4', bab: 'Bab 3: Energi Terbarukan', topic: 'Dampak Lingkungan Energi Fosil & Pemanasan Global', alokasi: '2 JP', nilaiIslam: 'Kesadaran menjaga amanah bumi sebagai khalifah', rumus: '$\\text{CO}_2, \\; \\text{CH}_4 \\Rightarrow \\text{Efek Rumah Kaca}$', materi: 'Pembakaran bahan bakar fosil meningkatkan gas rumah kaca yang memicu kenaikan suhu rata-rata bumi dan perubahan iklim.' },
+        { p: 33, sem: 'Genap', bulan: 'April / M1', bab: 'Bab 3: Energi Terbarukan', topic: 'Energi Surya & Prinsip Kerja Panel Surya (PLTS)', alokasi: '2 JP', nilaiIslam: 'Mensyukuri nikmat cahaya matahari', rumus: '$E_{\\text{foton}} = h f = \\frac{h c}{\\lambda}, \\quad \\eta_{\\text{panel}} = \\frac{P_{\\text{out}}}{I \\cdot A}\\times 100\\%$', materi: 'Sel surya (fotovoltaik) mengubah energi cahaya matahari langsung menjadi energi listrik arus searah (DC).' },
+        { p: 34, sem: 'Genap', bulan: 'April / M2', bab: 'Bab 3: Energi Terbarukan', topic: 'Energi Angin & Turbin Angin (PLTB)', alokasi: '2 JP', nilaiIslam: 'Tadabbur manfaat angin bagi kehidupan (Al-Baqarah: 164)', rumus: '$P_{\\text{angin}} = \\frac{1}{2} \\rho A v^3$', materi: 'Energi kinetik angin memutar bilah turbin untuk menggerakkan generator listrik ramah lingkungan.' },
+        { p: 35, sem: 'Genap', bulan: 'April / M3', bab: 'Bab 3: Energi Terbarukan', topic: 'Energi Air (PLTA) & Pembangkit Mikrohidro', alokasi: '2 JP', nilaiIslam: 'Air sebagai sumber kehidupan umat', rumus: '$P_{\\text{air}} = \\eta \\rho g Q h$', materi: 'PLTA dan mikrohidro memanfaatkan energi potensial dan kinetik aliran air untuk menghasilkan listrik bersih.' },
+        { p: 36, sem: 'Genap', bulan: 'April / M4', bab: 'Bab 3: Energi Terbarukan', topic: 'Energi Panas Bumi (Geotermal)', alokasi: '2 JP', nilaiIslam: 'Mensyukuri potensi alam Indonesia', rumus: '$Q = m c \\Delta T$', materi: 'Geotermal memanfaatkan uap panas dari dalam kerak bumi untuk memutar turbin uap secara kontinu sepanjang waktu.' },
+        { p: 37, sem: 'Genap', bulan: 'Mei / M1', bab: 'Bab 3: Energi Terbarukan', topic: 'Energi Biomassa, Biogas & Limbah Organik Pesantren', alokasi: '2 JP', nilaiIslam: 'Mengolah limbah menjadi manfaat (berkah)', rumus: '$\\text{Limbah Organik} \\xrightarrow{\\text{Anaerob}} \\text{CH}_4 + \\text{CO}_2$', materi: 'Biogas dari limbah organik/kotoran ternak menghasilkan gas metana ($\\text{CH}_4$) untuk bahan bakar memasak dapur pesantren.' },
+        { p: 38, sem: 'Genap', bulan: 'Mei / M2', bab: 'Bab 3: Energi Terbarukan', topic: 'Konservasi Energi & Konsep Green Pesantren', alokasi: '2 JP', nilaiIslam: 'Hemat energi bagian dari akhlak mulia (QS. Al-A’raf: 31)', rumus: '$\\text{Penghematan} = E_{\\text{awal}} - E_{\\text{akhir}}$', materi: 'Strategi hemat energi di pesantren meliputi penggunaan lampu LED, pencahayaan alami, dan pemanfaatan air wudhu.' },
+        { p: 39, sem: 'Genap', bulan: 'Mei / M3', bab: 'Bab 3: Energi Terbarukan', topic: 'Proyek Desain Miniatur Energi Terbarukan', alokasi: '2 JP', nilaiIslam: 'Kreativitas santri dalam dakwah sains', rumus: '$\\text{Energi Input} \\rightarrow \\text{Listrik} \\rightarrow \\text{Beban}$', materi: 'Santri merancang dan mempresentasikan purwarupa sederhana panel surya mini atau turbin air mikrohidro.' },
+        { p: 40, sem: 'Genap', bulan: 'Mei / M4', bab: 'Bab 3: Energi Terbarukan', topic: 'Refleksi Akhir Tahun & Persiapan SAS Genap', alokasi: '2 JP', nilaiIslam: 'Syukur dan muhasabah akhir tahun ajaran', rumus: '$E_m = E_p + E_k, \\quad P = \\frac{W}{t}$', materi: 'Review terpadu Bab 2 Usaha & Energi serta Bab 3 Energi Terbarukan dalam bentuk latihan soal berstandar TKA.' },
+      ];
+    }
+
+    const SUMATIF_LIST = [
+      { id: 'sum-h1', type: 'harian', title: 'Sumatif Harian Bab 1: Pengukuran dalam Kerja Ilmiah', duration: 25, desc: 'Evaluasi besaran, dimensi $[M][L]^2[T]^{-2}$, angka penting, alat ukur, dan ketidakpastian $\\Delta x$.' },
+      { id: 'sum-h2', type: 'harian', title: 'Sumatif Harian Bab 2: Usaha dan Energi', duration: 25, desc: 'Evaluasi $W = Fs\\cos\\theta$, $E_k = \\frac{1}{2}mv^2$, $E_p = mgh$, daya, dan efisiensi $\\eta$.' },
+      { id: 'sum-h3', type: 'harian', title: 'Sumatif Harian Bab 3: Energi Terbarukan & Tak Terbarukan', duration: 25, desc: 'Evaluasi energi fosil, PLTS, PLTB, PLTA, geotermal, biogas, dan konservasi energi.' },
+      { id: 'sum-sts1', type: 'sts', title: 'STS Semester Ganjil (P1–P10: Pengukuran)', duration: 40, desc: 'Sumatif Tengah Semester Ganjil Bab 1 Pengukuran.' },
+      { id: 'sum-sts2', type: 'sts', title: 'STS Semester Genap (P21–P30: Usaha & Energi)', duration: 40, desc: 'Sumatif Tengah Semester Genap Bab 2 Usaha dan Energi.' },
+      { id: 'sum-sas1', type: 'sas', title: 'SAS Semester Ganjil (P1–P20: Bab 1 Lengkap)', duration: 60, desc: 'Sumatif Akhir Semester Ganjil berstandar TKA.' },
+      { id: 'sum-sas2', type: 'sas', title: 'SAS Semester Genap (P21–P40: Bab 2 & Bab 3)', duration: 60, desc: 'Sumatif Akhir Semester Genap berstandar TKA.' },
+    ];
+
+    // =========================================================================
+    // 3. PENYIMPANAN PERSISTEN (TIDAK HILANG SAAT LOGOUT)
+    // =========================================================================
+    const DATA_KEY = 'da_fisika_data_v2';
+    const SESSION_KEY = 'da_fisika_session';
+
+    function loadAppData() {
+      const raw = localStorage.getItem(DATA_KEY);
+      if (raw) {
+        try { return JSON.parse(raw); } catch (e) {}
+      }
+      const initial = {
+        topics: createDefaultTopics(),
+        scores: [
+          { id: 's-init-1', date: '2026-08-12', category: 'Kuis', title: 'Kuis P1: Hakikat Fisika', score: 92 },
+          { id: 's-init-2', date: '2026-09-10', category: 'Kuis', title: 'Kuis P10: Jangka Sorong', score: 88 },
+          { id: 's-init-3', date: '2026-10-01', category: 'Sumatif Harian', title: 'Sumatif Harian Bab 1', score: 90 }
+        ],
+        tasks: [
+          {
+            id: 't-init-1',
+            date: '2026-09-14',
+            pertemuan: 10,
+            title: 'Laporan Praktikum Jangka Sorong',
+            jenis: 'LKPD',
+            link: 'https://drive.google.com/file/d/contoh-laporan',
+            catatan: 'Pengukuran diameter koin & pipa paralon',
+            status: 'Sudah Dinilai'
+          }
+        ]
+      };
+      localStorage.setItem(DATA_KEY, JSON.stringify(initial));
+      return initial;
+    }
+
+    function saveAppData(data) {
+      localStorage.setItem(DATA_KEY, JSON.stringify(data));
+      updateDashboardStats();
+    }
+
+    let appData = loadAppData();
+    let currentSession = null; // { role: 'santri'|'guru', nama, kelas }
+    let activePerangkatTab = 'promes';
+    let activeSumatifTab = 'harian';
+    let activeQuizTimer = null;
+
+    function isTeacher() {
+      return currentSession && currentSession.role === 'guru';
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'success' ? 'bg-emeraldDeep text-white border-emerald-500' :
+                     type === 'warning' ? 'bg-amber-600 text-white border-amber-400' :
+                     'bg-rose-600 text-white border-rose-400';
+      el.className = `${colors} border px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 pointer-events-auto fade-in`;
+      el.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-info'}"></i><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    // =========================================================================
+    // 4. LOGIN, MODE GURU & LOGOUT
+    // =========================================================================
+    window.switchLoginTab = function(mode) {
+      const btnS = document.getElementById('tab-login-santri');
+      const btnG = document.getElementById('tab-login-guru');
+      const formS = document.getElementById('login-form-santri');
+      const formG = document.getElementById('login-form-guru');
+
+      if (mode === 'santri') {
+        btnS.className = 'flex-1 py-2.5 rounded-xl text-sm font-bold bg-emeraldDeep text-white shadow-sm transition';
+        btnG.className = 'flex-1 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:text-emeraldDeep transition';
+        formS.classList.remove('hidden');
+        formG.classList.add('hidden');
+      } else {
+        btnG.className = 'flex-1 py-2.5 rounded-xl text-sm font-bold bg-amber-600 text-white shadow-sm transition';
+        btnS.className = 'flex-1 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:text-emeraldDeep transition';
+        formG.classList.remove('hidden');
+        formS.classList.add('hidden');
+      }
+    };
+
+    function applySession(session) {
+      currentSession = session;
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      document.getElementById('nav-student-name').textContent = session.nama;
+      document.getElementById('nav-student-class').textContent = session.role === 'guru' ? 'Administrator / Guru' : `Kelas ${session.kelas}`;
+      document.getElementById('mobile-user-badge').textContent = session.role === 'guru' ? 'Mode Guru' : session.nama;
+
+      // Toggle UI Khusus Mode Guru
+      const teacherBadge = document.getElementById('teacher-mode-badge');
+      const btnReset = document.getElementById('btn-reset-data');
+      const avatar = document.getElementById('nav-avatar');
+      if (session.role === 'guru') {
+        teacherBadge.classList.remove('hidden');
+        btnReset.classList.remove('hidden');
+        avatar.innerHTML = '<i class="fa-solid fa-chalkboard-user"></i>';
+      } else {
+        teacherBadge.classList.add('hidden');
+        btnReset.classList.add('hidden');
+        avatar.innerHTML = '<i class="fa-solid fa-user-graduate"></i>';
+      }
+
+      document.querySelectorAll('.teacher-only-col').forEach(el => {
+        el.classList.toggle('hidden', session.role !== 'guru');
+      });
+
+      initTugasDropdown();
+      updateDashboardStats();
+      navigateTo('beranda');
+    }
+
+    document.getElementById('login-form-santri').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nama = document.getElementById('login-nama').value.trim();
+      const kelas = document.getElementById('login-kelas').value;
+      const password = document.getElementById('login-password').value;
+      if (password !== 'santri123' && password.length < 4) {
+        return showToast('Gunakan password demo: santri123', 'error');
+      }
+      applySession({ role: 'santri', nama, kelas });
+      showToast(`Ahlan wa sahlan, ${nama}!`);
+    });
+
+    document.getElementById('btn-demo-login').addEventListener('click', () => {
+      applySession({ role: 'santri', nama: 'Muhammad Fauzan', kelas: 'X-1 (Putra)' });
+      showToast('Masuk sebagai Santri Demo.');
+    });
+
+    document.getElementById('login-form-guru').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nama = document.getElementById('guru-nama').value.trim();
+      const pwd = document.getElementById('guru-password').value.trim();
+      if (pwd !== 'guru2025' && pwd !== 'darulaman') {
+        return showToast('Password guru salah! Gunakan guru2025 atau darulaman.', 'error');
+      }
+      applySession({ role: 'guru', nama, kelas: 'Guru Fisika' });
+      showToast('Mode Guru Aktif! Anda dapat mengedit & menghapus seluruh data.');
+    });
+
+    document.getElementById('btn-logout').addEventListener('click', () => {
+      // HANYA menghapus sesi login; da_fisika_data_v2 TETAP TERSIMPAN!
+      sessionStorage.removeItem(SESSION_KEY);
+      currentSession = null;
+      if (activeQuizTimer) clearInterval(activeQuizTimer);
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      showToast('Logout berhasil. Semua data tetap tersimpan aman.');
+    });
+
+    window.confirmResetData = function() {
+      if (!isTeacher()) return;
+      if (confirm('Yakin ingin mengembalikan SEMUA data (Promes, Modul, Nilai, Tugas) ke pengaturan awal?')) {
+        localStorage.removeItem(DATA_KEY);
+        appData = loadAppData();
+        updateDashboardStats();
+        renderPerangkat();
+        renderRekap();
+        renderTugas();
+        showToast('Seluruh data berhasil di-reset ke awal.');
+      }
+    };
+
+    // =========================================================================
+    // 5. NAVIGASI & STATISTIK
+    // =========================================================================
+    function navigateTo(page) {
+      if (activeQuizTimer) { clearInterval(activeQuizTimer); activeQuizTimer = null; }
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`page-${page}`);
+      target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.className = btn.dataset.page === page
+          ? 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-amber-500 text-emerald-950 shadow-md transition'
+          : 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-emerald-100 hover:bg-emerald-800/70 hover:text-white transition';
+      });
+
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.add('hidden');
+
+      if (page === 'perangkat') renderPerangkat();
+      if (page === 'kuis') {
+        document.getElementById('kuis-catalog-view').classList.remove('hidden');
+        document.getElementById('quiz-runner-view').classList.add('hidden');
+        renderKuisCatalog();
+      }
+      if (page === 'sumatif') renderSumatifList();
+      if (page === 'rekap') renderRekap();
+      if (page === 'tugas') renderTugas();
+
+      renderMath(target);
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => navigateTo(btn.dataset.page)));
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.remove('hidden');
+    });
+    document.getElementById('close-sidebar-btn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.add('hidden');
+    });
+    document.getElementById('sidebar-backdrop').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.add('hidden');
+    });
+
+    function updateDashboardStats() {
+      document.getElementById('stat-total-pertemuan').textContent = appData.topics.length;
+      document.getElementById('stat-quiz-done').textContent = appData.scores.length;
+      document.getElementById('stat-task-done').textContent = appData.tasks.length;
+      const avg = appData.scores.length ? Math.round(appData.scores.reduce((a, b) => a + b.score, 0) / appData.scores.length) : 0;
+      document.getElementById('stat-avg-score').textContent = avg;
+    }
+
+    // =========================================================================
+    // 6. PERANGKAT PEMBELAJARAN: PROMES (TABEL), MODUL, BAHAN AJAR, LKPD
+    // =========================================================================
+    function buildKopSuratHTML() {
+      return `
+        <div style="border-bottom: 3px double #064e3b; padding-bottom: 12px; margin-bottom: 18px; text-align: center; font-family: Arial, sans-serif;">
+          <p style="margin:0; font-size:12px; font-weight:bold; letter-spacing:1px; color:#064e3b;">YAYASAN PONDOK PESANTREN DARUL AMAN</p>
+          <h1 style="margin:2px 0; font-size:20px; font-weight:900; color:#064e3b;">SMAS BUQ'ATUN MUBARAKAH</h1>
+          <p style="margin:0; font-size:11px; color:#334155;">Jl. Poros Pesantren Darul Aman • Mata Pelajaran: Fisika Kelas X (Fase E) • Tahun Ajaran 2026/2027</p>
+        </div>
+      `;
+    }
+
+    function buildDocContent(type, t) {
+      if (type === 'modul') {
+        return `
+          ${buildKopSuratHTML()}
+          <div style="font-family:Arial,sans-serif; font-size:12.5px; line-height:1.6;">
+            <h2 style="text-align:center; color:#064e3b; font-size:16px; text-decoration:underline; margin-bottom:14px;">MODUL AJAR KURIKULUM MERDEKA — PERTEMUAN ${t.p}</h2>
+            <h3 style="background:#ecfdf5; padding:6px 10px; color:#064e3b; font-size:13px;">I. INFORMASI UMUM</h3>
+            <table style="width:100%; font-size:12px; margin-bottom:12px;">
+              <tr><td style="width:180px;"><strong>Penyusun</strong></td><td>: Asbar, S.Pd., Gr.</td></tr>
+              <tr><td><strong>Satuan Pendidikan</strong></td><td>: SMAS Buq'atun Mubarakah - PP Darul Aman</td></tr>
+              <tr><td><strong>Fase / Kelas / Semester</strong></td><td>: Fase E / X / ${t.sem}</td></tr>
+              <tr><td><strong>Bab / Topik</strong></td><td>: ${t.bab} — ${t.topic}</td></tr>
+              <tr><td><strong>Alokasi Waktu</strong></td><td>: ${t.alokasi} (${t.bulan})</td></tr>
+              <tr><td><strong>Profil Pelajar & Nilai</strong></td><td>: Bernalar Kritis, Mandiri, Gotong Royong • <em>${t.nilaiIslam}</em></td></tr>
+              <tr><td><strong>Model Pembelajaran</strong></td><td>: Problem Based Learning (PBL) / Discovery Learning</td></tr>
+            </table>
+            <h3 style="background:#ecfdf5; padding:6px 10px; color:#064e3b; font-size:13px;">II. KOMPONEN INTI</h3>
+            <p><strong>A. Tujuan Pembelajaran:</strong> Santri mampu menganalisis konsep <em>${t.topic}</em>, menggunakan persamaan fisika secara tepat (${t.rumus}), serta mengaitkannya dengan nilai kepesantrenan.</p>
+            <p><strong>B. Pemahaman Bermakna:</strong> ${t.materi}</p>
+            <p><strong>C. Kegiatan Pembelajaran:</strong><br/>
+              1. <em>Pendahuluan (10 menit):</em> Salam, doa bersama, tadabbur ayat terkait, apersepsi.<br/>
+              2. <em>Inti (65 menit):</em> Orientasi masalah, penyelidikan kelompok menggunakan LKPD Pertemuan ${t.p}, diskusi dan presentasi.<br/>
+              3. <em>Penutup (15 menit):</em> Penguatan konsep oleh guru, kuis TKA singkat, refleksi, dan doa penutup.</p>
+            <p><strong>D. Asesmen:</strong> Asesmen formatif (observasi diskusi & LKPD) dan tes TKA (PG, PGK, MCMA, Menjodohkan).</p>
+            <div style="margin-top:32px; display:flex; justify-content:flex-end;">
+              <div style="text-align:center; width:220px;">
+                <p style="margin:0;">Makassar, ${new Date().toLocaleDateString('id-ID', {day:'numeric',month:'long',year:'numeric'})}</p>
+                <p style="margin:2px 0 44px 0;">Guru Fisika,</p>
+                <p style="margin:0; font-weight:bold; text-decoration:underline;">Asbar, S.Pd., Gr.</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      if (type === 'bahan') {
+        return `
+          ${buildKopSuratHTML()}
+          <div style="font-family:Arial,sans-serif; font-size:12.5px; line-height:1.65;">
+            <h2 style="text-align:center; color:#064e3b; font-size:16px; text-decoration:underline; margin-bottom:14px;">BAHAN AJAR SANTRI — PERTEMUAN ${t.p}</h2>
+            <p><strong>${t.bab} (${t.sem})</strong> — Topik: <strong>${t.topic}</strong></p>
+            <div style="background:#fffbeb; border-left:4px solid #d97706; padding:10px 14px; margin:12px 0;">
+              <strong>Integrasi Nilai Kepesantrenan:</strong> ${t.nilaiIslam}
+            </div>
+            <h3 style="color:#064e3b; font-size:13.5px;">1. Uraian Materi Lengkap</h3>
+            <p>${t.materi}</p>
+            <h3 style="color:#064e3b; font-size:13.5px;">2. Persamaan Kunci & Simbol Fisika</h3>
+            <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:12px; text-align:center; font-size:15px; margin:10px 0;">
+              ${t.rumus}
+            </div>
+            <h3 style="color:#064e3b; font-size:13.5px;">3. Contoh Aplikasi & Latihan TKA</h3>
+            <p>Diskusikan bersama kelompok Anda bagaimana konsep <em>${t.topic}</em> diterapkan di lingkungan Pondok Pesantren Darul Aman, kemudian kerjakan Kuis Pertemuan ${t.p} di portal pembelajaran.</p>
+          </div>
+        `;
+      }
+      // LKPD
+      return `
+        ${buildKopSuratHTML()}
+        <div style="font-family:Arial,sans-serif; font-size:12.5px; line-height:1.6;">
+          <h2 style="text-align:center; color:#064e3b; font-size:16px; text-decoration:underline; margin-bottom:12px;">LEMBAR KERJA PESERTA DIDIK (LKPD) — PERTEMUAN ${t.p}</h2>
+          <table style="width:100%; border:1px solid #94a3b8; border-collapse:collapse; margin-bottom:14px; font-size:12px;">
+            <tr><td style="padding:6px; border:1px solid #94a3b8; width:50%;"><strong>Nama/Kelompok:</strong> ......................................</td><td style="padding:6px; border:1px solid #94a3b8;"><strong>Kelas:</strong> X-....</td></tr>
+            <tr><td colspan="2" style="padding:6px; border:1px solid #94a3b8;"><strong>Judul Kegiatan:</strong> ${t.topic} (${t.bab})</td></tr>
+          </table>
+          <p><strong>A. Tujuan:</strong> Memahami dan menerapkan konsep <em>${t.topic}</em> secara jujur dan teliti.</p>
+          <p><strong>B. Dasar Teori Singkat:</strong> ${t.materi} Persamaan: ${t.rumus}</p>
+          <p><strong>C. Langkah Kerja:</strong><br/>
+            1. Siapkan alat tulis/alat praktikum sesuai petunjuk guru.<br/>
+            2. Lakukan pengamatan dan catat hasil pada tabel di bawah ini secara jujur.<br/>
+            3. Lakukan analisis perhitungan menggunakan satuan SI yang tepat.</p>
+          <p><strong>D. Tabel Data Pengamatan:</strong></p>
+          <table style="width:100%; border:1px solid #334155; border-collapse:collapse; text-align:center; margin-bottom:14px;">
+            <thead style="background:#ecfdf5;">
+              <tr><th style="border:1px solid #334155; padding:6px;">No</th><th style="border:1px solid #334155; padding:6px;">Besaran / Parameter</th><th style="border:1px solid #334155; padding:6px;">Hasil Pengukuran</th><th style="border:1px solid #334155; padding:6px;">Satuan SI</th></tr>
+            </thead>
+            <tbody>
+              <tr><td style="border:1px solid #334155; padding:12px;">1</td><td style="border:1px solid #334155;"></td><td style="border:1px solid #334155;"></td><td style="border:1px solid #334155;"></td></tr>
+              <tr><td style="border:1px solid #334155; padding:12px;">2</td><td style="border:1px solid #334155;"></td><td style="border:1px solid #334155;"></td><td style="border:1px solid #334155;"></td></tr>
+            </tbody>
+          </table>
+          <p><strong>E. Pertanyaan Analisis & Kesimpulan:</strong><br/>
+            1. Apa hubungan antara hasil percobaan dengan nilai kepesantrenan <em>"${t.nilaiIslam}"</em>?<br/>
+            2. Tuliskan kesimpulan utama kelompok Anda!</p>
+        </div>
+      `;
+    }
+
+    function buildFullPromesHTML() {
+      return `
+        ${buildKopSuratHTML()}
+        <h2 style="text-align:center; color:#064e3b; font-size:15px; margin-bottom:12px; font-family:Arial,sans-serif;">PROGRAM SEMESTER (PROMES) FISIKA KELAS X — 40 PERTEMUAN</h2>
+        <table border="1" style="width:100%; border-collapse:collapse; font-family:Arial,sans-serif; font-size:11px;">
+          <thead style="background:#064e3b; color:white;">
+            <tr>
+              <th style="padding:6px;">P</th>
+              <th style="padding:6px;">Sem</th>
+              <th style="padding:6px;">Bulan/Minggu</th>
+              <th style="padding:6px;">Bab</th>
+              <th style="padding:6px;">Topik / Tujuan Pembelajaran</th>
+              <th style="padding:6px;">JP</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${appData.topics.map(t => `
+              <tr>
+                <td style="padding:5px; text-align:center;">${t.p}</td>
+                <td style="padding:5px; text-align:center;">${t.sem}</td>
+                <td style="padding:5px;">${t.bulan}</td>
+                <td style="padding:5px;">${t.bab}</td>
+                <td style="padding:5px;">${t.topic}</td>
+                <td style="padding:5px; text-align:center;">${t.alokasi}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    window.previewFullPromes = () => openPreviewModal('Pratinjau Tabel Promes 40 Pertemuan', buildFullPromesHTML(), 'Promes_Fisika_Kelas_X_40_Pertemuan');
+    window.downloadFullPromesWord = () => exportHtmlAsWord(buildFullPromesHTML(), 'Promes_Fisika_Kelas_X_40_Pertemuan');
+
+    function renderPerangkat() {
+      document.querySelectorAll('.perangkat-tab').forEach(btn => {
+        btn.className = btn.dataset.perangkat === activePerangkatTab
+          ? 'perangkat-tab px-4 py-2 rounded-xl text-sm font-bold bg-emeraldDeep text-white shadow-sm transition'
+          : 'perangkat-tab px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition';
+      });
+
+      document.getElementById('promes-export-actions').classList.toggle('hidden', activePerangkatTab !== 'promes');
+
+      const semFilter = document.getElementById('filter-semester').value;
+      const query = document.getElementById('search-perangkat').value.toLowerCase();
+      const filtered = appData.topics.filter(t => {
+        const matchSem = semFilter === 'all' || t.sem === semFilter;
+        const matchQ = t.topic.toLowerCase().includes(query) || t.bab.toLowerCase().includes(query) || `p${t.p}`.includes(query);
+        return matchSem && matchQ;
+      });
+
+      const container = document.getElementById('perangkat-container');
+
+      if (activePerangkatTab === 'promes') {
+        // PROMES DALAM BENTUK TABEL LENGKAP 40 PERTEMUAN
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm text-left">
+                <thead class="bg-emeraldDeep text-white text-[11px] uppercase tracking-wider">
+                  <tr>
+                    <th class="py-3 px-3 text-center">P</th>
+                    <th class="py-3 px-3">Semester</th>
+                    <th class="py-3 px-3">Bulan/Minggu</th>
+                    <th class="py-3 px-3">Bab</th>
+                    <th class="py-3 px-4">Tujuan Pembelajaran / Topik</th>
+                    <th class="py-3 px-3 text-center">JP</th>
+                    <th class="py-3 px-4 text-center">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${filtered.map(t => `
+                    <tr class="hover:bg-emerald-50/40 transition">
+                      <td class="py-3 px-3 text-center font-extrabold text-emeraldDeep">${t.p}</td>
+                      <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${t.sem === 'Ganjil' ? 'bg-emerald-100 text-emeraldDeep' : 'bg-amber-100 text-amber-800'}">${t.sem}</span></td>
+                      <td class="py-3 px-3 text-slate-500 whitespace-nowrap">${t.bulan}</td>
+                      <td class="py-3 px-3 font-semibold text-amber-700 whitespace-nowrap">${t.bab}</td>
+                      <td class="py-3 px-4 font-medium text-slate-800">${t.topic}</td>
+                      <td class="py-3 px-3 text-center text-slate-600">${t.alokasi}</td>
+                      <td class="py-3 px-4 text-center whitespace-nowrap">
+                        <div class="flex items-center justify-center gap-1">
+                          <button onclick="previewPerangkat('modul', ${t.p})" title="Pratinjau Modul" class="px-2 py-1 rounded bg-emerald-100 text-emeraldDeep hover:bg-emerald-200"><i class="fa-solid fa-eye"></i></button>
+                          ${isTeacher() ? `
+                            <button onclick="openEditModal(${t.p})" title="Edit Baris" class="px-2 py-1 rounded bg-amber-100 text-amber-800 hover:bg-amber-200"><i class="fa-solid fa-pen"></i></button>
+                            <button onclick="deleteTopic(${t.p})" title="Hapus Baris" class="px-2 py-1 rounded bg-rose-100 text-rose-700 hover:bg-rose-200"><i class="fa-solid fa-trash"></i></button>
+                          ` : ''}
+                        </div>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else {
+        // KARTU MODUL AJAR / BAHAN AJAR / LKPD
+        container.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${filtered.map(t => `
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-emerald-300 transition flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${t.sem === 'Ganjil' ? 'bg-emerald-100 text-emeraldDeep' : 'bg-amber-100 text-amber-800'}">P${t.p} • ${t.sem}</span>
+                  <span class="text-[11px] text-slate-400 font-semibold">${t.bulan} • ${t.alokasi}</span>
+                </div>
+                <p class="text-[11px] font-bold text-amber-600">${t.bab}</p>
+                <h3 class="font-bold text-slate-800 text-sm mt-0.5">${t.topic}</h3>
+                <div class="mt-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
+                  ${t.rumus}
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100">
+                <button onclick="previewPerangkat('${activePerangkatTab}', ${t.p})" class="flex-1 bg-emeraldDeep hover:bg-emeraldMid text-white text-xs font-semibold py-2 px-3 rounded-lg transition">
+                  <i class="fa-solid fa-eye mr-1"></i> Pratinjau
+                </button>
+                <button onclick="downloadPerangkatWord('${activePerangkatTab}', ${t.p})" class="bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-semibold py-2 px-2.5 rounded-lg transition">
+                  <i class="fa-solid fa-file-word"></i>
+                </button>
+                <button onclick="printPerangkatPDF('${activePerangkatTab}', ${t.p})" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold py-2 px-2.5 rounded-lg transition">
+                  <i class="fa-solid fa-file-pdf"></i>
+                </button>
+                ${isTeacher() ? `
+                  <button onclick="openEditModal(${t.p})" class="bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold py-2 px-2.5 rounded-lg transition"><i class="fa-solid fa-pen"></i></button>
+                  <button onclick="deleteTopic(${t.p})" class="bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold py-2 px-2.5 rounded-lg transition"><i class="fa-solid fa-trash"></i></button>
+                ` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>`;
+      }
+      renderMath(container);
+    }
+
+    document.querySelectorAll('.perangkat-tab').forEach(btn => {
+      btn.addEventListener('click', () => { activePerangkatTab = btn.dataset.perangkat; renderPerangkat(); });
+    });
+    document.getElementById('filter-semester').addEventListener('change', renderPerangkat);
+    document.getElementById('search-perangkat').addEventListener('input', renderPerangkat);
+
+    // EDIT & HAPUS (MODE GURU)
+    window.openEditModal = function(p) {
+      if (!isTeacher()) return showToast('Aktifkan Mode Guru untuk mengedit.', 'warning');
+      const t = appData.topics.find(x => x.p === p);
+      if (!t) return;
+      document.getElementById('edit-modal-title').textContent = `Edit Data Pertemuan ${t.p}`;
+      document.getElementById('edit-p-num').value = t.p;
+      document.getElementById('edit-bab').value = t.bab;
+      document.getElementById('edit-bulan').value = t.bulan;
+      document.getElementById('edit-topic').value = t.topic;
+      document.getElementById('edit-alokasi').value = t.alokasi;
+      document.getElementById('edit-nilai').value = t.nilaiIslam;
+      document.getElementById('edit-rumus').value = t.rumus;
+      document.getElementById('edit-materi').value = t.materi;
+      const modal = document.getElementById('edit-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+    window.closeEditModal = function() {
+      const modal = document.getElementById('edit-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+    document.getElementById('edit-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const p = parseInt(document.getElementById('edit-p-num').value);
+      const t = appData.topics.find(x => x.p === p);
+      if (t) {
+        t.bab = document.getElementById('edit-bab').value.trim();
+        t.bulan = document.getElementById('edit-bulan').value.trim();
+        t.topic = document.getElementById('edit-topic').value.trim();
+        t.alokasi = document.getElementById('edit-alokasi').value.trim();
+        t.nilaiIslam = document.getElementById('edit-nilai').value.trim();
+        t.rumus = document.getElementById('edit-rumus').value.trim();
+        t.materi = document.getElementById('edit-materi').value.trim();
+        saveAppData(appData);
+        renderPerangkat();
+        initTugasDropdown();
+        closeEditModal();
+        showToast(`Pertemuan ${p} berhasil diperbarui & tersimpan permanen.`);
+      }
+    });
+
+    window.deleteTopic = function(p) {
+      if (!isTeacher()) return;
+      if (confirm(`Hapus Pertemuan ${p} dari daftar perangkat pembelajaran?`)) {
+        appData.topics = appData.topics.filter(x => x.p !== p);
+        saveAppData(appData);
+        renderPerangkat();
+        initTugasDropdown();
+        showToast(`Pertemuan ${p} telah dihapus.`);
+      }
+    };
+
+    // PRATINJAU & EKSPOR WORD/PDF
+    function exportHtmlAsWord(htmlContent, filename) {
+      const fullHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>${filename}</title></head><body>${htmlContent}</body></html>`;
+      const blob = new Blob(['\ufeff', fullHtml], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `${filename}.doc`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Mengunduh ${filename}.doc...`);
+    }
+
+    function openPreviewModal(title, htmlContent, wordFilename) {
+      document.getElementById('preview-modal-title').textContent = title;
+      const area = document.getElementById('preview-print-area');
+      area.innerHTML = htmlContent;
+      renderMath(area);
+      document.getElementById('btn-modal-word').onclick = () => exportHtmlAsWord(htmlContent, wordFilename);
+      const modal = document.getElementById('preview-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    window.closePreviewModal = () => {
+      const modal = document.getElementById('preview-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+    window.previewPerangkat = (type, p) => {
+      const t = appData.topics.find(x => x.p === p);
+      if (t) openPreviewModal(`${type.toUpperCase()} — Pertemuan ${p}`, buildDocContent(type, t), `${type.toUpperCase()}_Fisika_P${p}`);
+    };
+    window.downloadPerangkatWord = (type, p) => {
+      const t = appData.topics.find(x => x.p === p);
+      if (t) exportHtmlAsWord(buildDocContent(type, t), `${type.toUpperCase()}_Fisika_P${p}`);
+    };
+    window.printPerangkatPDF = (type, p) => {
+      window.previewPerangkat(type, p);
+      setTimeout(() => window.print(), 400);
+    };
+
+    // =========================================================================
+    // 7. KUIS FISIKA & TES SUMATIF (STANDAR TKA + KATEX)
+    // =========================================================================
+    function generateTkaQuestions(t) {
+      return [
+        {
+          type: 'PG',
+          question: `[PG] Persamaan kunci yang paling tepat terkait topik "${t.topic}" (${t.bab}) adalah:`,
+          options: [t.rumus, '$F = \\frac{q_1 q_2}{r^2}$', '$P \\cdot V = n R T$', '$\\tau = r \\times F$'],
+          correct: 0,
+          explanation: `Persamaan yang sesuai untuk ${t.topic} adalah ${t.rumus}.`
+        },
+        {
+          type: 'PGK',
+          question: `[PGK - Pilih lebih dari satu] Pernyataan yang BENAR tentang "${t.topic}" adalah:`,
+          options: [
+            'Merupakan bagian dari pembelajaran Fisika Kelas X di SMAS Buq’atun Mubarakah',
+            `Berkaitan dengan nilai kepesantrenan: ${t.nilaiIslam}`,
+            'Tidak perlu menggunakan satuan SI yang konsisten',
+            'Melatih daya nalar kritis dan pemecahan masalah nyata'
+          ],
+          correct: [0, 1, 3],
+          explanation: 'Satuan SI wajib digunakan secara konsisten dalam setiap analisis fisika.'
+        },
+        {
+          type: 'MCMA',
+          question: `[MCMA - Benar/Salah] Tentukan kebenaran pernyataan berikut:`,
+          statements: [
+            { text: `Topik "${t.topic}" dipelajari pada Semester ${t.sem}.`, answer: 'Benar' },
+            { text: 'Ketelitian dan kejujuran data tidak diperlukan dalam eksperimen fisika.', answer: 'Salah' },
+            { text: 'Keteraturan hukum fisika mencerminkan kebesaran Allah SWT.', answer: 'Benar' }
+          ],
+          explanation: 'Jujur dan teliti adalah syarat mutlak kerja ilmiah sekaligus akhlak santri.'
+        },
+        {
+          type: 'MATCH',
+          question: '[Menjodohkan] Pasangkan konsep berikut dengan makna yang tepat:',
+          pairs: [
+            { left: 'Kejujuran Ukur', right: 'Sifat Shiddiq saat membaca skala' },
+            { left: 'Hukum Alam Pasti', right: 'Sunnatullah (QS. Al-Qamar: 49)' },
+            { left: 'Hemat Energi', right: 'Tidak mubazir (QS. Al-A’raf: 31)' }
+          ],
+          explanation: 'Setiap konsep fisika memiliki keterkaitan erat dengan akhlak mulia.'
+        }
+      ];
+    }
+
+    function renderKuisCatalog() {
+      const semFilter = document.getElementById('filter-kuis-semester').value;
+      const filtered = appData.topics.filter(t => semFilter === 'all' || t.sem === semFilter);
+      const grid = document.getElementById('kuis-grid');
+      grid.innerHTML = filtered.map(t => `
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm hover:border-amber-400 transition flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${t.sem === 'Ganjil' ? 'bg-emerald-100 text-emeraldDeep' : 'bg-amber-100 text-amber-800'}">P${t.p} • ${t.sem}</span>
+              <span class="text-[10px] font-bold text-slate-400">4 Soal TKA</span>
+            </div>
+            <h3 class="font-bold text-slate-800 text-sm line-clamp-2">${t.topic}</h3>
+          </div>
+          <button onclick="startQuiz('Kuis', 'Kuis P${t.p}: ${t.topic.replace(/'/g, '')}', ${t.p}, 15)"
+            class="w-full bg-emeraldDeep hover:bg-emeraldMid text-white text-xs font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-play"></i> Mulai Kuis
+          </button>
+        </div>
+      `).join('');
+    }
+    document.getElementById('filter-kuis-semester').addEventListener('change', renderKuisCatalog);
+
+    function renderSumatifList() {
+      document.querySelectorAll('.sumatif-tab').forEach(btn => {
+        btn.className = btn.dataset.sumatif === activeSumatifTab
+          ? 'sumatif-tab px-4 py-2 rounded-xl text-sm font-bold bg-emeraldDeep text-white shadow-sm transition'
+          : 'sumatif-tab px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition';
+      });
+      const list = SUMATIF_LIST.filter(s => s.type === activeSumatifTab);
+      const container = document.getElementById('sumatif-list');
+      container.innerHTML = list.map(s => `
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 uppercase">${s.type}</span>
+              <span class="text-xs text-slate-500 font-semibold"><i class="fa-regular fa-clock mr-1"></i> ${s.duration} Menit</span>
+            </div>
+            <h3 class="text-lg font-bold text-emeraldDeep">${s.title}</h3>
+            <p class="text-sm text-slate-600 mt-1">${s.desc}</p>
+          </div>
+          <button onclick="startSumatif('${s.title}', ${s.duration})"
+            class="bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold py-2.5 px-5 rounded-xl text-sm shadow transition w-fit flex items-center gap-2">
+            <i class="fa-solid fa-pen-to-square"></i> Mulai Ujian
+          </button>
+        </div>
+      `).join('');
+      renderMath(container);
+    }
+    document.querySelectorAll('.sumatif-tab').forEach(btn => {
+      btn.addEventListener('click', () => { activeSumatifTab = btn.dataset.sumatif; renderSumatifList(); });
+    });
+
+    window.startSumatif = (title, minutes) => { navigateTo('kuis'); window.startQuiz('Sumatif', title, 21, minutes); };
+
+    window.startQuiz = function(category, title, pNumber, minutes) {
+      const topicObj = appData.topics.find(x => x.p === pNumber) || appData.topics[0];
+      const questions = generateTkaQuestions(topicObj);
+      document.getElementById('kuis-catalog-view').classList.add('hidden');
+      const runner = document.getElementById('quiz-runner-view');
+      runner.classList.remove('hidden');
+
+      let timeLeft = minutes * 60;
+      const updateTimerText = () => {
+        const el = document.getElementById('quiz-timer');
+        if (el) el.textContent = `${String(Math.floor(timeLeft/60)).padStart(2,'0')}:${String(timeLeft%60).padStart(2,'0')}`;
+      };
+
+      runner.innerHTML = `
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3 sticky top-2 z-20">
+          <div>
+            <span class="text-[11px] font-bold uppercase text-amber-600">${category} • Standar TKA</span>
+            <h2 class="text-base sm:text-lg font-extrabold text-emeraldDeep">${title}</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-bold text-sm"><i class="fa-regular fa-clock mr-1"></i> <span id="quiz-timer">--:--</span></div>
+            <button onclick="navigateTo('kuis')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
+          </div>
+        </div>
+        <form id="active-quiz-form" class="space-y-5">
+          ${questions.map((q, idx) => {
+            if (q.type === 'PG') return `<div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm"><p class="font-bold text-slate-800 mb-3">${idx+1}. ${q.question}</p><div class="space-y-2">${q.options.map((opt, oi) => `<label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-emerald-50/50 cursor-pointer text-sm"><input type="radio" name="q-pg" value="${oi}" required class="accent-emerald-700"/><span>${opt}</span></label>`).join('')}</div></div>`;
+            if (q.type === 'PGK') return `<div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm"><p class="font-bold text-slate-800 mb-3">${idx+1}. ${q.question}</p><div class="space-y-2">${q.options.map((opt, oi) => `<label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-emerald-50/50 cursor-pointer text-sm"><input type="checkbox" name="q-pgk" value="${oi}" class="accent-emerald-700"/><span>${opt}</span></label>`).join('')}</div></div>`;
+            if (q.type === 'MCMA') return `<div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm overflow-x-auto"><p class="font-bold text-slate-800 mb-3">${idx+1}. ${q.question}</p><table class="w-full text-sm border border-slate-200"><thead class="bg-slate-50 text-xs"><tr><th class="p-3 text-left">Pernyataan</th><th class="p-3 w-20">Benar</th><th class="p-3 w-20">Salah</th></tr></thead><tbody class="divide-y divide-slate-200">${q.statements.map((st, si) => `<tr><td class="p-3">${st.text}</td><td class="p-3 text-center"><input type="radio" name="mcma-${si}" value="Benar" required/></td><td class="p-3 text-center"><input type="radio" name="mcma-${si}" value="Salah" required/></td></tr>`).join('')}</tbody></table></div>`;
+            return `<div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm"><p class="font-bold text-slate-800 mb-3">${idx+1}. ${q.question}</p><div class="space-y-2">${q.pairs.map((pair, pi) => `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="font-semibold text-sm text-emeraldDeep">${pair.left}</span><select name="match-${pi}" required class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm"><option value="">-- Pilih Pasangan --</option>${q.pairs.map(p => `<option value="${p.right}">${p.right}</option>`).join('')}</select></div>`).join('')}</div></div>`;
+          }).join('')}
+          <button type="submit" class="bg-emeraldDeep hover:bg-emeraldMid text-white font-bold py-3.5 px-8 rounded-xl shadow-lg transition"><i class="fa-solid fa-check-double mr-1.5"></i> Selesai & Nilai</button>
+        </form>
+        <div id="quiz-result-box" class="hidden"></div>
+      `;
+      renderMath(runner);
+      updateTimerText();
+      activeQuizTimer = setInterval(() => { timeLeft--; updateTimerText(); if (timeLeft <= 0) clearInterval(activeQuizTimer); }, 1000);
+
+      document.getElementById('active-quiz-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        clearInterval(activeQuizTimer);
+        let pts = 0;
+        const fd = new FormData(e.target);
+        if (parseInt(fd.get('q-pg')) === questions[0].correct) pts += 25;
+        const pgk = [...e.target.querySelectorAll('input[name="q-pgk"]:checked')].map(c => parseInt(c.value)).sort().join(',');
+        if (pgk === questions[1].correct.slice().sort().join(',')) pts += 25;
+        let mRight = 0; questions[2].statements.forEach((st, si) => { if (fd.get(`mcma-${si}`) === st.answer) mRight++; });
+        pts += Math.round((mRight / questions[2].statements.length) * 25);
+        let mtRight = 0; questions[3].pairs.forEach((pair, pi) => { if (fd.get(`match-${pi}`) === pair.right) mtRight++; });
+        pts += Math.round((mtRight / questions[3].pairs.length) * 25);
+
+        appData.scores.unshift({ id: 's-' + Date.now(), date: new Date().toISOString().split('T')[0], category: category === 'Kuis' ? 'Kuis' : 'Tes Sumatif', title, score: pts });
+        saveAppData(appData);
+        e.target.classList.add('hidden');
+        const res = document.getElementById('quiz-result-box');
+        res.classList.remove('hidden');
+        res.innerHTML = `<div class="bg-white rounded-3xl p-8 border-2 border-emerald-200 shadow-lg text-center space-y-4">
+          <h3 class="text-2xl font-extrabold text-emeraldDeep">Alhamdulillah, Selesai!</h3>
+          <div class="inline-block px-8 py-4 rounded-2xl bg-emeraldDeep text-white"><p class="text-xs text-amber-300 font-bold uppercase">Skor Akhir</p><p class="text-4xl font-extrabold mt-1">${pts}</p></div>
+          <div class="text-left max-w-2xl mx-auto bg-slate-50 rounded-2xl p-4 space-y-2 text-xs text-slate-700 border border-slate-200">${questions.map((q, i) => `<p><strong>Soal ${i+1}:</strong> ${q.explanation}</p>`).join('')}</div>
+          <div class="flex justify-center gap-3"><button onclick="navigateTo('rekap')" class="bg-amber-500 text-emerald-950 font-bold py-2.5 px-5 rounded-xl text-sm">Lihat Rekap Nilai</button><button onclick="navigateTo('kuis')" class="bg-slate-200 text-slate-800 font-bold py-2.5 px-5 rounded-xl text-sm">Kembali</button></div>
+        </div>`;
+        renderMath(res);
+        showToast(`Nilai ${pts} tersimpan permanen!`);
+      });
+    };
+
+    // =========================================================================
+    // 8. REKAP NILAI & ARSIP + KUMPUL TUGAS
+    // =========================================================================
+    function getPredikat(score) {
+      if (score >= 90) return { label: 'A (Sangat Baik)', cls: 'bg-emerald-100 text-emeraldDeep' };
+      if (score >= 80) return { label: 'B (Baik)', cls: 'bg-blue-100 text-blue-800' };
+      if (score >= 70) return { label: 'C (Cukup)', cls: 'bg-amber-100 text-amber-800' };
+      return { label: 'D (Remedial)', cls: 'bg-rose-100 text-rose-800' };
+    }
+
+    function renderRekap() {
+      document.getElementById('rekap-count-badge').textContent = `${appData.scores.length} Data`;
+      document.getElementById('rekap-table-body').innerHTML = appData.scores.map((s, idx) => {
+        const pred = getPredikat(s.score);
+        return `<tr class="hover:bg-slate-50">
+          <td class="py-3.5 px-4 text-slate-500">${idx+1}</td>
+          <td class="py-3.5 px-4 text-slate-600">${s.date}</td>
+          <td class="py-3.5 px-4"><span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">${s.category}</span></td>
+          <td class="py-3.5 px-4 font-semibold text-slate-800">${s.title}</td>
+          <td class="py-3.5 px-4 text-center font-extrabold text-emeraldDeep">${s.score}</td>
+          <td class="py-3.5 px-4 text-center"><span class="text-xs font-bold px-2.5 py-1 rounded-full ${pred.cls}">${pred.label}</span></td>
+          ${isTeacher() ? `<td class="py-3.5 px-4 text-center"><button onclick="deleteScore('${s.id}')" class="px-2 py-1 rounded bg-rose-100 text-rose-700 hover:bg-rose-200"><i class="fa-solid fa-trash"></i></button></td>` : ''}
+        </tr>`;
+      }).join('');
+      document.getElementById('rekap-chart').innerHTML = appData.scores.slice(0, 10).reverse().map(s => `
+        <div class="flex flex-col items-center gap-1 min-w-[56px] flex-1">
+          <span class="text-xs font-bold text-emeraldDeep">${s.score}</span>
+          <div class="w-full max-w-[44px] bg-gradient-to-t from-emeraldDeep to-emerald-400 rounded-t-lg" style="height:${Math.max(12, s.score)}px"></div>
+          <span class="text-[10px] text-slate-500 truncate max-w-[56px]">${s.category}</span>
+        </div>
+      `).join('');
+    }
+    window.deleteScore = (id) => {
+      if (!isTeacher()) return;
+      if (confirm('Hapus nilai ini?')) {
+        appData.scores = appData.scores.filter(s => s.id !== id);
+        saveAppData(appData);
+        renderRekap();
+        showToast('Data nilai dihapus.');
+      }
+    };
+
+    function buildRekapHTML() {
+      const avg = appData.scores.length ? Math.round(appData.scores.reduce((a, b) => a + b.score, 0) / appData.scores.length) : 0;
+      return `${buildKopSuratHTML()}<div style="font-family:Arial,sans-serif;font-size:12px;">
+        <h2 style="text-align:center;color:#064e3b;">LAPORAN REKAP NILAI FISIKA KELAS X</h2>
+        <p><strong>Nama:</strong> ${currentSession?.nama || '-'} | <strong>Rata-rata:</strong> ${avg}</p>
+        <table border="1" style="width:100%;border-collapse:collapse;margin-top:10px;">
+          <thead style="background:#064e3b;color:white;"><tr><th style="padding:6px;">No</th><th style="padding:6px;">Tanggal</th><th style="padding:6px;">Kategori</th><th style="padding:6px;">Judul</th><th style="padding:6px;">Nilai</th></tr></thead>
+          <tbody>${appData.scores.map((s,i)=>`<tr><td style="padding:5px;text-align:center;">${i+1}</td><td style="padding:5px;text-align:center;">${s.date}</td><td style="padding:5px;">${s.category}</td><td style="padding:5px;">${s.title}</td><td style="padding:5px;text-align:center;font-weight:bold;">${s.score}</td></tr>`).join('')}</tbody>
+        </table></div>`;
+    }
+    window.openRekapPreview = () => openPreviewModal('Pratinjau Rapor', buildRekapHTML(), 'Rekap_Nilai_Fisika');
+    window.downloadRekapWord = () => exportHtmlAsWord(buildRekapHTML(), 'Rekap_Nilai_Fisika');
+    window.printRekapPDF = () => { window.openRekapPreview(); setTimeout(() => window.print(), 400); };
+
+    function initTugasDropdown() {
+      document.getElementById('tugas-pertemuan').innerHTML = appData.topics.map(t => `<option value="${t.p}">P${t.p} — ${t.topic}</option>`).join('');
+    }
+    function renderTugas() {
+      document.getElementById('tugas-count-badge').textContent = `${appData.tasks.length} Tugas`;
+      document.getElementById('tugas-list').innerHTML = appData.tasks.map(t => `
+        <div class="p-4 hover:bg-slate-50 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emeraldDeep">P${t.pertemuan} • ${t.jenis}</span>
+              <span class="text-xs text-slate-400">${t.date}</span>
+            </div>
+            <h3 class="font-bold text-slate-800 text-sm">${t.title}</h3>
+            <p class="text-xs text-slate-500 mt-0.5">${t.catatan || ''}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full ${t.status === 'Sudah Dinilai' ? 'bg-emerald-100 text-emeraldDeep' : 'bg-amber-100 text-amber-800'}">${t.status}</span>
+            ${isTeacher() ? `<button onclick="deleteTask('${t.id}')" class="px-2 py-1 rounded bg-rose-100 text-rose-700 hover:bg-rose-200"><i class="fa-solid fa-trash"></i></button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+    window.deleteTask = (id) => {
+      if (!isTeacher()) return;
+      if (confirm('Hapus tugas ini?')) {
+        appData.tasks = appData.tasks.filter(t => t.id !== id);
+        saveAppData(appData);
+        renderTugas();
+        showToast('Tugas dihapus.');
+      }
+    };
+    document.getElementById('form-tugas').addEventListener('submit', (e) => {
+      e.preventDefault();
+      appData.tasks.unshift({
+        id: 't-' + Date.now(),
+        date: new Date().toISOString().split('T')[0],
+        pertemuan: document.getElementById('tugas-pertemuan').value,
+        title: document.getElementById('tugas-judul').value.trim(),
+        jenis: document.getElementById('tugas-jenis').value,
+        link: document.getElementById('tugas-link').value.trim(),
+        catatan: document.getElementById('tugas-catatan').value.trim(),
+        status: 'Menunggu Penilaian'
+      });
+      saveAppData(appData);
+      e.target.reset();
+      renderTugas();
+      showToast('Tugas berhasil dikumpulkan & tersimpan permanen!');
+    });
+
+    window.onload = () => {
+      const savedSession = sessionStorage.getItem(SESSION_KEY);
+      if (savedSession) {
+        try { applySession(JSON.parse(savedSession)); } catch (e) {}
+      }
+      renderMath(document.body);
+    };
+  </script>
+</body>
+</html>
