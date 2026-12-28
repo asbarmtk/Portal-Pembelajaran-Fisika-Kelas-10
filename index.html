@@ -3157,50 +3157,1625 @@ function buildDocContent(type, t) {
     };
 
     // =========================================================================
-    // 7. KUIS FISIKA & TES SUMATIF (STANDAR TKA + KATEX)
+    // 7. DATABASE 160 SOAL KUIS BERSTANDAR TKA (40 PERTEMUAN x 4 SOAL)
+    //    Bentuk: 1 PG, 1 PGK, 1 MCMA (Benar/Salah), 1 Menjodohkan
     // =========================================================================
-    function generateTkaQuestions(t) {
-      return [
+    const QUIZ_TKA_DB = {
+      // ======================== BAB 1: PENGUKURAN (P1–P20) ========================
+      1: [
         {
           type: 'PG',
-          question: `[PG] Persamaan kunci yang paling tepat terkait topik "${t.topic}" (${t.bab}) adalah:`,
-          options: [t.rumus, '$F = \\frac{q_1 q_2}{r^2}$', '$P \\cdot V = n R T$', '$\\tau = r \\times F$'],
+          question: 'Seorang santri mempelajari fenomena gema suara adzan dari menara masjid serta menyusun hukum yang menjelaskan pemantulan bunyi tersebut. Kumpulan hukum dan konsep yang teruji tersebut merupakan contoh hakikat fisika sebagai...',
+          options: ['Produk', 'Proses', 'Sikap', 'Hipotesis'],
           correct: 0,
-          explanation: `Persamaan yang sesuai untuk ${t.topic} adalah ${t.rumus}.`
+          explanation: 'Fisika sebagai produk (a body of knowledge) meliputi fakta, konsep, prinsip, hukum, dan teori yang telah teruji kebenarannya.'
         },
         {
           type: 'PGK',
-          question: `[PGK - Pilih lebih dari satu] Pernyataan yang BENAR tentang "${t.topic}" adalah:`,
+          question: 'Manakah di antara pernyataan berikut yang termasuk contoh <strong>fisika sebagai sikap</strong>? (Pilih semua yang benar)',
           options: [
-            'Merupakan bagian dari pembelajaran Fisika Kelas X di SMAS Buq’atun Mubarakah',
-            `Berkaitan dengan nilai kepesantrenan: ${t.nilaiIslam}`,
-            'Tidak perlu menggunakan satuan SI yang konsisten',
-            'Melatih daya nalar kritis dan pemecahan masalah nyata'
+            'Jujur mencatat data praktikum meskipun berbeda dari perkiraan teman',
+            'Hukum Kekekalan Energi Mekanik',
+            'Terbuka menerima bukti eksperimen baru yang lebih akurat',
+            'Melakukan pengukuran diameter kelereng berulang kali'
           ],
-          correct: [0, 1, 3],
-          explanation: 'Satuan SI wajib digunakan secara konsisten dalam setiap analisis fisika.'
+          correct: [0, 2],
+          explanation: 'Jujur (shiddiq) dan terbuka terhadap bukti baru adalah sikap ilmiah. Hukum fisika adalah produk, sedangkan melakukan pengukuran adalah proses.'
         },
         {
           type: 'MCMA',
-          question: `[MCMA - Benar/Salah] Tentukan kebenaran pernyataan berikut:`,
+          question: 'Tentukan kebenaran pernyataan berikut terkait hakikat fisika dalam kehidupan santri!',
           statements: [
-            { text: `Topik "${t.topic}" dipelajari pada Semester ${t.sem}.`, answer: 'Benar' },
-            { text: 'Ketelitian dan kejujuran data tidak diperlukan dalam eksperimen fisika.', answer: 'Salah' },
-            { text: 'Keteraturan hukum fisika mencerminkan kebesaran Allah SWT.', answer: 'Benar' }
+            { text: 'Merumuskan hipotesis sebelum eksperimen termasuk fisika sebagai proses.', answer: 'Benar' },
+            { text: 'Hukum fisika merupakan bagian dari Sunnatullah yang teratur dan pasti.', answer: 'Benar' },
+            { text: 'Gagasan energi kinetik termasuk contoh fisika sebagai sikap ilmiah.', answer: 'Salah' }
           ],
-          explanation: 'Jujur dan teliti adalah syarat mutlak kerja ilmiah sekaligus akhlak santri.'
+          explanation: 'Energi kinetik adalah konsep (produk fisika), bukan sikap ilmiah.'
         },
         {
           type: 'MATCH',
-          question: '[Menjodohkan] Pasangkan konsep berikut dengan makna yang tepat:',
+          question: 'Pasangkan pilar hakikat fisika berikut dengan contoh yang paling tepat:',
           pairs: [
-            { left: 'Kejujuran Ukur', right: 'Sifat Shiddiq saat membaca skala' },
-            { left: 'Hukum Alam Pasti', right: 'Sunnatullah (QS. Al-Qamar: 49)' },
-            { left: 'Hemat Energi', right: 'Tidak mubazir (QS. Al-A’raf: 31)' }
+            { left: 'Produk', right: 'Fakta, konsep, hukum, & teori' },
+            { left: 'Proses', right: 'Observasi, eksperimen, & analisis' },
+            { left: 'Sikap', right: 'Jujur, teliti, & rasa ingin tahu' }
           ],
-          explanation: 'Setiap konsep fisika memiliki keterkaitan erat dengan akhlak mulia.'
+          explanation: 'Tiga pilar hakikat fisika saling melengkapi dalam kerja ilmiah.'
         }
-      ];
+      ],
+      2: [
+        {
+          type: 'PG',
+          question: 'Dalam eksperimen "Pengaruh warna kain terhadap kecepatan pengeringan baju di bawah sinar matahari", variabel yang sengaja diubah-ubah oleh peneliti adalah...',
+          options: ['Warna kain', 'Kecepatan pengeringan kain', 'Intensitas cahaya matahari', 'Jenis dan ukuran kain'],
+          correct: 0,
+          explanation: 'Variabel bebas adalah variabel yang sengaja diubah/divariasikan oleh peneliti, yaitu warna kain.'
+        },
+        {
+          type: 'PGK',
+          question: 'Pilih tindakan yang <strong>SESUAI</strong> dengan aturan Keselamatan Kerja (K3) di laboratorium fisika!',
+          options: [
+            'Membaca petunjuk alat ukur sebelum menggunakannya',
+            'Makan dan minum di dekat rangkaian listrik percobaan',
+            'Melaporkan segera jika ada alat kaca yang retak atau kabel terkelupas',
+            'Menempatkan peralatan secara rapi setelah praktikum selesai'
+          ],
+          correct: [0, 2, 3],
+          explanation: 'Dilarang makan dan minum di dalam area praktikum laboratorium demi keselamatan.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar atau Salah mengenai langkah-langkah metode ilmiah berikut:',
+          statements: [
+            { text: 'Hipotesis dirumuskan setelah eksperimen selesai dilakukan.', answer: 'Salah' },
+            { text: 'Variabel kontrol wajib dijaga tetap sama agar pengujian adil.', answer: 'Benar' },
+            { text: 'Menyimpulkan secara objektif sesuai data mencerminkan sikap tabayyun.', answer: 'Benar' }
+          ],
+          explanation: 'Hipotesis adalah dugaan sementara yang dirumuskan SEBELUM eksperimen.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan jenis variabel eksperimen berikut dengan pengertiannya:',
+          pairs: [
+            { left: 'Variabel Bebas', right: 'Sengaja diubah oleh peneliti' },
+            { left: 'Variabel Terikat', right: 'Diukur atau diamati hasilnya' },
+            { left: 'Variabel Kontrol', right: 'Dijaga konstan selama percobaan' }
+          ],
+          explanation: 'Mengendalikan tiga variabel ini membuat eksperimen terkontrol dan valid.'
+        }
+      ],
+      3: [
+        {
+          type: 'PG',
+          question: 'Di antara pilihan berikut, pasangan besaran pokok beserta satuan Sistem Internasional (SI) yang BENAR adalah...',
+          options: ['Suhu – Kelvin (K)', 'Suhu – Celsius (°C)', 'Massa – Gram (g)', 'Panjang – Sentimeter (cm)'],
+          correct: 0,
+          explanation: 'Satuan SI suhu adalah Kelvin (K), massa adalah kilogram (kg), dan panjang adalah meter (m).'
+        },
+        {
+          type: 'PGK',
+          question: 'Manakah di antara besaran berikut yang merupakan <strong>besaran pokok SI</strong>?',
+          options: ['Kuat arus listrik', 'Berat benda', 'Intensitas cahaya', 'Jumlah zat'],
+          correct: [0, 2, 3],
+          explanation: 'Berat (Newton) adalah besaran turunan, sedangkan kuat arus, intensitas cahaya, dan jumlah zat adalah besaran pokok.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Evaluasi kebenaran pernyataan tentang besaran pokok berikut:',
+          statements: [
+            { text: 'Terdapat tujuh besaran pokok dalam Sistem Internasional (SI).', answer: 'Benar' },
+            { text: 'Satuan SI untuk waktu adalah menit.', answer: 'Salah' },
+            { text: 'Alat ukur intensitas cahaya adalah luxmeter.', answer: 'Benar' }
+          ],
+          explanation: 'Satuan SI untuk waktu adalah sekon (s), bukan menit.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan besaran pokok SI berikut dengan alat ukur yang sesuai:',
+          pairs: [
+            { left: 'Panjang (m)', right: 'Jangka sorong' },
+            { left: 'Kuat Arus (A)', right: 'Amperemeter' },
+            { left: 'Suhu (K)', right: 'Termometer' }
+          ],
+          explanation: 'Setiap besaran pokok memiliki instrumen ukur standar masing-masing.'
+        }
+      ],
+      4: [
+        {
+          type: 'PG',
+          question: 'Sebuah mobil melaju di jalan tol dengan kelajuan $90\\,\\text{km/jam}$. Jika dinyatakan dalam satuan SI ($\\text{m/s}$), kelajuannya adalah...',
+          options: ['$25\\,\\text{m/s}$', '$20\\,\\text{m/s}$', '$30\\,\\text{m/s}$', '$15\\,\\text{m/s}$'],
+          correct: 0,
+          explanation: '$90 \\times \\frac{5}{18} = 25\\,\\text{m/s}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Manakah kelompok besaran berikut yang <strong>seluruhnya adalah besaran turunan</strong>?',
+          options: ['Luas dan Volume', 'Massa dan Kecepatan', 'Gaya dan Usaha', 'Tekanan dan Daya'],
+          correct: [0, 2, 3],
+          explanation: 'Massa adalah besaran pokok sehingga pilihan (B) salah.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Periksa kebenaran konversi satuan berikut:',
+          statements: [
+            { text: '$1\\,\\text{m}^2$ sama dengan $10.000\\,\\text{cm}^2$.', answer: 'Benar' },
+            { text: '$36\\,\\text{km/jam}$ sama dengan $15\\,\\text{m/s}$.', answer: 'Salah' },
+            { text: 'Satuan gaya $1\\,\\text{N}$ setara dengan $1\\,\\text{kg}\\cdot\\text{m/s}^2$.', answer: 'Benar' }
+          ],
+          explanation: '$36\\,\\text{km/jam} = 36 \\times \\frac{5}{18} = 10\\,\\text{m/s}$.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan besaran turunan berikut dengan satuan SI-nya:',
+          pairs: [
+            { left: 'Massa jenis', right: '$\\text{kg/m}^3$' },
+            { left: 'Percepatan', right: '$\\text{m/s}^2$' },
+            { left: 'Energi', right: '$\\text{kg}\\cdot\\text{m}^2/\\text{s}^2$ (Joule)' }
+          ],
+          explanation: 'Satuan besaran turunan diturunkan dari besaran pokok.'
+        }
+      ],
+      5: [
+        {
+          type: 'PG',
+          question: 'Dimensi dari besaran Energi Kinetik ($E_k = \\frac{1}{2}mv^2$) adalah...',
+          options: ['$[M][L]^2[T]^{-2}$', '$[M][L][T]^{-2}$', '$[M][L]^2[T]^{-3}$', '$[M][L]^{-1}[T]^{-2}$'],
+          correct: 0,
+          explanation: '$[E_k] = [M]([L][T]^{-1})^2 = [M][L]^2[T]^{-2}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Pasangan besaran fisika manakah yang memiliki <strong>dimensi yang sama</strong>?',
+          options: ['Usaha dan Energi Kinetik', 'Gaya dan Berat', 'Tekanan dan Gaya', 'Energi Potensial dan Kalor'],
+          correct: [0, 1, 3],
+          explanation: 'Tekanan ($[M][L]^{-1}[T]^{-2}$) berbeda dimensi dengan gaya ($[M][L][T]^{-2}$).'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah pernyataan tentang analisis dimensi:',
+          statements: [
+            { text: 'Konstanta angka murni seperti $\\frac{1}{2}$ tidak memiliki dimensi.', answer: 'Benar' },
+            { text: 'Dimensi gaya adalah $[M][L]^2[T]^{-2}$.', answer: 'Salah' },
+            { text: 'Analisis dimensi dapat digunakan untuk menguji kebenaran rumus.', answer: 'Benar' }
+          ],
+          explanation: 'Dimensi gaya adalah $[M][L][T]^{-2}$.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan besaran turunan berikut dengan dimensinya:',
+          pairs: [
+            { left: 'Kecepatan', right: '$[L][T]^{-1}$' },
+            { left: 'Gaya', right: '$[M][L][T]^{-2}$' },
+            { left: 'Daya', right: '$[M][L]^2[T]^{-3}$' }
+          ],
+          explanation: 'Pahami pangkat setiap dimensi pokok $[M], [L], [T]$.'
+        }
+      ],
+      6: [
+        {
+          type: 'PG',
+          question: 'Penulisan bilangan $0,000045\\,\\text{m}$ dalam bentuk notasi ilmiah yang benar adalah...',
+          options: ['$4,5 \\times 10^{-5}\\,\\text{m}$', '$45 \\times 10^{-6}\\,\\text{m}$', '$0,45 \\times 10^{-4}\\,\\text{m}$', '$4,5 \\times 10^{5}\\,\\text{m}$'],
+          correct: 0,
+          explanation: 'Syarat notasi ilmiah adalah $1 \\le a < 10$. Koma digeser 5 langkah ke kanan sehingga pangkat $-5$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Manakah penulisan konversi awalan satuan (prefix SI) yang <strong>BENAR</strong>?',
+          options: ['$1\\,\\text{MW} = 10^6\\,\\text{W}$', '$1\\,\\text{nm} = 10^{-9}\\,\\text{m}$', '$1\\,\\mu\\text{m} = 10^{-3}\\,\\text{m}$', '$1\\,\\text{kJ} = 10^3\\,\\text{J}$'],
+          correct: [0, 1, 3],
+          explanation: '$1\\,\\mu\\text{m} = 10^{-6}\\,\\text{m}$, bukan $10^{-3}\\,\\text{m}$.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah untuk pernyataan notasi ilmiah:',
+          statements: [
+            { text: 'Kecepatan cahaya $300.000.000\\,\\text{m/s}$ ditulis $3 \\times 10^8\\,\\text{m/s}$.', answer: 'Benar' },
+            { text: 'Pada bentuk $a \\times 10^n$, nilai $a$ boleh bernilai $12,5$.', answer: 'Salah' },
+            { text: 'Awalan mili (m) berarti faktor pengali $10^{-3}$.', answer: 'Benar' }
+          ],
+          explanation: 'Nilai $a$ wajib memenuhi $1 \\le a < 10$.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan awalan satuan SI berikut dengan nilainya:',
+          pairs: [
+            { left: 'Giga (G)', right: '$10^9$' },
+            { left: 'Mega (M)', right: '$10^6$' },
+            { left: 'Mikro ($\\mu$)', right: '$10^{-6}$' }
+          ],
+          explanation: 'Prefix SI memudahkan penulisan angka sangat besar atau sangat kecil.'
+        }
+      ],
+      7: [
+        {
+          type: 'PG',
+          question: 'Jumlah angka penting (AP) dari hasil pengukuran $0,005040\\,\\text{m}$ adalah...',
+          options: ['4 AP', '2 AP', '3 AP', '7 AP'],
+          correct: 0,
+          explanation: 'Angka nol di kiri (0,00) bukan AP. Angka 5, 0, 4, 0 di belakang desimal adalah AP (total 4 AP).'
+        },
+        {
+          type: 'PGK',
+          question: 'Manakah hasil pengukuran yang memiliki tepat <strong>3 angka penting</strong>?',
+          options: ['$2,50\\,\\text{cm}$', '$0,030\\,\\text{m}$', '$405\\,\\text{g}$', '$1,002\\,\\text{s}$'],
+          correct: [0, 2],
+          explanation: '$0,030$ hanya 2 AP, sedangkan $1,002$ memiliki 4 AP.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan kebenaran aturan angka penting berikut:',
+          statements: [
+            { text: 'Semua angka bukan nol (1–9) adalah angka penting.', answer: 'Benar' },
+            { text: 'Angka nol di depan angka bukan nol pada desimal termasuk AP.', answer: 'Salah' },
+            { text: 'Angka hasil membilang (misal 25 santri) termasuk angka eksak.', answer: 'Benar' }
+          ],
+          explanation: 'Angka nol di sebelah kiri angka bukan nol hanya berfungsi sebagai penunjuk desimal, bukan AP.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan bilangan hasil ukur berikut dengan jumlah angka pentingnya:',
+          pairs: [
+            { left: '$0,025\\,\\text{m}$', right: '2 AP' },
+            { left: '$3,04\\,\\text{cm}$', right: '3 AP' },
+            { left: '$12,50\\,\\text{g}$', right: '4 AP' }
+          ],
+          explanation: 'Perhatikan letak angka nol untuk menentukan AP secara tepat.'
+        }
+      ],
+      8: [
+        {
+          type: 'PG',
+          question: 'Hasil penjumlahan $12,35\\,\\text{cm} + 2,4\\,\\text{cm}$ menurut aturan angka penting adalah...',
+          options: ['$14,8\\,\\text{cm}$', '$14,75\\,\\text{cm}$', '$15\\,\\text{cm}$', '$14,7\\,\\text{cm}$'],
+          correct: 0,
+          explanation: '$12,35 + 2,4 = 14,75$. Mengikuti desimal paling sedikit (1 desimal), dibulatkan menjadi $14,8\\,\\text{cm}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Pernyataan manakah yang <strong>BENAR</strong> mengenai operasi hitung dan pembulatan angka penting?',
+          options: [
+            'Perkalian mengikuti jumlah angka penting paling sedikit',
+            'Penjumlahan mengikuti jumlah angka desimal paling sedikit',
+            'Hasil $2,0 \\times 3,15$ menurut aturan AP adalah $6,30$',
+            'Angka $2,35$ dibulatkan ke genap terdekat menjadi $2,4$'
+          ],
+          correct: [0, 1, 3],
+          explanation: '$2,0$ (2 AP) $\\times 3,15$ (3 AP) harus menghasilkan 2 AP yaitu $6,3$.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Evaluasi hasil perhitungan angka penting berikut:',
+          statements: [
+            { text: 'Luas papan panjang $3,12\\,\\text{m}$ dan lebar $1,5\\,\\text{m}$ adalah $4,7\\,\\text{m}^2$.', answer: 'Benar' },
+            { text: 'Bilangan $2,25$ bila dibulatkan menjadi 2 AP menghasilkan $2,3$.', answer: 'Salah' },
+            { text: 'Penjumlahan tidak boleh menyisakan lebih dari satu angka taksiran.', answer: 'Benar' }
+          ],
+          explanation: 'Menurut aturan genap terdekat, $2,25$ dibulatkan menjadi $2,2$ (genap).'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan operasi berikut dengan aturan pembulatannya:',
+          pairs: [
+            { left: 'Penjumlahan / Pengurangan', right: 'Desimal paling sedikit' },
+            { left: 'Perkalian / Pembagian', right: 'Jumlah AP paling sedikit' },
+            { left: 'Pembulatan angka 5 pas', right: 'Ke angka genap terdekat' }
+          ],
+          explanation: 'Aturan ini mencegah klaim ketelitian palsu dalam perhitungan fisika.'
+        }
+      ],
+      9: [
+        {
+          type: 'PG',
+          question: 'Sebuah mistar memiliki Nilai Skala Terkecil (NST) sebesar $1\\,\\text{mm}$. Jika ujung kiri pensil di angka $2,3\\,\\text{cm}$ dan ujung kanan di angka $14,8\\,\\text{cm}$, maka panjang pensil adalah...',
+          options: ['$12,5\\,\\text{cm}$', '$14,8\\,\\text{cm}$', '$17,1\\,\\text{cm}$', '$12,0\\,\\text{cm}$'],
+          correct: 0,
+          explanation: '$L = 14,8 - 2,3 = 12,5\\,\\text{cm}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Cara membaca skala mistar yang benar untuk menghindari <strong>kesalahan paralaks</strong> adalah...',
+          options: [
+            'Posisi mata tegak lurus tepat di atas garis skala yang dibaca',
+            'Membaca skala dari samping kanan agar terlihat jelas',
+            'Memastikan ujung benda sejajar garis nol (atau catat titik awalnya)',
+            'Menggunakan mistar untuk mengukur ketebalan 1 lembar kertas'
+          ],
+          correct: [0, 2],
+          explanation: 'Membaca dari samping menimbulkan kesalahan paralaks; ketebalan 1 lembar kertas harus diukur dengan mikrometer sekrup.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah pernyataan berikut tentang mistar:',
+          statements: [
+            { text: 'NST mistar biasa adalah $0,1\\,\\text{cm}$ atau $1\\,\\text{mm}$.', answer: 'Benar' },
+            { text: 'Kesalahan paralaks terjadi akibat sudut pandang mata yang miring.', answer: 'Benar' },
+            { text: 'Mistar lebih teliti daripada jangka sorong.', answer: 'Salah' }
+          ],
+          explanation: 'Jangka sorong ($0,01\\,\\text{cm}$) 10 kali lebih teliti daripada mistar ($0,1\\,\\text{cm}$).'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan istilah pengukuran berikut dengan maknanya:',
+          pairs: [
+            { left: 'NST Mistar', right: '$1\\,\\text{mm} = 0,1\\,\\text{cm}$' },
+            { left: 'Kesalahan Paralaks', right: 'Posisi mata tidak tegak lurus' },
+            { left: 'Shiddiq Mengukur', right: 'Membaca skala secara jujur' }
+          ],
+          explanation: 'Ketelitian dan kejujuran adalah inti praktikum pengukuran.'
+        }
+      ],
+      10: [
+        {
+          type: 'PG',
+          question: 'Pengukuran diameter kelereng menggunakan jangka sorong menunjukkan skala utama $2,4\\,\\text{cm}$ dan garis skala nonius ke-6 berimpit lurus dengan skala utama. Hasil pengukurannya adalah...',
+          options: ['$2,46\\,\\text{cm}$', '$2,64\\,\\text{cm}$', '$2,406\\,\\text{cm}$', '$3,00\\,\\text{cm}$'],
+          correct: 0,
+          explanation: '$x = 2,4 + (6 \\times 0,01) = 2,46\\,\\text{cm}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Fungsi utama yang dapat dilakukan oleh sebuah <strong>jangka sorong</strong> adalah...',
+          options: [
+            'Mengukur diameter luar pipa',
+            'Mengukur diameter dalam cincin',
+            'Mengukur kedalaman lubang gelas',
+            'Mengukur massa benda secara langsung'
+          ],
+          correct: [0, 1, 2],
+          explanation: 'Massa diukur menggunakan neraca, bukan jangka sorong.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan kebenaran pernyataan tentang jangka sorong:',
+          statements: [
+            { text: 'Ketelitian jangka sorong umumnya adalah $0,01\\,\\text{cm}$ ($0,1\\,\\text{mm}$).', answer: 'Benar' },
+            { text: 'Rahang dalam digunakan untuk mengukur diameter luar bola.', answer: 'Salah' },
+            { text: 'Skala utama dibaca pada garis terakhir di kiri angka nol skala nonius.', answer: 'Benar' }
+          ],
+          explanation: 'Rahang luar untuk diameter luar; rahang dalam untuk diameter dalam.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan bagian jangka sorong dengan fungsinya:',
+          pairs: [
+            { left: 'Rahang Luar', right: 'Diameter luar & tebal benda' },
+            { left: 'Rahang Dalam', right: 'Diameter dalam pipa/tabung' },
+            { left: 'Ekor (Tangkai)', right: 'Kedalaman lubang/wadah' }
+          ],
+          explanation: 'Gunakan bagian jangka sorong sesuai dimensi benda yang diukur.'
+        }
+      ],
+      11: [
+        {
+          type: 'PG',
+          question: 'Hasil pengukuran ketebalan plat logam dengan mikrometer sekrup menunjukkan skala utama $4,5\\,\\text{mm}$ dan skala putar sejajar di angka $23$. Hasil pengukurannya adalah...',
+          options: ['$4,73\\,\\text{mm}$', '$4,23\\,\\text{mm}$', '$6,80\\,\\text{mm}$', '$4,523\\,\\text{mm}$'],
+          correct: 0,
+          explanation: '$x = 4,5 + (23 \\times 0,01) = 4,73\\,\\text{mm}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Benda manakah yang paling tepat diukur menggunakan <strong>mikrometer sekrup</strong>?',
+          options: ['Ketebalan selembar kertas', 'Diameter kawat tembaga', 'Panjang halaman sekolah', 'Tebal uang logam'],
+          correct: [0, 1, 3],
+          explanation: 'Mikrometer sekrup khusus untuk dimensi sangat tipis/kecil hingga ketelitian $0,01\\,\\text{mm}$.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Periksa pernyataan tentang mikrometer sekrup berikut:',
+          statements: [
+            { text: 'Ketelitian mikrometer sekrup mencapai $0,01\\,\\text{mm}$.', answer: 'Benar' },
+            { text: 'Ratchet diputar agar tekanan jepit konstan dan benda tidak penyok.', answer: 'Benar' },
+            { text: 'Mengukur 50 lembar kertas lalu dibagi 50 memperbesar kesalahan relatif.', answer: 'Salah' }
+          ],
+          explanation: 'Mengukur banyak lembar sekaligus justru memperkecil ketidakpastian relatif.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan bagian mikrometer sekrup dengan fungsinya:',
+          pairs: [
+            { left: 'Ratchet knob', right: 'Menjaga tekanan jepit konstan' },
+            { left: 'Skala Utama', right: 'Membaca angka mm & 0,5 mm' },
+            { left: 'Skala Putar', right: 'Membaca kelipatan 0,01 mm' }
+          ],
+          explanation: 'Semua bagian mikrometer bekerja selaras untuk akurasi tinggi.'
+        }
+      ],
+      12: [
+        {
+          type: 'PG',
+          question: 'Pada penimbangan batu dengan neraca Ohaus tiga lengan, terbaca lengan ratusan = $300\\,\\text{g}$, puluhan = $40\\,\\text{g}$, dan satuan = $6,5\\,\\text{g}$. Massa batu dalam kg adalah...',
+          options: ['$0,3465\\,\\text{kg}$', '$3,465\\,\\text{kg}$', '$34,65\\,\\text{kg}$', '$346,5\\,\\text{kg}$'],
+          correct: 0,
+          explanation: '$m = 346,5\\,\\text{g} = 0,3465\\,\\text{kg}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Prosedur yang <strong>WAJIB</strong> dilakukan saat menimbang dengan neraca Ohaus adalah...',
+          options: [
+            'Melakukan kalibrasi titik nol sebelum meletakkan benda',
+            'Menggeser beban dari lengan terbesar hingga terkecil',
+            'Langsung menimbang meskipun jarum menunjuk angka +2 g',
+            'Menjumlahkan nilai bacaan ketiga lengan secara teliti'
+          ],
+          correct: [0, 1, 3],
+          explanation: 'Jarum yang tidak berada di nol akan menyebabkan kesalahan sistematis.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah terkait pengukuran massa:',
+          statements: [
+            { text: 'Neraca Ohaus bekerja berdasarkan prinsip kesetimbangan lengan.', answer: 'Benar' },
+            { text: 'Jika titik nol bergeser +2 g, hasil bacaan 152 g berarti massa asli 154 g.', answer: 'Salah' },
+            { text: 'Kalibrasi timbangan sejalan dengan nilai amanah dalam Islam.', answer: 'Benar' }
+          ],
+          explanation: 'Massa asli adalah $152 - 2 = 150\\,\\text{g}$.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan lengan neraca Ohaus tiga lengan dengan rentangnya:',
+          pairs: [
+            { left: 'Lengan Belakang', right: 'Ratusan gram (0–500 g)' },
+            { left: 'Lengan Tengah', right: 'Puluhan gram (0–100 g)' },
+            { left: 'Lengan Depan', right: 'Satuan gram (0–10 g)' }
+          ],
+          explanation: 'Jumlahkan ketiga skala untuk memperoleh massa total.'
+        }
+      ],
+      13: [
+        {
+          type: 'PG',
+          question: 'Suhu ruang kelas tercatat $27^\\circ\\text{C}$. Jika dinyatakan dalam skala SI (Kelvin), suhunya adalah...',
+          options: ['$300,15\\,\\text{K}$', '$246,15\\,\\text{K}$', '$273,15\\,\\text{K}$', '$327,15\\,\\text{K}$'],
+          correct: 0,
+          explanation: '$T = t + 273,15 = 27 + 273,15 = 300,15\\,\\text{K}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Pernyataan yang tepat mengenai penggunaan <strong>stopwatch</strong> dalam praktikum fisika adalah...',
+          options: [
+            'Stopwatch digital umumnya lebih teliti ($0,01\\,\\text{s}$) dibanding analog',
+            'Mengukur 10 ayunan bandul lalu dibagi 10 mengurangi pengaruh waktu reaksi',
+            'Selisih pembacaan antar pengamat tidak mungkin terjadi',
+            'Satuan SI untuk waktu yang diukur stopwatch adalah sekon (s)'
+          ],
+          correct: [0, 1, 3],
+          explanation: 'Waktu reaksi manusia saat menekan tombol tetap bisa menyebabkan selisih kecil.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah untuk pernyataan suhu dan waktu:',
+          statements: [
+            { text: 'Termometer memanfaatkan sifat pemuaian zat akibat perubahan suhu.', answer: 'Benar' },
+            { text: 'Satuan SI suhu adalah derajat Celsius (°C).', answer: 'Salah' },
+            { text: 'Disiplin waktu ditekankan dalam QS. Al-Ashr.', answer: 'Benar' }
+          ],
+          explanation: 'Satuan SI suhu adalah Kelvin (K).'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan besaran/alat ukur berikut dengan ketelitian atau satuannya:',
+          pairs: [
+            { left: 'Stopwatch digital', right: 'Ketelitian $0,01\\,\\text{s}$' },
+            { left: 'Suhu $0^\\circ\\text{C}$', right: '$273,15\\,\\text{K}$' },
+            { left: 'Periode bandul ($T$)', right: 'Waktu untuk 1 ayunan' }
+          ],
+          explanation: 'Konversi skala dan teknik baca menentukan akurasi data.'
+        }
+      ],
+      14: [
+        {
+          type: 'PG',
+          question: 'Kesalahan pengukuran yang menyebabkan hasil selalu melenceng ke satu arah (misal terlalu besar terus-menerus akibat titik nol bergeser) disebut kesalahan...',
+          options: ['Sistematis', 'Acak', 'Paralaks saja', 'Relatif'],
+          correct: 0,
+          explanation: 'Kesalahan sistematis berasal dari kalibrasi/titik nol/alat rusak dan selalu menggeser hasil ke satu arah.'
+        },
+        {
+          type: 'PGK',
+          question: 'Manakah yang termasuk penyebab <strong>kesalahan acak</strong> dalam eksperimen?',
+          options: [
+            'Getaran meja saat menimbang',
+            'Fluktuasi suhu ruangan yang berubah-ubah',
+            'Ujung mistar yang patah atau aus',
+            'Kelelahan atau refleks tangan pengamat'
+          ],
+          correct: [0, 1, 3],
+          explanation: 'Ujung mistar aus/patah adalah kesalahan sistematis.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Evaluasi pernyataan berikut mengenai galat pengukuran:',
+          statements: [
+            { text: 'Mengulang percobaan 50 kali dapat menghilangkan kesalahan sistematis.', answer: 'Salah' },
+            { text: 'Kesalahan acak dapat diminimalisasi dengan pengukuran berulang.', answer: 'Benar' },
+            { text: 'Sikap tawadhu mengakui keterbatasan alat buatan manusia.', answer: 'Benar' }
+          ],
+          explanation: 'Kesalahan sistematis hanya bisa diatasi dengan kalibrasi ulang atau ganti alat.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan jenis kesalahan dengan solusi perbaikannya:',
+          pairs: [
+            { left: 'Kesalahan Titik Nol', right: 'Kalibrasi ulang alat' },
+            { left: 'Kesalahan Acak', right: 'Pengukuran berulang & rata-rata' },
+            { left: 'Kesalahan Paralaks', right: 'Posisi mata tegak lurus' }
+          ],
+          explanation: 'Solusi yang tepat bergantung pada jenis kesalahan yang terjadi.'
+        }
+      ],
+      15: [
+        {
+          type: 'PG',
+          question: 'Jika panjang buku diukur tunggal dengan mistar ($\\text{NST} = 0,1\\,\\text{cm}$) dan terbaca $21,4\\,\\text{cm}$, maka penulisan laporan lengkapnya adalah...',
+          options: ['$(21,40 \\pm 0,05)\\,\\text{cm}$', '$(21,4 \\pm 0,1)\\,\\text{cm}$', '$(21,40 \\pm 0,005)\\,\\text{cm}$', '$(21,4 \\pm 0,5)\\,\\text{cm}$'],
+          correct: 0,
+          explanation: '$\\Delta x = \\frac{1}{2}(0,1) = 0,05\\,\\text{cm}$. Desimal $x_0$ disamakan dengan $\\Delta x$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Hasil ukur tunggal diameter kawat adalah $(2,350 \\pm 0,005)\\,\\text{mm}$. Nilai manakah yang berada dalam rentang hasil ukur tersebut?',
+          options: ['$2,340\\,\\text{mm}$', '$2,348\\,\\text{mm}$', '$2,353\\,\\text{mm}$', '$2,360\\,\\text{mm}$'],
+          correct: [1, 2],
+          explanation: 'Rentang nilai adalah $2,350 - 0,005 = 2,345\\,\\text{mm}$ sampai $2,350 + 0,005 = 2,355\\,\\text{mm}$.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah tentang ketidakpastian pengukuran tunggal:',
+          statements: [
+            { text: 'Nilai ketidakpastian mutlak adalah $\\Delta x = \\frac{1}{2}\\text{NST}$.', answer: 'Benar' },
+            { text: 'Ketidakpastian tunggal jangka sorong adalah $0,05\\,\\text{cm}$.', answer: 'Salah' },
+            { text: 'Menyertakan $\\pm \\Delta x$ mencerminkan objektivitas ilmuwan.', answer: 'Benar' }
+          ],
+          explanation: 'Jangka sorong memiliki NST $0,01\\,\\text{cm}$, sehingga $\\Delta x = 0,005\\,\\text{cm}$.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan alat ukur berikut dengan ketidakpastian tunggal ($\\Delta x$)-nya:',
+          pairs: [
+            { left: 'Mistar', right: '$0,05\\,\\text{cm}$' },
+            { left: 'Jangka Sorong', right: '$0,005\\,\\text{cm}$' },
+            { left: 'Mikrometer Sekrup', right: '$0,005\\,\\text{mm}$' }
+          ],
+          explanation: 'Masing-masing bernilai setengah dari Nilai Skala Terkecil (NST) alatnya.'
+        }
+      ],
+      16: [
+        {
+          type: 'PG',
+          question: 'Tiga kali pengukuran panjang tali menghasilkan data: $10,0\\,\\text{cm}$; $10,2\\,\\text{cm}$; dan $9,8\\,\\text{cm}$. Nilai terbaik (rata-rata $\\bar{x}$) adalah...',
+          options: ['$10,0\\,\\text{cm}$', '$10,1\\,\\text{cm}$', '$9,9\\,\\text{cm}$', '$10,2\\,\\text{cm}$'],
+          correct: 0,
+          explanation: '$\\bar{x} = \\frac{10,0 + 10,2 + 9,8}{3} = 10,0\\,\\text{cm}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Pernyataan manakah yang <strong>BENAR</strong> mengenai pengukuran berulang?',
+          options: [
+            'Semakin rapat sebaran data, semakin tinggi tingkat presisinya',
+            'Nilai simpangan baku $\\Delta x$ yang kecil menandakan hasil presisi',
+            'Pengukuran berulang memperbesar kesalahan acak',
+            'Nilai terbaik diambil dari rata-rata seluruh data pengukuran'
+          ],
+          correct: [0, 1, 3],
+          explanation: 'Pengukuran berulang justru memperkecil kesalahan acak.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah untuk perbandingan dua kelompok data (sama-sama rata-rata $10,0\\,\\text{cm}$):',
+          statements: [
+            { text: 'Data (10,1; 10,0; 9,9) lebih presisi daripada data (10,8; 9,2; 10,0).', answer: 'Benar' },
+            { text: 'Presisi berarti selalu sama persis dengan nilai referensi tanpa sebaran.', answer: 'Salah' },
+            { text: 'Pengulangan eksperimen melatih sikap sabar dan sungguh-sungguh.', answer: 'Benar' }
+          ],
+          explanation: 'Presisi merujuk pada konsistensi/kerapatan antar data hasil pengukuran.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan simbol statistik pengukuran berulang dengan maknanya:',
+          pairs: [
+            { left: '$\\bar{x}$', right: 'Nilai rata-rata (terbaik)' },
+            { left: '$\\Delta x$', right: 'Simpangan baku rata-rata' },
+            { left: '$n$', right: 'Jumlah pengulangan ukur' }
+          ],
+          explanation: 'Statistik dasar digunakan untuk mengevaluasi kualitas data eksperimen.'
+        }
+      ],
+      17: [
+        {
+          type: 'PG',
+          question: 'Suatu pengukuran menghasilkan $x = (20,0 \\pm 0,2)\\,\\text{cm}$. Nilai ketidakpastian relatif (KSR)-nya adalah...',
+          options: ['$1\\%$', '$0,1\\%$', '$2\\%$', '$10\\%$'],
+          correct: 0,
+          explanation: '$\\text{KSR} = \\frac{0,2}{20,0} \\times 100\\% = 1\\%$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Pernyataan manakah yang sesuai dengan aturan jumlah angka penting dari nilai <strong>KSR</strong>?',
+          options: [
+            'KSR $\\approx 0,1\\%$ berhak dilaporkan 4 AP',
+            'KSR $\\approx 1\\%$ berhak dilaporkan 3 AP',
+            'KSR $\\approx 10\\%$ berhak dilaporkan 2 AP',
+            'Semakin besar KSR, semakin banyak angka penting yang dilaporkan'
+          ],
+          correct: [0, 1, 2],
+          explanation: 'Semakin KECIL KSR, semakin teliti alat dan semakin banyak AP yang berhak dilaporkan.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah untuk analisis KSR berikut:',
+          statements: [
+            { text: 'Jika $\\bar{x} = 12,345\\,\\text{cm}$ dan KSR $= 1\\%$, maka dilaporkan $12,3\\,\\text{cm}$.', answer: 'Benar' },
+            { text: 'KSR dihitung dengan membagi nilai rata-rata dengan ketidakpastian mutlak.', answer: 'Salah' },
+            { text: 'KSR dinyatakan dalam satuan persen (%).', answer: 'Benar' }
+          ],
+          explanation: 'Rumus benar adalah $\\text{KSR} = \\frac{\\Delta x}{\\bar{x}} \\times 100\\%$.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan nilai KSR berikut dengan hak pelaporan jumlah angka pentingnya:',
+          pairs: [
+            { left: 'KSR $\\approx 0,1\\%$', right: '4 Angka Penting' },
+            { left: 'KSR $\\approx 1\\%$', right: '3 Angka Penting' },
+            { left: 'KSR $\\approx 10\\%$', right: '2 Angka Penting' }
+          ],
+          explanation: 'Aturan KSR menjaga kejujuran pelaporan hasil ukur.'
+        }
+      ],
+      18: [
+        {
+          type: 'PG',
+          question: 'Sebuah garis lurus pada grafik melewati titik $(2, 4)$ dan $(6, 12)$. Kemiringan (gradien $m$) garis tersebut adalah...',
+          options: ['$2$', '$0,5$', '$4$', '$8$'],
+          correct: 0,
+          explanation: '$m = \\frac{12 - 4}{6 - 2} = \\frac{8}{4} = 2$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Pernyataan manakah yang <strong>BENAR</strong> dalam menyajikan grafik linear hasil eksperimen?',
+          options: [
+            'Variabel bebas biasanya diletakkan pada sumbu horizontal ($x$)',
+            'Menarik garis best-fit (rata-rata) lebih baik daripada garis zig-zag',
+            'Pada grafik massa ($y$) vs volume ($x$), gradien menyatakan massa jenis ($\\rho$)',
+            'Sumbu grafik tidak perlu mencantumkan satuan besaran'
+          ],
+          correct: [0, 1, 2],
+          explanation: 'Label besaran dan satuan wajib dicantumkan pada setiap sumbu grafik.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah untuk interpretasi persamaan $y = 0,8x$ (grafik massa dalam g vs volume dalam $\\text{cm}^3$):',
+          statements: [
+            { text: 'Gradien $0,8$ menunjukkan massa jenis zat sebesar $0,8\\,\\text{g/cm}^3$.', answer: 'Benar' },
+            { text: 'Zat tersebut akan tenggelam jika dimasukkan ke dalam air ($1\\,\\text{g/cm}^3$).', answer: 'Salah' },
+            { text: 'Saat volume bertambah 2 kali, massa zat juga bertambah 2 kali.', answer: 'Benar' }
+          ],
+          explanation: 'Karena $0,8 < 1,0\\,\\text{g/cm}^3$, zat akan mengapung di atas air.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan komponen persamaan $y = mx + c$ dengan maknanya:',
+          pairs: [
+            { left: '$m$', right: 'Gradien / kemiringan garis' },
+            { left: '$c$', right: 'Titik potong sumbu-$y$' },
+            { left: '$x$', right: 'Variabel bebas' }
+          ],
+          explanation: 'Analisis grafik linear mempermudah menemukan konstanta fisika.'
+        }
+      ],
+      19: [
+        {
+          type: 'PG',
+          question: 'Jika hasil eksperimen massa jenis aluminium kelompokmu adalah $2,4\\,\\text{g/cm}^3$ sementara referensi buku $2,7\\,\\text{g/cm}^3$, sikap ilmiah yang benar dalam laporan adalah...',
+          options: [
+            'Melaporkan $2,4\\,\\text{g/cm}^3$ apa adanya dan menganalisis sumber kesalahan',
+            'Mengubah data menjadi $2,7\\,\\text{g/cm}^3$ agar nilai bagus',
+            'Menghapus seluruh data praktikum',
+            'Menyalahkan alat ukur tanpa analisis'
+          ],
+          correct: 0,
+          explanation: 'Integritas ilmiah melarang pemalsuan data. Evaluasi sumber kesalahan menunjukkan sikap jujur dan objektif.'
+        },
+        {
+          type: 'PGK',
+          question: 'Bagian yang wajib ada pada sistematika <strong>laporan praktikum fisika</strong> adalah...',
+          options: ['Tujuan praktikum', 'Tabel data pengamatan bersatuan SI', 'Analisis ketidakpastian', 'Lirik lagu favorit kelompok'],
+          correct: [0, 1, 2],
+          explanation: 'Laporan ilmiah hanya memuat informasi yang relevan dan dapat diuji ulang (reproducible).'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah pernyataan etika penyusunan laporan:',
+          statements: [
+            { text: 'Bagian Kesimpulan harus menjawab Tujuan praktikum.', answer: 'Benar' },
+            { text: 'Laporan yang baik harus memungkinkan orang lain mengulang percobaan sama.', answer: 'Benar' },
+            { text: 'Data hasil eksperimen boleh disesuaikan secara diam-diam dengan teori.', answer: 'Salah' }
+          ],
+          explanation: 'Memanipulasi data bertentangan dengan kejujuran ilmiah.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan bagian laporan praktikum berikut dengan isinya:',
+          pairs: [
+            { left: 'Dasar Teori', right: 'Konsep & persamaan kunci' },
+            { left: 'Pengolahan Data', right: 'Perhitungan rata-rata & KSR' },
+            { left: 'Kesimpulan', right: 'Jawaban akhir atas tujuan' }
+          ],
+          explanation: 'Sistematika laporan menjaga kejelasan komunikasi ilmiah.'
+        }
+      ],
+      20: [
+        {
+          type: 'PG',
+          question: 'Urutan alat ukur panjang dari yang memiliki ketelitian <strong>terendah ke tertinggi</strong> adalah...',
+          options: [
+            'Mistar – Jangka sorong – Mikrometer sekrup',
+            'Mikrometer sekrup – Jangka sorong – Mistar',
+            'Jangka sorong – Mistar – Mikrometer sekrup',
+            'Mistar – Mikrometer sekrup – Jangka sorong'
+          ],
+          correct: 0,
+          explanation: 'Mistar ($1\\,\\text{mm}$) < Jangka sorong ($0,1\\,\\text{mm}$) < Mikrometer sekrup ($0,01\\,\\text{mm}$).'
+        },
+        {
+          type: 'PGK',
+          question: 'Pernyataan rangkuman Bab 1 yang <strong>BENAR</strong> adalah...',
+          options: [
+            'Dimensi membantu memeriksa validitas persamaan fisika',
+            'Satuan SI suhu adalah Kelvin (K)',
+            'Ketidakpastian tunggal bernilai setengah dari NST',
+            'Hasil $2,50$ memiliki 2 angka penting'
+          ],
+          correct: [0, 1, 2],
+          explanation: 'Bilangan $2,50$ memiliki 3 angka penting.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Evaluasi kebenaran konsep inti Bab 1:',
+          statements: [
+            { text: 'Massa jenis ($\\rho = m/V$) adalah besaran turunan.', answer: 'Benar' },
+            { text: 'Ketelitian mikrometer sekrup adalah $0,01\\,\\text{cm}$.', answer: 'Salah' },
+            { text: 'KSR kecil menunjukkan tingkat ketelitian pengukuran yang tinggi.', answer: 'Benar' }
+          ],
+          explanation: 'Ketelitian mikrometer sekrup adalah $0,01\\,\\text{mm}$ ($0,001\\,\\text{cm}$).'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan konsep Bab 1 dengan rumus atau nilainya:',
+          pairs: [
+            { left: 'Dimensi Gaya', right: '$[M][L][T]^{-2}$' },
+            { left: 'Notasi Ilmiah', right: '$a \\times 10^n$' },
+            { left: 'Ketidakpastian Relatif', right: '$\\frac{\\Delta x}{\\bar{x}} \\times 100\\%$' }
+          ],
+          explanation: 'Seluruh konsep Bab 1 saling terhubung dalam kerja ilmiah.'
+        }
+      ],
+
+      // ======================== BAB 2: USAHA & ENERGI (P21–P30) ========================
+      21: [
+        {
+          type: 'PG',
+          question: 'Sebuah koper ditarik gaya $50\\,\\text{N}$ membentuk sudut $60^\\circ$ terhadap lantai mendatar sehingga berpindah $6\\,\\text{m}$ ($\\cos 60^\\circ = 0,5$). Besar usaha yang dilakukan adalah...',
+          options: ['$150\\,\\text{J}$', '$300\\,\\text{J}$', '$75\\,\\text{J}$', '$0\\,\\text{J}$'],
+          correct: 0,
+          explanation: '$W = F \\cdot s \\cdot \\cos 60^\\circ = 50 \\times 6 \\times 0,5 = 150\\,\\text{J}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Manakah kondisi berikut yang menghasilkan <strong>usaha fisika bernilai NOL ($W = 0$)</strong>?',
+          options: [
+            'Mendorong tembok masjid sekuat tenaga namun tidak bergeser',
+            'Memikul karung beras sambil berjalan lurus mendatar',
+            'Menarik gerobak sejajar lantai hingga berpindah 10 m',
+            'Gaya yang bekerja tegak lurus dengan arah perpindahan ($\\theta = 90^\\circ$)'
+          ],
+          correct: [0, 1, 3],
+          explanation: 'Usaha nol jika perpindahan $s = 0$ atau sudut gaya terhadap perpindahan $90^\\circ$.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah untuk konsep usaha:',
+          statements: [
+            { text: 'Gaya gesek yang menghambat gerak melakukan usaha bernilai negatif.', answer: 'Benar' },
+            { text: 'Satuan usaha dalam Sistem Internasional adalah Watt.', answer: 'Salah' },
+            { text: 'Usaha positif terjadi bila arah gaya mendukung perpindahan benda.', answer: 'Benar' }
+          ],
+          explanation: 'Satuan usaha adalah Joule (J), sedangkan Watt adalah satuan daya.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan nilai sudut $\\theta$ dengan sifat usaha yang dihasilkan:',
+          pairs: [
+            { left: '$\\theta = 0^\\circ$', right: 'Usaha positif maksimal' },
+            { left: '$\\theta = 90^\\circ$', right: 'Usaha bernilai nol' },
+            { left: '$\\theta = 180^\\circ$', right: 'Usaha negatif (menghambat)' }
+          ],
+          explanation: 'Tanda usaha ditentukan oleh nilai $\\cos\\theta$.'
+        }
+      ],
+      22: [
+        {
+          type: 'PG',
+          question: 'Gaya $F_1 = 50\\,\\text{N}$ ke kanan dan $F_2 = 20\\,\\text{N}$ ke kiri bekerja pada balok yang bergeser $4\\,\\text{m}$ ke kanan. Usaha total yang bekerja adalah...',
+          options: ['$120\\,\\text{J}$', '$280\\,\\text{J}$', '$80\\,\\text{J}$', '$200\\,\\text{J}$'],
+          correct: 0,
+          explanation: '$F_{\\text{net}} = 50 - 20 = 30\\,\\text{N}$, maka $W = 30 \\times 4 = 120\\,\\text{J}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Pernyataan manakah yang <strong>BENAR</strong> tentang usaha dari grafik gaya ($F$) terhadap perpindahan ($s$)?',
+          options: [
+            'Usaha sama dengan luas daerah di bawah grafik $F$–$s$',
+            'Luas di atas sumbu-$s$ bernilai positif',
+            'Luas di bawah sumbu-$s$ bernilai negatif',
+            'Hanya berlaku jika besar gaya selalu konstan'
+          ],
+          correct: [0, 1, 2],
+          explanation: 'Metode luas grafik justru sangat berguna untuk gaya yang berubah-ubah.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Periksa perhitungan luas grafik $F$–$s$ berikut:',
+          statements: [
+            { text: 'Gaya naik linear dari 0 ke 20 N selama $4\\,\\text{m}$ menghasilkan usaha $40\\,\\text{J}$.', answer: 'Benar' },
+            { text: 'Usaha total adalah jumlah aljabar seluruh usaha gaya yang bekerja.', answer: 'Benar' },
+            { text: 'Jika resultan gaya nol, usaha total pada benda selalu positif.', answer: 'Salah' }
+          ],
+          explanation: 'Jika resultan gaya nol, usaha total bernilai nol.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan bentuk grafik $F$–$s$ dengan rumus luas usahanya:',
+          pairs: [
+            { left: 'Persegi panjang', right: '$F \\cdot s$' },
+            { left: 'Segitiga', right: '$\\frac{1}{2} F \\cdot s$' },
+            { left: 'Trapesium', right: '$\\frac{1}{2}(F_1 + F_2) \\cdot s$' }
+          ],
+          explanation: 'Hitung luas geometri kurva di bawah grafik $F$–$s$.'
+        }
+      ],
+      23: [
+        {
+          type: 'PG',
+          question: 'Sebuah bola bermassa $2\\,\\text{kg}$ bergerak dengan kelajuan $6\\,\\text{m/s}$. Besar energi kinetik bola adalah...',
+          options: ['$36\\,\\text{J}$', '$12\\,\\text{J}$', '$18\\,\\text{J}$', '$72\\,\\text{J}$'],
+          correct: 0,
+          explanation: '$E_k = \\frac{1}{2}(2)(6)^2 = 36\\,\\text{J}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Jika kelajuan sebuah sepeda motor ditingkatkan menjadi <strong>2 kali lipat</strong> semula (massa tetap), pernyataan yang tepat adalah...',
+          options: [
+            'Energi kinetiknya menjadi 4 kali lipat semula',
+            'Energi kinetik sebanding dengan kuadrat kelajuan ($v^2$)',
+            'Risiko bahaya benturan saat tabrakan meningkat drastis',
+            'Energi kinetiknya hanya menjadi 2 kali lipat semula'
+          ],
+          correct: [0, 1, 2],
+          explanation: 'Karena $E_k \\propto v^2$, maka $2^2 = 4$ kali lipat.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah untuk pernyataan energi kinetik:',
+          statements: [
+            { text: 'Benda yang diam ($v = 0$) memiliki energi kinetik nol.', answer: 'Benar' },
+            { text: 'Jika massa dilipatgandakan dua kali (kecepatan tetap), $E_k$ menjadi 4 kali.', answer: 'Salah' },
+            { text: 'Energi kinetik termasuk besaran skalar.', answer: 'Benar' }
+          ],
+          explanation: '$E_k$ berbanding lurus dengan massa ($m$), sehingga jadi 2 kali lipat.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan perubahan variabel dengan faktor perubahan $E_k$:',
+          pairs: [
+            { left: 'Massa 2×, $v$ tetap', right: '$E_k$ menjadi 2×' },
+            { left: 'Massa tetap, $v$ 2×', right: '$E_k$ menjadi 4×' },
+            { left: 'Massa tetap, $v$ 3×', right: '$E_k$ menjadi 9×' }
+          ],
+          explanation: 'Kelajuan berpengaruh secara kuadrat terhadap energi kinetik.'
+        }
+      ],
+      24: [
+        {
+          type: 'PG',
+          question: 'Sebuah benda bermassa $2\\,\\text{kg}$ dipercepat dari keadaan diam hingga berkelajuan $10\\,\\text{m/s}$. Usaha total yang bekerja pada benda adalah...',
+          options: ['$100\\,\\text{J}$', '$50\\,\\text{J}$', '$200\\,\\text{J}$', '$20\\,\\text{J}$'],
+          correct: 0,
+          explanation: '$W = \\Delta E_k = \\frac{1}{2}(2)(10^2 - 0^2) = 100\\,\\text{J}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Pernyataan manakah yang sesuai dengan <strong>Teorema Usaha–Energi Kinetik</strong>?',
+          options: [
+            '$W_{\\text{total}} = E_{k2} - E_{k1}$',
+            'Usaha positif menyebabkan kelajuan benda bertambah',
+            'Usaha negatif (pengereman) menyebabkan kelajuan berkurang',
+            'Usaha total tidak memengaruhi energi kinetik'
+          ],
+          correct: [0, 1, 2],
+          explanation: 'Teorema Usaha–Energi menyatakan usaha total sama dengan perubahan energi kinetik.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Evaluasi kasus pengereman mobil bermassa $1000\\,\\text{kg}$ dari $20\\,\\text{m/s}$ hingga berhenti:',
+          statements: [
+            { text: 'Usaha yang dilakukan gaya rem bernilai $-200.000\\,\\text{J}$.', answer: 'Benar' },
+            { text: 'Energi kinetik akhir saat mobil berhenti adalah nol.', answer: 'Benar' },
+            { text: 'Jika kecepatan awal dua kali lebih besar, jarak rem tetap sama.', answer: 'Salah' }
+          ],
+          explanation: 'Jarak rem sebanding dengan kuadrat kecepatan awal ($v^2$).'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan tanda $W_{\\text{total}}$ dengan perubahan kecepatan:',
+          pairs: [
+            { left: '$W_{\\text{total}} > 0$', right: 'Benda dipercepat' },
+            { left: '$W_{\\text{total}} < 0$', right: 'Benda diperlambat' },
+            { left: '$W_{\\text{total}} = 0$', right: 'Kelajuan konstan' }
+          ],
+          explanation: 'Arah perubahan $E_k$ mengikuti tanda usaha total.'
+        }
+      ],
+      25: [
+        {
+          type: 'PG',
+          question: 'Buah kelapa bermassa $1,5\\,\\text{kg}$ berada di atas pohon setinggi $10\\,\\text{m}$ ($g = 10\\,\\text{m/s}^2$). Energi potensial gravitasinya adalah...',
+          options: ['$150\\,\\text{J}$', '$15\\,\\text{J}$', '$300\\,\\text{J}$', '$75\\,\\text{J}$'],
+          correct: 0,
+          explanation: '$E_p = mgh = 1,5 \\times 10 \\times 10 = 150\\,\\text{J}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Faktor yang memengaruhi besarnya <strong>energi potensial gravitasi</strong> suatu benda adalah...',
+          options: ['Massa benda ($m$)', 'Percepatan gravitasi ($g$)', 'Ketinggian dari titik acuan ($h$)', 'Warna permukaan benda'],
+          correct: [0, 1, 2],
+          explanation: '$E_p = mgh$, warna benda tidak memengaruhi energi potensial.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah tentang tandon air di menara asrama:',
+          statements: [
+            { text: 'Tandon di lantai 3 memiliki $E_p$ lebih besar daripada di lantai 1.', answer: 'Benar' },
+            { text: 'Saat air mengalir turun, gaya gravitasi melakukan usaha negatif.', answer: 'Salah' },
+            { text: 'Titik acuan $h = 0$ dapat ditentukan sesuai kebutuhan analisis.', answer: 'Benar' }
+          ],
+          explanation: 'Saat benda jatuh ke bawah, gaya gravitasi searah perpindahan (usaha positif).'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan besaran dalam $E_p = mgh$ dengan satuan SI-nya:',
+          pairs: [
+            { left: 'Massa ($m$)', right: 'kilogram (kg)' },
+            { left: 'Ketinggian ($h$)', right: 'meter (m)' },
+            { left: 'Energi Potensial ($E_p$)', right: 'Joule (J)' }
+          ],
+          explanation: 'Pastikan seluruh besaran dalam satuan SI sebelum menghitung.'
+        }
+      ],
+      26: [
+        {
+          type: 'PG',
+          question: 'Sebuah pegas memiliki konstanta $k = 200\\,\\text{N/m}$ dan ditarik hingga bertambah panjang $0,1\\,\\text{m}$. Energi potensial elastis pegasnya adalah...',
+          options: ['$1\\,\\text{J}$', '$2\\,\\text{J}$', '$10\\,\\text{J}$', '$20\\,\\text{J}$'],
+          correct: 0,
+          explanation: '$E_{pp} = \\frac{1}{2} k (\\Delta x)^2 = \\frac{1}{2}(200)(0,1)^2 = 1\\,\\text{J}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Manakah pernyataan yang <strong>BENAR</strong> mengenai Hukum Hooke dan pegas?',
+          options: [
+            '$F = k \\cdot \\Delta x$',
+            'Semakin besar nilai $k$, semakin kaku pegas tersebut',
+            'Energi pegas setara dengan luas segitiga grafik $F$–$\\Delta x$',
+            'Konstanta pegas bersatuan Joule'
+          ],
+          correct: [0, 1, 2],
+          explanation: 'Satuan konstanta pegas adalah N/m.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Evaluasi pernyataan tentang pegas:',
+          statements: [
+            { text: 'Jika pertambahan panjang $\\Delta x$ diperbesar 2 kali, $E_{pp}$ menjadi 4 kali.', answer: 'Benar' },
+            { text: 'Shockbreaker motor memanfaatkan sifat elastis pegas.', answer: 'Benar' },
+            { text: 'Pegas yang kembali ke bentuk semula termasuk deformasi permanen.', answer: 'Salah' }
+          ],
+          explanation: 'Kembali ke bentuk semula disebut sifat elastis.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan persamaan pegas dengan besaran yang dihitung:',
+          pairs: [
+            { left: '$F = k\\Delta x$', right: 'Gaya pemulih pegas' },
+            { left: '$\\frac{1}{2}k(\\Delta x)^2$', right: 'Energi potensial pegas' },
+            { left: '$F / \\Delta x$', right: 'Konstanta pegas ($k$)' }
+          ],
+          explanation: 'Pahami hubungan linear gaya dan kuadrat energi terhadap $\\Delta x$.'
+        }
+      ],
+      27: [
+        {
+          type: 'PG',
+          question: 'Bola bermassa $1\\,\\text{kg}$ jatuh bebas dari ketinggian $20\\,\\text{m}$ tanpa gesekan udara ($g = 10\\,\\text{m/s}^2$). Kelajuannya tepat saat menyentuh tanah adalah...',
+          options: ['$20\\,\\text{m/s}$', '$10\\,\\text{m/s}$', '$40\\,\\text{m/s}$', '$15\\,\\text{m/s}$'],
+          correct: 0,
+          explanation: '$v = \\sqrt{2gh} = \\sqrt{2(10)(20)} = \\sqrt{400} = 20\\,\\text{m/s}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Pada gerak jatuh bebas tanpa gesekan, pernyataan yang <strong>BENAR</strong> adalah...',
+          options: [
+            'Energi mekanik ($E_m = E_p + E_k$) selalu konstan di setiap titik',
+            'Saat benda turun, $E_p$ berkurang dan berubah menjadi $E_k$',
+            'Di titik tertinggi sebelum jatuh, $E_k = 0$',
+            'Energi mekanik terus berkurang menjadi nol'
+          ],
+          correct: [0, 1, 2],
+          explanation: 'Energi mekanik kekal jika tidak ada gaya non-konservatif (gesekan).'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah untuk ayunan bandul ideal (tanpa hambatan):',
+          statements: [
+            { text: 'Di titik terendah lintasan, energi kinetik bernilai maksimum.', answer: 'Benar' },
+            { text: 'Di titik simpangan tertinggi, energi potensial bernilai nol.', answer: 'Salah' },
+            { text: 'Jumlah $E_p + E_k$ di puncak sama dengan di dasar.', answer: 'Benar' }
+          ],
+          explanation: 'Di titik simpangan tertinggi, $E_p$ bernilai maksimum.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan posisi bola dilempar ke atas dengan kondisi energinya:',
+          pairs: [
+            { left: 'Tepat saat dilempar', right: '$E_k$ maksimum, $E_p = 0$' },
+            { left: 'Di tengah ketinggian', right: '$E_p$ dan $E_k$ sama-sama ada' },
+            { left: 'Di puncak tertinggi', right: '$E_p$ maksimum, $E_k = 0$' }
+          ],
+          explanation: 'Energi berubah bentuk namun totalnya tetap kekal.'
+        }
+      ],
+      28: [
+        {
+          type: 'PG',
+          question: 'Balok bermassa $2\\,\\text{kg}$ meluncur dari puncak bidang miring kasar ($E_p = 100\\,\\text{J}$) dan tiba di dasar dengan $E_k = 70\\,\\text{J}$. Energi yang berubah menjadi panas akibat gesekan adalah...',
+          options: ['$30\\,\\text{J}$', '$70\\,\\text{J}$', '$170\\,\\text{J}$', '$0\\,\\text{J}$'],
+          correct: 0,
+          explanation: '$\\Delta E_m = 70 - 100 = -30\\,\\text{J}$, jadi $30\\,\\text{J}$ berubah menjadi panas.'
+        },
+        {
+          type: 'PGK',
+          question: 'Manakah yang termasuk <strong>gaya non-konservatif</strong>?',
+          options: ['Gaya gesek lantai', 'Hambatan udara', 'Gaya gravitasi bumi', 'Gaya gesek rem kendaraan'],
+          correct: [0, 1, 3],
+          explanation: 'Gaya gravitasi adalah gaya konservatif.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah untuk gaya konservatif dan non-konservatif:',
+          statements: [
+            { text: 'Gaya gesek mengubah sebagian energi mekanik menjadi panas dan bunyi.', answer: 'Benar' },
+            { text: 'Bola memantul lebih rendah dari ketinggian awal akibat kehilangan energi.', answer: 'Benar' },
+            { text: 'Usaha gaya gravitasi bergantung pada panjang lintasan berliku.', answer: 'Salah' }
+          ],
+          explanation: 'Usaha gaya konservatif (gravitasi) hanya bergantung posisi awal dan akhir.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan jenis gaya dengan sifat usahanya:',
+          pairs: [
+            { left: 'Gaya Gravitasi', right: 'Konservatif ($E_m$ kekal)' },
+            { left: 'Gaya Gesek', right: 'Non-konservatif ($E_m$ berkurang)' },
+            { left: 'Energi Hilang', right: 'Berubah menjadi kalor & bunyi' }
+          ],
+          explanation: 'Gaya non-konservatif mengurangi energi mekanik sistem.'
+        }
+      ],
+      29: [
+        {
+          type: 'PG',
+          question: 'Sebuah pompa listrik berdaya masukan $500\\,\\text{W}$ memiliki efisiensi $80\\%$. Daya keluaran berguna pompa tersebut adalah...',
+          options: ['$400\\,\\text{W}$', '$100\\,\\text{W}$', '$500\\,\\text{W}$', '$625\\,\\text{W}$'],
+          correct: 0,
+          explanation: '$P_{\\text{out}} = 80\\% \\times 500 = 400\\,\\text{W}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Pernyataan manakah yang <strong>BENAR</strong> mengenai daya ($P$) dan efisiensi ($\\eta$)?',
+          options: [
+            'Daya adalah laju usaha per satuan waktu ($P = W/t$)',
+            'Satuan SI daya adalah Watt (W) atau Joule/sekon',
+            'Efisiensi mesin nyata umumnya kurang dari $100\\%$',
+            'Mesin dengan waktu kerja lebih lama selalu berdaya lebih besar'
+          ],
+          correct: [0, 1, 2],
+          explanation: 'Untuk usaha sama, semakin singkat waktu justru semakin besar dayanya.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah untuk pernyataan daya:',
+          statements: [
+            { text: 'Persamaan daya pada benda bergerak konstan adalah $P = F \\cdot v$.', answer: 'Benar' },
+            { text: 'Lampu LED memiliki efisiensi lebih tinggi dibanding lampu pijar.', answer: 'Benar' },
+            { text: 'Energi terbuang di mesin biasanya berupa energi listrik tambahan.', answer: 'Salah' }
+          ],
+          explanation: 'Energi terbuang biasanya berupa panas (kalor) atau bunyi.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan istilah dengan rumus yang benar:',
+          pairs: [
+            { left: 'Daya ($P$)', right: '$W / t$' },
+            { left: 'Efisiensi ($\\eta$)', right: '$(P_{\\text{out}} / P_{\\text{in}}) \\times 100\\%$' },
+            { left: 'Daya Hilang', right: '$P_{\\text{in}} - P_{\\text{out}}$' }
+          ],
+          explanation: 'Efisiensi tinggi berarti lebih sedikit energi yang terbuang sia-sia.'
+        }
+      ],
+      30: [
+        {
+          type: 'PG',
+          question: 'Sebuah lampu $20\\,\\text{W}$ menyala selama $10\\,\\text{jam}$ setiap hari. Total energi listrik yang dikonsumsi dalam 1 bulan (30 hari) adalah...',
+          options: ['$6\\,\\text{kWh}$', '$60\\,\\text{kWh}$', '$0,6\\,\\text{kWh}$', '$200\\,\\text{kWh}$'],
+          correct: 0,
+          explanation: '$E = 0,02\\,\\text{kW} \\times 10\\,\\text{jam} \\times 30 = 6\\,\\text{kWh}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Manakah langkah nyata audit dan penghematan listrik di asrama pesantren?',
+          options: [
+            'Mematikan kipas angin dan lampu saat kamar kosong',
+            'Mengganti lampu pijar boros energi dengan lampu LED',
+            'Membiarkan televisi dan setrika menyala terus sepanjang malam',
+            'Mendata daya (Watt) dan jam pakai setiap perangkat elektronik'
+          ],
+          correct: [0, 1, 3],
+          explanation: 'Menghindari pemborosan listrik sejalan dengan larangan mubazir (QS. Al-Isra: 27).'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah terkait perhitungan tagihan listrik PLN:',
+          statements: [
+            { text: 'Satuan $1\\,\\text{kWh}$ setara dengan pemakaian $1000\\,\\text{W}$ selama 1 jam.', answer: 'Benar' },
+            { text: 'Biaya listrik dihitung dengan membagi total kWh dengan tarif per kWh.', answer: 'Salah' },
+            { text: 'Menghemat listrik asrama berarti menjaga amanah dan mengurangi emisi.', answer: 'Benar' }
+          ],
+          explanation: 'Biaya listrik = Total kWh $\\times$ tarif per kWh.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan besaran konsumsi listrik dengan satuannya:',
+          pairs: [
+            { left: 'Daya alat ($P$)', right: 'Watt atau kW' },
+            { left: 'Waktu pakai ($t$)', right: 'jam (hour)' },
+            { left: 'Energi listrik PLN ($E$)', right: 'kWh' }
+          ],
+          explanation: 'PLN menggunakan satuan kWh agar angka tagihan ringkas dan praktis.'
+        }
+      ],
+
+      // ======================== BAB 3: ENERGI TERBARUKAN (P31–P40) ========================
+      31: [
+        {
+          type: 'PG',
+          question: 'Manakah kelompok sumber energi yang <strong>seluruhnya termasuk energi terbarukan</strong>?',
+          options: ['Surya, angin, dan air', 'Batubara, minyak bumi, dan angin', 'Gas alam, surya, dan geotermal', 'Minyak bumi, batubara, dan gas alam'],
+          correct: 0,
+          explanation: 'Surya, angin, dan air dapat diperbarui secara alami terus-menerus.'
+        },
+        {
+          type: 'PGK',
+          question: 'Karakteristik utama dari <strong>bahan bakar fosil (energi tak terbarukan)</strong> adalah...',
+          options: [
+            'Terbentuk dari sisa organisme purba selama jutaan tahun',
+            'Cadangannya terbatas dan akan habis jika dipakai terus',
+            'Pembakarannya menghasilkan emisi $\\text{CO}_2$ tinggi',
+            'Tersedia melimpah tanpa batas dan bebas polusi udara'
+          ],
+          correct: [0, 1, 2],
+          explanation: 'Energi fosil bersifat terbatas dan menghasilkan emisi gas rumah kaca.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah untuk pernyataan transisi energi:',
+          statements: [
+            { text: 'Diversifikasi energi mengurangi ketergantungan pada batubara.', answer: 'Benar' },
+            { text: 'Minyak bumi dapat diperbarui dalam waktu satu minggu.', answer: 'Salah' },
+            { text: 'Menjaga keberlanjutan bumi selaras dengan QS. Al-A’raf: 56.', answer: 'Benar' }
+          ],
+          explanation: 'Energi fosil membutuhkan jutaan tahun untuk terbentuk.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan sumber energi dengan kategorinya:',
+          pairs: [
+            { left: 'Batubara & Gas Alam', right: 'Energi Tak Terbarukan' },
+            { left: 'Geotermal & Biomassa', right: 'Energi Terbarukan' },
+            { left: 'Transisi Energi', right: 'Fosil menuju Energi Hijau' }
+          ],
+          explanation: 'Energi hijau menjadi kunci masa depan yang berkelanjutan.'
+        }
+      ],
+      32: [
+        {
+          type: 'PG',
+          question: 'Gas rumah kaca utama penyumbang pemanasan global akibat pembakaran bahan bakar fosil di kendaraan dan PLTU adalah...',
+          options: ['Karbon dioksida ($\\text{CO}_2$)', 'Oksigen ($\\text{O}_2$)', 'Nitrogen ($\\text{N}_2$)', 'Hidrogen ($\\text{H}_2$)'],
+          correct: 0,
+          explanation: 'Pembakaran fosil melepaskan $\\text{CO}_2$ berlebih yang memerangkap panas di atmosfer.'
+        },
+        {
+          type: 'PGK',
+          question: 'Dampak nyata dari <strong>pemanasan global (<em>global warming</em>)</strong> bagi bumi adalah...',
+          options: [
+            'Mencairnya es di daerah kutub',
+            'Kenaikan permukaan air laut',
+            'Meningkatnya cuaca ekstrem dan suhu rata-rata bumi',
+            'Menurunnya suhu udara seluruh dunia secara drastis'
+          ],
+          correct: [0, 1, 2],
+          explanation: 'Pemanasan global menaikkan suhu rata-rata bumi.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah untuk mekanisme efek rumah kaca:',
+          statements: [
+            { text: 'Efek rumah kaca alami sebenarnya membantu menjaga bumi tetap hangat.', answer: 'Benar' },
+            { text: 'Bersepeda ke sekolah meningkatkan jejak karbon pribadi.', answer: 'Salah' },
+            { text: 'Kelebihan $\\text{CO}_2$ memantulkan kembali radiasi inframerah ke bumi.', answer: 'Benar' }
+          ],
+          explanation: 'Bersepeda menghasilkan nol emisi karbon sehingga menurunkan jejak karbon.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan istilah perubahan iklim dengan artinya:',
+          pairs: [
+            { left: '$\\text{CO}_2$ dan $\\text{CH}_4$', right: 'Gas Rumah Kaca' },
+            { left: 'Jejak Karbon', right: 'Total emisi aktivitas manusia' },
+            { left: 'Efek Rumah Kaca', right: 'Terperangkapnya panas di atmosfer' }
+          ],
+          explanation: 'Pengurangan emisi dimulai dari kebiasaan harian kita.'
+        }
+      ],
+      33: [
+        {
+          type: 'PG',
+          question: 'Sebuah panel surya seluas $2\\,\\text{m}^2$ menerima intensitas cahaya matahari $1000\\,\\text{W/m}^2$. Jika efisiensi panel $20\\%$, maka daya listrik keluarannya adalah...',
+          options: ['$400\\,\\text{W}$', '$200\\,\\text{W}$', '$2000\\,\\text{W}$', '$1000\\,\\text{W}$'],
+          correct: 0,
+          explanation: '$P_{\\text{in}} = 1000 \\times 2 = 2000\\,\\text{W}$; $P_{\\text{out}} = 20\\% \\times 2000 = 400\\,\\text{W}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Komponen utama pada sistem <strong>PLTS (Pembangkit Listrik Tenaga Surya)</strong> meliputi...',
+          options: [
+            'Panel surya (sel fotovoltaik) penangkap cahaya',
+            'Inverter pengubah arus DC menjadi AC',
+            'Baterai penyimpan energi listrik',
+            'Cerobong asap pembakar batubara'
+          ],
+          correct: [0, 1, 2],
+          explanation: 'PLTS ramah lingkungan dan tidak memiliki proses pembakaran.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah untuk prinsip kerja panel surya:',
+          statements: [
+            { text: 'Sel surya menghasilkan listrik arus searah (DC) secara langsung.', answer: 'Benar' },
+            { text: 'Panel surya tetap menghasilkan daya puncak pada malam hari tanpa baterai.', answer: 'Salah' },
+            { text: 'Indonesia berpotensi besar untuk PLTS karena disinari matahari sepanjang tahun.', answer: 'Benar' }
+          ],
+          explanation: 'Pada malam hari tidak ada radiasi matahari sehingga dibutuhkan baterai penyimpan.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan komponen PLTS dengan fungsinya:',
+          pairs: [
+            { left: 'Sel Fotovoltaik', right: 'Cahaya menjadi listrik DC' },
+            { left: 'Inverter', right: 'Mengubah arus DC ke AC' },
+            { left: 'Baterai', right: 'Menyimpan listrik untuk malam hari' }
+          ],
+          explanation: 'Ketiga komponen ini memungkinkan PLTS beroperasi handal.'
+        }
+      ],
+      34: [
+        {
+          type: 'PG',
+          question: 'Jika kecepatan angin pada lokasi PLTB meningkat menjadi <strong>2 kali lipat</strong> semula, maka daya angin yang diterima baling-baling turbin menjadi...',
+          options: ['$8$ kali lipat', '$2$ kali lipat', '$4$ kali lipat', '$6$ kali lipat'],
+          correct: 0,
+          explanation: 'Karena $P_{\\text{angin}} = \\frac{1}{2}\\rho A v^3$, maka $2^3 = 8$ kali lipat.'
+        },
+        {
+          type: 'PGK',
+          question: 'Faktor fisis yang memengaruhi besarnya daya listrik turbin angin (PLTB) adalah...',
+          options: ['Massa jenis udara ($\\rho$)', 'Luas sapuan baling-baling ($A$)', 'Kecepatan angin ($v$)', 'Warna cat menara turbin'],
+          correct: [0, 1, 2],
+          explanation: 'Daya angin sebanding dengan $\\rho$, $A$, dan $v^3$.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah untuk pembangkit tenaga angin (PLTB):',
+          statements: [
+            { text: 'PLTB Sidrap di Sulawesi Selatan memanfaatkan energi kinetik angin.', answer: 'Benar' },
+            { text: 'Kecepatan angin tidak terlalu berpengaruh pada daya turbin.', answer: 'Salah' },
+            { text: 'Turbin angin mengubah energi kinetik udara menjadi energi listrik.', answer: 'Benar' }
+          ],
+          explanation: 'Kecepatan angin berpengaruh sangat besar (pangkat tiga).'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan tahapan konversi energi di PLTB:',
+          pairs: [
+            { left: 'Angin bertiup', right: 'Energi kinetik udara' },
+            { left: 'Baling-baling berputar', right: 'Energi mekanik rotor' },
+            { left: 'Generator', right: 'Menghasilkan energi listrik' }
+          ],
+          explanation: 'PLTB menghasilkan energi listrik bersih tanpa emisi gas buang.'
+        }
+      ],
+      35: [
+        {
+          type: 'PG',
+          question: 'Aliran mikrohidro memiliki debit $Q = 0,2\\,\\text{m}^3/\\text{s}$ dan tinggi jatuh air $h = 10\\,\\text{m}$ ($\\rho = 1000\\,\\text{kg/m}^3, g = 10\\,\\text{m/s}^2$). Dengan efisiensi $75\\%$, daya listriknya adalah...',
+          options: ['$15\\,\\text{kW}$', '$20\\,\\text{kW}$', '$10\\,\\text{kW}$', '$7,5\\,\\text{kW}$'],
+          correct: 0,
+          explanation: '$P = 0,75 \\times 1000 \\times 10 \\times 0,2 \\times 10 = 15.000\\,\\text{W} = 15\\,\\text{kW}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Pernyataan manakah yang <strong>BENAR</strong> mengenai PLTA dan Mikrohidro (PLTMH)?',
+          options: [
+            'Memanfaatkan energi potensial air yang jatuh dari ketinggian',
+            'Menjaga hutan di hulu sungai membantu kestabilan debit air',
+            'PLTMH sangat cocok untuk desa terpencil dekat sungai',
+            'Semakin rendah tinggi jatuh air ($h$), semakin besar daya yang dihasilkan'
+          ],
+          correct: [0, 1, 2],
+          explanation: 'Semakin TINGGI jatuh air ($h$), semakin besar daya ($P \\propto h$).'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah untuk rumus $P_{\\text{air}} = \\eta \\rho g Q h$:',
+          statements: [
+            { text: '$Q$ menyatakan debit aliran air dalam satuan $\\text{m}^3/\\text{s}$.', answer: 'Benar' },
+            { text: 'Pipa pesat (penstock) mengalirkan air menuju turbin.', answer: 'Benar' },
+            { text: 'PLTA skala besar mencemari udara dengan gas $\\text{CO}_2$ dari pembakaran.', answer: 'Salah' }
+          ],
+          explanation: 'PLTA tidak melakukan pembakaran bahan bakar fosil.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan besaran PLTA dengan artinya:',
+          pairs: [
+            { left: '$Q$', right: 'Debit aliran air ($\\text{m}^3/\\text{s}$)' },
+            { left: '$h$', right: 'Tinggi jatuh efektif air (m)' },
+            { left: '$\\eta$', right: 'Efisiensi turbin–generator' }
+          ],
+          explanation: 'Tiga faktor ini menentukan kapasitas daya pembangkit air.'
+        }
+      ],
+      36: [
+        {
+          type: 'PG',
+          question: 'Keunggulan utama PLTP (Geotermal) dibandingkan PLTS (Surya) dan PLTB (Angin) adalah...',
+          options: [
+            'Mampu memasok listrik stabil 24 jam penuh (base-load)',
+            'Biaya eksplorasi awal paling murah dan cepat',
+            'Dapat dipasang di sembarang tempat tanpa syarat geologis',
+            'Hanya bekerja di siang hari saat cuaca cerah'
+          ],
+          correct: 0,
+          explanation: 'Panas bumi tersedia terus-menerus tanpa bergantung cuaca atau siang/malam.'
+        },
+        {
+          type: 'PGK',
+          question: 'Pernyataan manakah yang <strong>BENAR</strong> mengenai energi geotermal di Indonesia?',
+          options: [
+            'Indonesia berada di jalur Ring of Fire yang kaya potensi panas bumi',
+            'Uap panas dari dalam bumi memutar turbin dan generator listrik',
+            'Air kondensasi diinjeksikan kembali ke bumi untuk keberlanjutan',
+            'Sama sekali tidak memerlukan kajian lingkungan dan biaya awal'
+          ],
+          correct: [0, 1, 2],
+          explanation: 'Pembangunan PLTP membutuhkan biaya eksplorasi awal cukup tinggi.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Evaluasi kebenaran pernyataan tentang PLTP:',
+          statements: [
+            { text: 'Geotermal tergolong energi terbarukan jika reservoir air dijaga.', answer: 'Benar' },
+            { text: 'PLTP hanya dapat beroperasi ketika ada hembusan angin kencang.', answer: 'Salah' },
+            { text: 'Sumur injeksi mengembalikan air dingin ke dalam kerak bumi.', answer: 'Benar' }
+          ],
+          explanation: 'PLTP tidak bergantung pada cuaca maupun angin.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan komponen PLTP dengan fungsinya:',
+          pairs: [
+            { left: 'Sumur Produksi', right: 'Menyalurkan uap panas bumi' },
+            { left: 'Kondensor', right: 'Mendinginkan uap menjadi air' },
+            { left: 'Sumur Injeksi', right: 'Mengembalikan air ke perut bumi' }
+          ],
+          explanation: 'Siklus tertutup menjaga keberlanjutan sumber panas bumi.'
+        }
+      ],
+      37: [
+        {
+          type: 'PG',
+          question: 'Gas utama yang mudah terbakar di dalam <strong>biogas</strong> hasil fermentasi anaerob limbah organik adalah...',
+          options: ['Metana ($\\text{CH}_4$)', 'Oksigen ($\\text{O}_2$)', 'Karbon monoksida ($\\text{CO}$)', 'Klorin ($\\text{Cl}_2$)'],
+          correct: 0,
+          explanation: 'Fermentasi anaerob oleh bakteri menghasilkan gas metana ($\\text{CH}_4$) untuk memasak.'
+        },
+        {
+          type: 'PGK',
+          question: 'Manfaat ganda dari pembangunan <strong>reaktor biogas (biodigester)</strong> di lingkungan pesantren adalah...',
+          options: [
+            'Menghasilkan bahan bakar memasak ramah lingkungan',
+            'Mengurangi tumpukan sampah organik dapur',
+            'Menghasilkan ampas untuk pupuk organik',
+            'Menambah biaya pembelian tabung gas LPG'
+          ],
+          correct: [0, 1, 2],
+          explanation: 'Biogas justru MENGHEMAT biaya pembelian gas LPG.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah tentang energi biomassa:',
+          statements: [
+            { text: 'Fermentasi anaerob berlangsung dalam kondisi tanpa oksigen.', answer: 'Benar' },
+            { text: 'Kotoran ternak dan sisa sayuran tidak dapat diolah menjadi biogas.', answer: 'Salah' },
+            { text: 'Mengubah limbah menjadi manfaat adalah akhlak penuh berkah.', answer: 'Benar' }
+          ],
+          explanation: 'Kotoran ternak dan sisa organik adalah bahan baku utama biogas.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan istilah biogas dengan artinya:',
+          pairs: [
+            { left: 'Biodigester', right: 'Wadah fermentasi kedap udara' },
+            { left: 'Metana ($\\text{CH}_4$)', right: 'Gas utama bahan bakar' },
+            { left: 'Anaerob', right: 'Proses tanpa oksigen' }
+          ],
+          explanation: 'Biogas menjadi solusi cerdas pengelolaan limbah pesantren.'
+        }
+      ],
+      38: [
+        {
+          type: 'PG',
+          question: 'Jika lampu pijar $60\\,\\text{W}$ diganti dengan lampu LED $10\\,\\text{W}$ dengan tingkat terang sama, persentase penghematan dayanya adalah...',
+          options: ['$83,3\\%$', '$50\\%$', '$60\\%$', '$16,7\\%$'],
+          correct: 0,
+          explanation: '$\\frac{60 - 10}{60} \\times 100\\% = 83,3\\%$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Langkah penerapan konsep <strong><em>Green Pesantren</em></strong> yang tepat adalah...',
+          options: [
+            'Memaksimalkan pencahayaan alami dan ventilasi silang',
+            'Mematikan lampu dan kipas saat ruangan tidak digunakan',
+            'Menggunakan keran air wudhu secukupnya tanpa membuang air',
+            'Menyalakan seluruh lampu luar gedung di siang hari terik'
+          ],
+          correct: [0, 1, 2],
+          explanation: 'Konservasi energi adalah menggunakan energi seefisien mungkin.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah untuk konservasi energi:',
+          statements: [
+            { text: 'Konservasi energi bertujuan menghilangkan pemborosan tanpa mengurangi kenyamanan.', answer: 'Benar' },
+            { text: 'Lampu pijar lebih hemat listrik dibanding lampu LED.', answer: 'Salah' },
+            { text: 'Hemat energi merupakan wujud nyata akhlak tidak mubazir.', answer: 'Benar' }
+          ],
+          explanation: 'Lampu LED jauh lebih hemat dan tahan lama daripada lampu pijar.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan tindakan hemat energi dengan dampaknya:',
+          pairs: [
+            { left: 'Pakai lampu LED', right: 'Daya listrik turun drastis' },
+            { left: 'Ventilasi silang', right: 'Kurangi pemakaian kipas/AC' },
+            { left: 'Jendela lebar siang hari', right: 'Kurangi nyala lampu siang' }
+          ],
+          explanation: 'Gabungan teknologi dan perilaku menghasilkan penghematan maksimal.'
+        }
+      ],
+      39: [
+        {
+          type: 'PG',
+          question: 'Untuk membuat lampu taman otomatis tanpa menarik kabel PLN yang nyala hanya saat malam, kombinasi komponen yang paling tepat adalah...',
+          options: [
+            'Panel surya + baterai + sensor cahaya (LDR) + LED',
+            'Panel surya + LED saja tanpa baterai',
+            'Kincir air + kompor gas + lampu pijar',
+            'Generator bensin + kipas angin'
+          ],
+          correct: 0,
+          explanation: 'Baterai menyimpan listrik siang hari dan sensor LDR menyalakan LED otomatis saat gelap.'
+        },
+        {
+          type: 'PGK',
+          question: 'Kriteria penting saat merancang <strong>purwarupa energi terbarukan</strong> adalah...',
+          options: [
+            'Ketersediaan sumber energi lokal (surya/angin/air)',
+            'Biaya dan efisiensi alat layak diterapkan',
+            'Ramah lingkungan dan aman digunakan',
+            'Harus berukuran raksasa dan mahal'
+          ],
+          correct: [0, 1, 2],
+          explanation: 'Purwarupa yang baik bersifat efisien, aman, dan kontekstual.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah untuk tahap rekayasa proyek mini:',
+          statements: [
+            { text: 'Uji coba diperlukan untuk mengevaluasi kelemahan desain.', answer: 'Benar' },
+            { text: 'Lampu surya tanpa baterai tetap bisa menyala terang tengah malam.', answer: 'Salah' },
+            { text: 'Inovasi sains santri dapat menjadi sarana dakwah kebermanfaatan.', answer: 'Benar' }
+          ],
+          explanation: 'Listrik surya harus disimpan dalam baterai agar dapat digunakan malam hari.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan contoh proyek mini dengan sumber energinya:',
+          pairs: [
+            { left: 'Lampu Taman LDR', right: 'Energi Surya (PLTS)' },
+            { left: 'Kincir Sendok Plastik', right: 'Aliran Air (Mikrohidro)' },
+            { left: 'Biodigester Galon', right: 'Limbah Organik (Biogas)' }
+          ],
+          explanation: 'Konsep fisika dapat diwujudkan menjadi karya nyata sederhana.'
+        }
+      ],
+      40: [
+        {
+          type: 'PG',
+          question: 'Sebuah PLTS berdaya keluaran $1000\\,\\text{W}$ bekerja efektif $5\\,\\text{jam/hari}$. Energi listrik yang dihasilkan dalam 1 bulan (30 hari) adalah...',
+          options: ['$150\\,\\text{kWh}$', '$50\\,\\text{kWh}$', '$30\\,\\text{kWh}$', '$15\\,\\text{kWh}$'],
+          correct: 0,
+          explanation: '$E = 1\\,\\text{kW} \\times 5\\,\\text{jam} \\times 30 = 150\\,\\text{kWh}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Keterkaitan antara <strong>Bab 1, Bab 2, dan Bab 3</strong> dalam Fisika Kelas X adalah...',
+          options: [
+            'Dimensi Usaha dan Energi sama yaitu $[M][L]^2[T]^{-2}$',
+            'Daya PLTS adalah laju energi listrik per detik ($P = E/t$)',
+            'Ketelitian pengukuran tetap dibutuhkan saat audit energi dan PLTS',
+            'Ketiga bab tersebut sama sekali tidak saling berhubungan'
+          ],
+          correct: [0, 1, 2],
+          explanation: 'Seluruh materi Fisika Kelas X membentuk satu kesatuan utuh.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah sebagai refleksi akhir tahun Kelas X:',
+          statements: [
+            { text: 'Penguasaan sains harus diiringi kejujuran (shiddiq) dan amanah energi.', answer: 'Benar' },
+            { text: 'Energi listrik dihitung dalam satuan kWh hanya untuk energi fosil.', answer: 'Salah' },
+            { text: 'Santri berperan sebagai khalifah fil ardh menjaga kelestarian alam.', answer: 'Benar' }
+          ],
+          explanation: 'Baik listrik PLN maupun listrik PLTS sama-sama diukur dalam satuan kWh.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan nilai kepesantrenan dengan penerapannya di Fisika:',
+          pairs: [
+            { left: 'Shiddiq', right: 'Jujur membaca skala ukur' },
+            { left: 'Amanah', right: 'Efisien & hemat energi' },
+            { left: 'Khalifah fil Ardh', right: 'Kembangkan energi terbarukan' }
+          ],
+          explanation: 'Integrasi iman, ilmu, dan amal menjadi tujuan utama pembelajaran.'
+        }
+      ]
+    };
+
+    function getQuizQuestions(pNumber) {
+      if (QUIZ_TKA_DB[pNumber]) return QUIZ_TKA_DB[pNumber];
+      return QUIZ_TKA_DB[1];
     }
 
     function renderKuisCatalog() {
@@ -3215,10 +4790,11 @@ function buildDocContent(type, t) {
               <span class="text-[10px] font-bold text-slate-400">4 Soal TKA</span>
             </div>
             <h3 class="font-bold text-slate-800 text-sm line-clamp-2">${t.topic}</h3>
+            <p class="text-[11px] text-slate-500 mt-1">PG • PGK • MCMA • Menjodohkan</p>
           </div>
-          <button onclick="startQuiz('Kuis', 'Kuis P${t.p}: ${t.topic.replace(/'/g, '')}', ${t.p}, 15)"
+          <button onclick="startQuiz('Kuis', 'Kuis P${t.p}: ${t.topic.replace(/'/g, '')}', ${t.p})"
             class="w-full bg-emeraldDeep hover:bg-emeraldMid text-white text-xs font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-play"></i> Mulai Kuis
+            <i class="fa-solid fa-file-lines"></i> Buka Lembar Kuis
           </button>
         </div>
       `).join('');
@@ -3238,12 +4814,12 @@ function buildDocContent(type, t) {
           <div>
             <div class="flex items-center gap-2 mb-2">
               <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 uppercase">${s.type}</span>
-              <span class="text-xs text-slate-500 font-semibold"><i class="fa-regular fa-clock mr-1"></i> ${s.duration} Menit</span>
+              <span class="text-xs text-slate-500 font-semibold">Format LKPD TKA • Tanpa Timer</span>
             </div>
             <h3 class="text-lg font-bold text-emeraldDeep">${s.title}</h3>
             <p class="text-sm text-slate-600 mt-1">${s.desc}</p>
           </div>
-          <button onclick="startSumatif('${s.title}', ${s.duration})"
+          <button onclick="startSumatif('${s.title}')"
             class="bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold py-2.5 px-5 rounded-xl text-sm shadow transition w-fit flex items-center gap-2">
             <i class="fa-solid fa-pen-to-square"></i> Mulai Ujian
           </button>
@@ -3255,73 +4831,275 @@ function buildDocContent(type, t) {
       btn.addEventListener('click', () => { activeSumatifTab = btn.dataset.sumatif; renderSumatifList(); });
     });
 
-    window.startSumatif = (title, minutes) => { navigateTo('kuis'); window.startQuiz('Sumatif', title, 21, minutes); };
+    window.startSumatif = (title) => { navigateTo('kuis'); window.startQuiz('Sumatif', title, 20); };
 
-    window.startQuiz = function(category, title, pNumber, minutes) {
+    // ==================== RUNNER KUIS GAYA MODUL AJAR / LKPD (TANPA TIMER) ====================
+    window.startQuiz = function(category, title, pNumber) {
+      if (activeQuizTimer) { clearInterval(activeQuizTimer); activeQuizTimer = null; }
       const topicObj = appData.topics.find(x => x.p === pNumber) || appData.topics[0];
-      const questions = generateTkaQuestions(topicObj);
+      const questions = getQuizQuestions(pNumber);
+
       document.getElementById('kuis-catalog-view').classList.add('hidden');
       const runner = document.getElementById('quiz-runner-view');
       runner.classList.remove('hidden');
 
-      let timeLeft = minutes * 60;
-      const updateTimerText = () => {
-        const el = document.getElementById('quiz-timer');
-        if (el) el.textContent = `${String(Math.floor(timeLeft/60)).padStart(2,'0')}:${String(timeLeft%60).padStart(2,'0')}`;
-      };
+      const studentName = currentSession?.nama || '-';
+      const studentClass = currentSession?.kelas || '-';
+      const todayStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
 
       runner.innerHTML = `
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3 sticky top-2 z-20">
-          <div>
-            <span class="text-[11px] font-bold uppercase text-amber-600">${category} • Standar TKA</span>
-            <h2 class="text-base sm:text-lg font-extrabold text-emeraldDeep">${title}</h2>
-          </div>
-          <div class="flex items-center gap-3">
-            <div class="px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-bold text-sm"><i class="fa-regular fa-clock mr-1"></i> <span id="quiz-timer">--:--</span></div>
-            <button onclick="navigateTo('kuis')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
-          </div>
+        <!-- Tombol Kembali -->
+        <div class="flex items-center justify-between gap-2 mb-3 no-print">
+          <button onclick="navigateTo('kuis')" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-arrow-left"></i> Kembali ke Daftar Kuis
+          </button>
+          <span class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+            <i class="fa-solid fa-circle-check mr-1"></i> Tanpa Timer • Koreksi & Nilai Otomatis
+          </span>
         </div>
-        <form id="active-quiz-form" class="space-y-5">
-          ${questions.map((q, idx) => {
-            if (q.type === 'PG') return `<div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm"><p class="font-bold text-slate-800 mb-3">${idx+1}. ${q.question}</p><div class="space-y-2">${q.options.map((opt, oi) => `<label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-emerald-50/50 cursor-pointer text-sm"><input type="radio" name="q-pg" value="${oi}" required class="accent-emerald-700"/><span>${opt}</span></label>`).join('')}</div></div>`;
-            if (q.type === 'PGK') return `<div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm"><p class="font-bold text-slate-800 mb-3">${idx+1}. ${q.question}</p><div class="space-y-2">${q.options.map((opt, oi) => `<label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-emerald-50/50 cursor-pointer text-sm"><input type="checkbox" name="q-pgk" value="${oi}" class="accent-emerald-700"/><span>${opt}</span></label>`).join('')}</div></div>`;
-            if (q.type === 'MCMA') return `<div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm overflow-x-auto"><p class="font-bold text-slate-800 mb-3">${idx+1}. ${q.question}</p><table class="w-full text-sm border border-slate-200"><thead class="bg-slate-50 text-xs"><tr><th class="p-3 text-left">Pernyataan</th><th class="p-3 w-20">Benar</th><th class="p-3 w-20">Salah</th></tr></thead><tbody class="divide-y divide-slate-200">${q.statements.map((st, si) => `<tr><td class="p-3">${st.text}</td><td class="p-3 text-center"><input type="radio" name="mcma-${si}" value="Benar" required/></td><td class="p-3 text-center"><input type="radio" name="mcma-${si}" value="Salah" required/></td></tr>`).join('')}</tbody></table></div>`;
-            return `<div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm"><p class="font-bold text-slate-800 mb-3">${idx+1}. ${q.question}</p><div class="space-y-2">${q.pairs.map((pair, pi) => `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="font-semibold text-sm text-emeraldDeep">${pair.left}</span><select name="match-${pi}" required class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm"><option value="">-- Pilih Pasangan --</option>${q.pairs.map(p => `<option value="${p.right}">${p.right}</option>`).join('')}</select></div>`).join('')}</div></div>`;
-          }).join('')}
-          <button type="submit" class="bg-emeraldDeep hover:bg-emeraldMid text-white font-bold py-3.5 px-8 rounded-xl shadow-lg transition"><i class="fa-solid fa-check-double mr-1.5"></i> Selesai & Nilai</button>
-        </form>
-        <div id="quiz-result-box" class="hidden"></div>
-      `;
-      renderMath(runner);
-      updateTimerText();
-      activeQuizTimer = setInterval(() => { timeLeft--; updateTimerText(); if (timeLeft <= 0) clearInterval(activeQuizTimer); }, 1000);
 
+        <!-- Lembar Kuis Gaya Modul Ajar / LKPD -->
+        <div class="bg-white rounded-2xl border border-slate-300 shadow-md p-6 sm:p-10" style="font-family: Arial, sans-serif; color: #1e293b;">
+          ${buildKopSuratHTML()}
+
+          <h2 style="text-align:center; color:#064e3b; font-size:16px; font-weight:800; text-decoration:underline; margin:6px 0 2px 0;">
+            LEMBAR KUIS BERSTANDAR TKA — ${category.toUpperCase()} PERTEMUAN ${topicObj.p}
+          </h2>
+          <p style="text-align:center; margin:0 0 14px 0; font-size:12px; color:#475569;">
+            <strong>${topicObj.bab.toUpperCase()} (${topicObj.sem}) : ${topicObj.topic}</strong>
+          </p>
+
+          <!-- Identitas Santri -->
+          <table style="width:100%; border:1px solid #94a3b8; border-collapse:collapse; margin-bottom:14px; font-size:12px;">
+            <tr>
+              <td style="padding:6px 10px; border:1px solid #94a3b8; width:45%;"><strong>Nama Santri:</strong> ${studentName}</td>
+              <td style="padding:6px 10px; border:1px solid #94a3b8; width:25%;"><strong>Kelas:</strong> ${studentClass}</td>
+              <td style="padding:6px 10px; border:1px solid #94a3b8; width:30%;"><strong>Tanggal:</strong> ${todayStr}</td>
+            </tr>
+            <tr>
+              <td colspan="3" style="padding:6px 10px; border:1px solid #94a3b8; background:#ecfdf5; font-size:11.5px; color:#065f46;">
+                <strong>Integrasi Nilai Kepesantrenan:</strong> <em>${topicObj.nilaiIslam}</em>
+              </td>
+            </tr>
+          </table>
+
+          <!-- Petunjuk -->
+          <div style="background:#f8fafc; border-left:4px solid #064e3b; padding:8px 12px; margin-bottom:18px; font-size:11.5px;">
+            <strong>Petunjuk Pengerjaan:</strong><br/>
+            1. Bacalah setiap butir soal dengan tenang dan teliti (tidak ada batasan waktu/timer).<br/>
+            2. Terdiri dari 4 bentuk soal TKA: <strong>Nomor 1 (PG)</strong>, <strong>Nomor 2 (PGK – boleh lebih dari 1)</strong>, <strong>Nomor 3 (MCMA – Benar/Salah)</strong>, dan <strong>Nomor 4 (Menjodohkan)</strong>.<br/>
+            3. Tekan tombol <strong>"Koreksi & Lihat Nilai"</strong> di bagian bawah untuk mendapatkan skor otomatis dan pembahasan.
+          </div>
+
+          <form id="active-quiz-form" class="space-y-6">
+            ${questions.map((q, idx) => {
+              const headerColor = q.type === 'PG' ? '#064e3b' : q.type === 'PGK' ? '#047857' : q.type === 'MCMA' ? '#d97706' : '#0f766e';
+              const typeLabel = q.type === 'PG' ? 'PILIHAN GANDA (PG)' : q.type === 'PGK' ? 'PILIHAN GANDA KOMPLEKS (PGK)' : q.type === 'MCMA' ? 'BENAR / SALAH (MCMA)' : 'MENJODOHKAN';
+
+              if (q.type === 'PG') {
+                return `
+                  <div id="q-block-${idx}" style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden;">
+                    <div style="background:${headerColor}; color:#fff; padding:6px 12px; font-size:12px; font-weight:bold;">
+                      SOAL ${idx + 1} — ${typeLabel} (Bobot 25 Poin)
+                    </div>
+                    <div style="padding:12px 14px; font-size:13px;">
+                      <p style="margin:0 0 10px 0; font-weight:600; line-height:1.5;">${q.question}</p>
+                      <div class="space-y-2">
+                        ${q.options.map((opt, oi) => `
+                          <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 hover:bg-emerald-50/50 cursor-pointer text-[13px]">
+                            <input type="radio" name="q-pg" value="${oi}" required class="mt-0.5 accent-emerald-700"/>
+                            <span><strong>${String.fromCharCode(65 + oi)}.</strong> ${opt}</span>
+                          </label>
+                        `).join('')}
+                      </div>
+                      <div id="q-feedback-${idx}" class="hidden mt-3 p-3 rounded-lg text-xs"></div>
+                    </div>
+                  </div>`;
+              }
+
+              if (q.type === 'PGK') {
+                return `
+                  <div id="q-block-${idx}" style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden;">
+                    <div style="background:${headerColor}; color:#fff; padding:6px 12px; font-size:12px; font-weight:bold;">
+                      SOAL ${idx + 1} — ${typeLabel} (Bobot 25 Poin)
+                    </div>
+                    <div style="padding:12px 14px; font-size:13px;">
+                      <p style="margin:0 0 4px 0; font-weight:600; line-height:1.5;">${q.question}</p>
+                      <p style="margin:0 0 10px 0; font-size:11px; color:#047857;"><em>*Centang seluruh jawaban yang benar</em></p>
+                      <div class="space-y-2">
+                        ${q.options.map((opt, oi) => `
+                          <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 hover:bg-emerald-50/50 cursor-pointer text-[13px]">
+                            <input type="checkbox" name="q-pgk" value="${oi}" class="mt-0.5 accent-emerald-700"/>
+                            <span>${opt}</span>
+                          </label>
+                        `).join('')}
+                      </div>
+                      <div id="q-feedback-${idx}" class="hidden mt-3 p-3 rounded-lg text-xs"></div>
+                    </div>
+                  </div>`;
+              }
+
+              if (q.type === 'MCMA') {
+                return `
+                  <div id="q-block-${idx}" style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden;">
+                    <div style="background:${headerColor}; color:#fff; padding:6px 12px; font-size:12px; font-weight:bold;">
+                      SOAL ${idx + 1} — ${typeLabel} (Bobot 25 Poin)
+                    </div>
+                    <div style="padding:12px 14px; font-size:13px;">
+                      <p style="margin:0 0 10px 0; font-weight:600; line-height:1.5;">${q.question}</p>
+                      <div class="overflow-x-auto">
+                        <table style="width:100%; border-collapse:collapse; border:1px solid #cbd5e1; font-size:12.5px;">
+                          <thead style="background:#fffbeb; color:#92400e;">
+                            <tr>
+                              <th style="border:1px solid #cbd5e1; padding:8px; text-align:left;">Pernyataan</th>
+                              <th style="border:1px solid #cbd5e1; padding:8px; width:75px; text-align:center;">Benar</th>
+                              <th style="border:1px solid #cbd5e1; padding:8px; width:75px; text-align:center;">Salah</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            ${q.statements.map((st, si) => `
+                              <tr>
+                                <td style="border:1px solid #cbd5e1; padding:8px;">${st.text}</td>
+                                <td style="border:1px solid #cbd5e1; padding:8px; text-align:center;"><input type="radio" name="mcma-${si}" value="Benar" required class="accent-emerald-700"/></td>
+                                <td style="border:1px solid #cbd5e1; padding:8px; text-align:center;"><input type="radio" name="mcma-${si}" value="Salah" required class="accent-emerald-700"/></td>
+                              </tr>
+                            `).join('')}
+                          </tbody>
+                        </table>
+                      </div>
+                      <div id="q-feedback-${idx}" class="hidden mt-3 p-3 rounded-lg text-xs"></div>
+                    </div>
+                  </div>`;
+              }
+
+              return `
+                <div id="q-block-${idx}" style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden;">
+                  <div style="background:${headerColor}; color:#fff; padding:6px 12px; font-size:12px; font-weight:bold;">
+                    SOAL ${idx + 1} — ${typeLabel} (Bobot 25 Poin)
+                  </div>
+                  <div style="padding:12px 14px; font-size:13px;">
+                    <p style="margin:0 0 10px 0; font-weight:600; line-height:1.5;">${q.question}</p>
+                    <div class="space-y-2">
+                      ${q.pairs.map((pair, pi) => `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                          <span class="font-semibold text-[13px] text-emeraldDeep">${pi + 1}. ${pair.left}</span>
+                          <select name="match-${pi}" required class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-[12.5px] outline-none focus:border-emeraldDeep">
+                            <option value="">-- Pilih Pasangan --</option>
+                            ${q.pairs.slice().sort((a, b) => a.right.localeCompare(b.right)).map(p => `<option value="${p.right}">${p.right}</option>`).join('')}
+                          </select>
+                        </div>
+                      `).join('')}
+                    </div>
+                    <div id="q-feedback-${idx}" class="hidden mt-3 p-3 rounded-lg text-xs"></div>
+                  </div>
+                </div>`;
+            }).join('')}
+
+            <!-- Tombol Submit -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 no-print">
+              <p class="text-xs text-slate-500 italic">Pastikan seluruh soal (1–4) telah dijawab sebelum menekan tombol koreksi.</p>
+              <button type="submit" id="btn-submit-quiz" class="bg-emeraldDeep hover:bg-emeraldMid text-white font-bold py-3 px-7 rounded-xl text-sm shadow-lg transition flex items-center gap-2">
+                <i class="fa-solid fa-check-double"></i> Koreksi & Lihat Nilai
+              </button>
+            </div>
+          </form>
+
+          <!-- Kotak Hasil Skor Akhir -->
+          <div id="quiz-result-box" class="hidden mt-6"></div>
+        </div>
+      `;
+
+      renderMath(runner);
+
+      // PROSES KOREKSI & NILAI OTOMATIS
       document.getElementById('active-quiz-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        clearInterval(activeQuizTimer);
-        let pts = 0;
         const fd = new FormData(e.target);
-        if (parseInt(fd.get('q-pg')) === questions[0].correct) pts += 25;
-        const pgk = [...e.target.querySelectorAll('input[name="q-pgk"]:checked')].map(c => parseInt(c.value)).sort().join(',');
-        if (pgk === questions[1].correct.slice().sort().join(',')) pts += 25;
-        let mRight = 0; questions[2].statements.forEach((st, si) => { if (fd.get(`mcma-${si}`) === st.answer) mRight++; });
-        pts += Math.round((mRight / questions[2].statements.length) * 25);
-        let mtRight = 0; questions[3].pairs.forEach((pair, pi) => { if (fd.get(`match-${pi}`) === pair.right) mtRight++; });
-        pts += Math.round((mtRight / questions[3].pairs.length) * 25);
+        let totalScore = 0;
 
-        appData.scores.unshift({ id: 's-' + Date.now(), date: new Date().toISOString().split('T')[0], category: category === 'Kuis' ? 'Kuis' : 'Tes Sumatif', title, score: pts });
+        // 1. Koreksi PG (25 poin)
+        const pgAns = parseInt(fd.get('q-pg'), 10);
+        const pgCorrect = pgAns === questions[0].correct;
+        if (pgCorrect) totalScore += 25;
+        const fb0 = document.getElementById('q-feedback-0');
+        fb0.className = `mt-3 p-3 rounded-lg text-xs border ${pgCorrect ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-rose-50 border-rose-300 text-rose-900'}`;
+        fb0.innerHTML = `<strong>${pgCorrect ? '✓ Benar (+25 Poin)' : `✗ Kurang Tepat (0 Poin) — Kunci: ${String.fromCharCode(65 + questions[0].correct)}`}</strong><br/>Pembahasan: ${questions[0].explanation}`;
+
+        // 2. Koreksi PGK (25 poin)
+        const pgkSelected = [...e.target.querySelectorAll('input[name="q-pgk"]:checked')].map(c => parseInt(c.value, 10)).sort((a, b) => a - b);
+        const pgkKey = questions[1].correct.slice().sort((a, b) => a - b);
+        const pgkCorrect = pgkSelected.join(',') === pgkKey.join(',');
+        let pgkScore = 0;
+        if (pgkCorrect) {
+          pgkScore = 25;
+        } else if (pgkSelected.length > 0) {
+          const rightPicked = pgkSelected.filter(v => pgkKey.includes(v)).length;
+          const wrongPicked = pgkSelected.filter(v => !pgkKey.includes(v)).length;
+          pgkScore = Math.max(0, Math.round(((rightPicked - wrongPicked) / pgkKey.length) * 25));
+        }
+        totalScore += pgkScore;
+        const fb1 = document.getElementById('q-feedback-1');
+        fb1.className = `mt-3 p-3 rounded-lg text-xs border ${pgkScore === 25 ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-amber-50 border-amber-300 text-amber-900'}`;
+        fb1.innerHTML = `<strong>${pgkScore === 25 ? '✓ Benar Sempurna (+25 Poin)' : `Skor PGK: +${pgkScore}/25 Poin`}</strong><br/>Pembahasan: ${questions[1].explanation}`;
+
+        // 3. Koreksi MCMA (25 poin)
+        let mRight = 0;
+        questions[2].statements.forEach((st, si) => {
+          if (fd.get(`mcma-${si}`) === st.answer) mRight++;
+        });
+        const mcmaScore = Math.round((mRight / questions[2].statements.length) * 25);
+        totalScore += mcmaScore;
+        const fb2 = document.getElementById('q-feedback-2');
+        fb2.className = `mt-3 p-3 rounded-lg text-xs border ${mRight === questions[2].statements.length ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-amber-50 border-amber-300 text-amber-900'}`;
+        fb2.innerHTML = `<strong>Benar ${mRight}/${questions[2].statements.length} pernyataan (+${mcmaScore}/25 Poin)</strong><br/>Pembahasan: ${questions[2].explanation}`;
+
+        // 4. Koreksi Menjodohkan (25 poin)
+        let mtRight = 0;
+        questions[3].pairs.forEach((pair, pi) => {
+          if (fd.get(`match-${pi}`) === pair.right) mtRight++;
+        });
+        const matchScore = Math.round((mtRight / questions[3].pairs.length) * 25);
+        totalScore += matchScore;
+        const fb3 = document.getElementById('q-feedback-3');
+        fb3.className = `mt-3 p-3 rounded-lg text-xs border ${mtRight === questions[3].pairs.length ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-amber-50 border-amber-300 text-amber-900'}`;
+        fb3.innerHTML = `<strong>Pasangan tepat ${mtRight}/${questions[3].pairs.length} (+${matchScore}/25 Poin)</strong><br/>Pembahasan: ${questions[3].explanation}`;
+
+        // Kunci seluruh input agar tidak diubah setelah dikoreksi
+        e.target.querySelectorAll('input, select').forEach(el => el.disabled = true);
+        const btnSubmit = document.getElementById('btn-submit-quiz');
+        if (btnSubmit) btnSubmit.classList.add('hidden');
+
+        // Simpan ke Rekap Nilai
+        appData.scores.unshift({
+          id: 's-' + Date.now(),
+          date: new Date().toISOString().split('T')[0],
+          category: category === 'Kuis' ? 'Kuis' : 'Tes Sumatif',
+          title,
+          score: totalScore
+        });
         saveAppData(appData);
-        e.target.classList.add('hidden');
+
+        const pred = getPredikat(totalScore);
         const res = document.getElementById('quiz-result-box');
         res.classList.remove('hidden');
-        res.innerHTML = `<div class="bg-white rounded-3xl p-8 border-2 border-emerald-200 shadow-lg text-center space-y-4">
-          <h3 class="text-2xl font-extrabold text-emeraldDeep">Alhamdulillah, Selesai!</h3>
-          <div class="inline-block px-8 py-4 rounded-2xl bg-emeraldDeep text-white"><p class="text-xs text-amber-300 font-bold uppercase">Skor Akhir</p><p class="text-4xl font-extrabold mt-1">${pts}</p></div>
-          <div class="text-left max-w-2xl mx-auto bg-slate-50 rounded-2xl p-4 space-y-2 text-xs text-slate-700 border border-slate-200">${questions.map((q, i) => `<p><strong>Soal ${i+1}:</strong> ${q.explanation}</p>`).join('')}</div>
-          <div class="flex justify-center gap-3"><button onclick="navigateTo('rekap')" class="bg-amber-500 text-emerald-950 font-bold py-2.5 px-5 rounded-xl text-sm">Lihat Rekap Nilai</button><button onclick="navigateTo('kuis')" class="bg-slate-200 text-slate-800 font-bold py-2.5 px-5 rounded-xl text-sm">Kembali</button></div>
-        </div>`;
-        renderMath(res);
-        showToast(`Nilai ${pts} tersimpan permanen!`);
+        res.innerHTML = `
+          <div style="border:2px solid #064e3b; background:#ecfdf5; border-radius:12px; padding:20px; text-align:center;">
+            <p style="margin:0; font-size:12px; font-weight:bold; color:#047857; text-transform:uppercase; letter-spacing:1px;">Hasil Koreksi Otomatis</p>
+            <h3 style="margin:4px 0 10px 0; font-size:20px; font-weight:900; color:#064e3b;">Alhamdulillah, Selesai!</h3>
+            <div style="display:inline-block; background:#064e3b; color:#fff; padding:12px 32px; border-radius:12px; margin-bottom:10px;">
+              <span style="font-size:11px; color:#fcd34d; display:block; font-weight:bold;">NILAI AKHIR</span>
+              <span style="font-size:36px; font-weight:900;">${totalScore}</span>
+            </div>
+            <p style="margin:4px 0 14px 0; font-size:13px;">Predikat: <strong class="px-3 py-1 rounded-full ${pred.cls}">${pred.label}</strong></p>
+            <div class="flex flex-wrap justify-center gap-3 no-print">
+              <button type="button" onclick="navigateTo('rekap')" class="bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold py-2.5 px-5 rounded-xl text-sm transition">Lihat Rekap Nilai</button>
+              <button type="button" onclick="navigateTo('kuis')" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-2.5 px-5 rounded-xl text-sm transition">Kembali ke Daftar Kuis</button>
+            </div>
+          </div>
+        `;
+        renderMath(document.getElementById('active-quiz-form'));
+        res.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast(`Kuis dikoreksi! Nilai ${totalScore} tersimpan ke Rekap Nilai.`);
       });
     };
 
