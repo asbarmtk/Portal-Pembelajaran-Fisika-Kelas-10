@@ -2735,7 +2735,7 @@ function buildDocContent(type, t) {
     `;
   }
   
-  // JIKA TIPE ADALAH LKPD
+  // JIKA TIPE ADALAH LKPD (INTERAKTIF DI LAYAR, RAPI SAAT CETAK/WORD)
   const dl = MODUL_DEEP_LEARNING_DB[t.p] || {
     tp: `Santri mampu memahami dan menerapkan konsep ${t.topic}.`
   };
@@ -2746,6 +2746,9 @@ function buildDocContent(type, t) {
     a3: `Apa hikmah atau pelajaran bermakna yang kamu peroleh dari materi ${t.topic} hari ini?`
   };
 
+  const ans = getLkpdAnswer(t.p);
+  const forPrint = !!arguments[2]; // parameter ke-3 opsional: true saat Pratinjau / PDF / Word
+
   return `
     ${buildKopSuratHTML()}
     <div style="font-family:Arial,sans-serif; font-size:12px; line-height:1.55; color:#1e293b;">
@@ -2754,9 +2757,27 @@ function buildDocContent(type, t) {
 
       <table style="width:100%; border:1px solid #94a3b8; border-collapse:collapse; margin-bottom:12px; font-size:11.5px;">
         <tr>
-          <td style="padding:6px 8px; border:1px solid #94a3b8; width:55%;"><strong>Nama / Kelompok:</strong> ................................................</td>
-          <td style="padding:6px 8px; border:1px solid #94a3b8; width:20%;"><strong>Kelas:</strong> X-....</td>
-          <td style="padding:6px 8px; border:1px solid #94a3b8; width:25%;"><strong>Tanggal:</strong> ................</td>
+          <td style="padding:6px 8px; border:1px solid #94a3b8; width:50%;">
+            <strong>Nama / Kelompok:</strong><br/>
+            ${forPrint
+              ? `<span style="display:inline-block; margin-top:3px;">${escapeHtmlText(ans.nama) || '................................................'}</span>`
+              : `<input type="text" value="${escapeHtmlText(ans.nama)}" oninput="saveLkpdField(${t.p}, 'nama', this.value)" placeholder="Ketik nama atau kelompok..." style="width:100%; margin-top:4px; padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; outline:none; background:#f8fafc; font-size:12px;" />`
+            }
+          </td>
+          <td style="padding:6px 8px; border:1px solid #94a3b8; width:22%;">
+            <strong>Kelas:</strong><br/>
+            ${forPrint
+              ? `<span style="display:inline-block; margin-top:3px;">${escapeHtmlText(ans.kelas) || 'X-....'}</span>`
+              : `<input type="text" value="${escapeHtmlText(ans.kelas)}" oninput="saveLkpdField(${t.p}, 'kelas', this.value)" placeholder="Contoh: XA-1" style="width:100%; margin-top:4px; padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; outline:none; background:#f8fafc; font-size:12px;" />`
+            }
+          </td>
+          <td style="padding:6px 8px; border:1px solid #94a3b8; width:28%;">
+            <strong>Tanggal:</strong><br/>
+            ${forPrint
+              ? `<span style="display:inline-block; margin-top:3px;">${escapeHtmlText(ans.tanggal) || '................'}</span>`
+              : `<input type="date" value="${escapeHtmlText(ans.tanggal)}" oninput="saveLkpdField(${t.p}, 'tanggal', this.value)" style="width:100%; margin-top:4px; padding:5px 8px; border:1px solid #cbd5e1; border-radius:6px; outline:none; background:#f8fafc; font-size:12px;" />`
+            }
+          </td>
         </tr>
       </table>
 
@@ -2773,20 +2794,30 @@ function buildDocContent(type, t) {
       <ol style="margin:4px 0 8px 18px; padding:0;">
         ${lkpd.a1.map(item => `<li style="margin-bottom:6px;">${item}</li>`).join('')}
       </ol>
-      <div style="border:1px dashed #94a3b8; height:72px; border-radius:4px; padding:4px 8px; font-size:10px; color:#94a3b8; margin-bottom:10px;">Ruang Jawaban Aktivitas 1:</div>
+      ${forPrint
+        ? `<div style="border:1px dashed #94a3b8; min-height:72px; border-radius:4px; padding:8px 10px; font-size:11.5px; white-space:pre-wrap; margin-bottom:10px;">${escapeHtmlText(ans.a1) || '<span style="color:#94a3b8;">(Belum diisi)</span>'}</div>`
+        : `<textarea rows="4" oninput="saveLkpdField(${t.p}, 'a1', this.value)" placeholder="Ketik jawaban Aktivitas 1 di sini (otomatis tersimpan)..." style="width:100%; border:1px solid #94a3b8; border-radius:6px; padding:8px 10px; font-size:12px; margin-bottom:10px; background:#ffffff; outline:none; resize:vertical;">${escapeHtmlText(ans.a1)}</textarea>`
+      }
 
       <h3 style="background:#d97706; color:#ffffff; padding:4px 10px; font-size:12px; margin:12px 0 6px 0;">AKTIVITAS 2: APLIKASI BERSTANDAR TKA (HOTS)</h3>
       <div style="background:#fffbeb; border:1px solid #fcd34d; padding:8px 12px; border-radius:4px; margin-bottom:8px;">
         ${lkpd.a2}
       </div>
-      <div style="border:1px dashed #d97706; height:84px; border-radius:4px; padding:4px 8px; font-size:10px; color:#b45309; margin-bottom:10px;">Ruang Jawaban / Penyelesaian Aktivitas 2:</div>
+      ${forPrint
+        ? `<div style="border:1px dashed #d97706; min-height:84px; border-radius:4px; padding:8px 10px; font-size:11.5px; white-space:pre-wrap; margin-bottom:10px;">${escapeHtmlText(ans.a2) || '<span style="color:#b45309;">(Belum diisi)</span>'}</div>`
+        : `<textarea rows="5" oninput="saveLkpdField(${t.p}, 'a2', this.value)" placeholder="Ketik jawaban / langkah penyelesaian Aktivitas 2 di sini (otomatis tersimpan)..." style="width:100%; border:1px solid #d97706; border-radius:6px; padding:8px 10px; font-size:12px; margin-bottom:10px; background:#ffffff; outline:none; resize:vertical;">${escapeHtmlText(ans.a2)}</textarea>`
+      }
 
       <h3 style="background:#047857; color:#ffffff; padding:4px 10px; font-size:12px; margin:12px 0 6px 0;">AKTIVITAS 3: REFLEKSI SANTRI</h3>
       <p style="margin:4px 0 6px 0;">${lkpd.a3}</p>
-      <div style="border:1px dashed #047857; height:58px; border-radius:4px; padding:4px 8px; font-size:10px; color:#047857; margin-bottom:10px;">Catatan Refleksi Pribadi:</div>
+      ${forPrint
+        ? `<div style="border:1px dashed #047857; min-height:58px; border-radius:4px; padding:8px 10px; font-size:11.5px; white-space:pre-wrap; margin-bottom:10px;">${escapeHtmlText(ans.a3) || '<span style="color:#047857;">(Belum diisi)</span>'}</div>`
+        : `<textarea rows="3" oninput="saveLkpdField(${t.p}, 'a3', this.value)" placeholder="Ketik catatan refleksi pribadi di sini (otomatis tersimpan)..." style="width:100%; border:1px solid #047857; border-radius:6px; padding:8px 10px; font-size:12px; margin-bottom:10px; background:#ffffff; outline:none; resize:vertical;">${escapeHtmlText(ans.a3)}</textarea>`
+      }
+
+      ${!forPrint ? `<p style="font-size:11px; color:#047857; text-align:right; margin:-4px 0 8px 0;">✓ Jawaban tersimpan otomatis di browser Anda</p>` : ''}
 
       <div style="margin-top:16px; display:flex; justify-content:space-between; font-size:11px; border-top:1px solid #cbd5e1; padding-top:8px;">
-        <span>Paraf Orang Tua / Wali: __________________</span>
         <span>Nilai Guru: <strong>________</strong></span>
       </div>
     </div>
@@ -2828,6 +2859,43 @@ function buildDocContent(type, t) {
     window.downloadFullPromesWord = () => exportHtmlAsWord(buildFullPromesHTML(), 'Promes_Fisika_Kelas_X_40_Pertemuan');
 
     let selectedDocP = 1;
+
+    // =========================================================================
+    // HELPER PENYIMPANAN & RENDER JAWABAN LKPD INTERAKTIF
+    // =========================================================================
+    const LKPD_ANSWERS_KEY = 'da_fisika_lkpd_answers_v1';
+
+    function loadLkpdAnswers() {
+      try { return JSON.parse(localStorage.getItem(LKPD_ANSWERS_KEY) || '{}'); }
+      catch (e) { return {}; }
+    }
+
+    function getLkpdAnswer(p) {
+      const all = loadLkpdAnswers();
+      return all[p] || {
+        nama: currentSession?.role === 'santri' ? currentSession.nama : '',
+        kelas: currentSession?.role === 'santri' ? currentSession.kelas : 'X-',
+        tanggal: new Date().toISOString().split('T')[0],
+        a1: '',
+        a2: '',
+        a3: ''
+      };
+    }
+
+    window.saveLkpdField = function(p, field, value) {
+      const all = loadLkpdAnswers();
+      if (!all[p]) all[p] = getLkpdAnswer(p);
+      all[p][field] = value;
+      localStorage.setItem(LKPD_ANSWERS_KEY, JSON.stringify(all));
+    };
+
+    function escapeHtmlText(str) {
+      return String(str || '')
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
+    }
 
     function populateBabDropdown() {
       const semFilter = document.getElementById('filter-semester').value;
@@ -3077,11 +3145,11 @@ function buildDocContent(type, t) {
     };
     window.previewPerangkat = (type, p) => {
       const t = appData.topics.find(x => x.p === p);
-      if (t) openPreviewModal(`${type.toUpperCase()} — Pertemuan ${p}`, buildDocContent(type, t), `${type.toUpperCase()}_Fisika_P${p}`);
+      if (t) openPreviewModal(`${type.toUpperCase()} — Pertemuan ${p}`, buildDocContent(type, t, true), `${type.toUpperCase()}_Fisika_P${p}`);
     };
     window.downloadPerangkatWord = (type, p) => {
       const t = appData.topics.find(x => x.p === p);
-      if (t) exportHtmlAsWord(buildDocContent(type, t), `${type.toUpperCase()}_Fisika_P${p}`);
+      if (t) exportHtmlAsWord(buildDocContent(type, t, true), `${type.toUpperCase()}_Fisika_P${p}`);
     };
     window.printPerangkatPDF = (type, p) => {
       window.previewPerangkat(type, p);
