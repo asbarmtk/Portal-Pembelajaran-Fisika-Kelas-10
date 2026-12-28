@@ -118,7 +118,7 @@
         <form id="login-form-santri" class="space-y-4">
           <div>
             <h2 class="text-xl font-bold text-emeraldDeep">Masuk Ruang Belajar Santri</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Akses perangkat 40 pertemuan, kuis TKA, tes sumatif, dan kumpul tugas.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Akses perangkat pembelajaran, kuis TKA, tes sumatif, dan kumpul tugas.</p>
           </div>
           <div>
             <label for="login-nama" class="block text-sm font-semibold text-slate-700 mb-1">Nama Lengkap Santri</label>
@@ -861,11 +861,6 @@
       }
       applySession({ role: 'santri', nama, kelas });
       showToast(`Ahlan wa sahlan, ${nama}!`);
-    });
-
-    document.getElementById('btn-demo-login').addEventListener('click', () => {
-      applySession({ role: 'santri', nama: 'Muhammad Fauzan', kelas: 'X-1 (Putra)' });
-      showToast('Masuk sebagai Santri Demo.');
     });
 
     document.getElementById('login-form-guru').addEventListener('submit', (e) => {
