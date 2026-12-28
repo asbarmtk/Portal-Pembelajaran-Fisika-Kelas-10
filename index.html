@@ -500,23 +500,29 @@
       </section>
 
       <!-- ============ PAGE 3: KUIS FISIKA (40 PERTEMUAN) ============ -->
-      <section id="page-kuis" class="page-section hidden space-y-6 fade-in">
-        <div id="kuis-catalog-view" class="space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Standar TKA (PG, PGK, MCMA, Menjodohkan)</span>
-              <h1 class="text-2xl font-extrabold text-emeraldDeep">Kuis Fisika (40 Pertemuan)</h1>
-              <p class="text-sm text-slate-500">Dilengkapi simbol fisika KaTeX, timer otomatis, pembahasan, dan tersimpan persisten.</p>
-            </div>
+      <section id="page-kuis" class="page-section hidden space-y-5 fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Standar TKA (PG, PGK, MCMA, Menjodohkan)</span>
+            <h1 class="text-2xl font-extrabold text-emeraldDeep">Kuis Fisika (40 Pertemuan)</h1>
+            <p class="text-sm text-slate-500">Pilih pertemuan untuk langsung mengerjakan soal di halaman ini, atau acak urutan soal & opsi.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
             <select id="filter-kuis-semester" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium outline-none focus:border-emeraldDeep">
-              <option value="all">Semua Pertemuan</option>
+              <option value="all">Semua Semester</option>
               <option value="Ganjil">Semester Ganjil (Bab 1)</option>
               <option value="Genap">Semester Genap (Bab 2 & 3)</option>
             </select>
+            <select id="filter-kuis-pertemuan" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium outline-none focus:border-emeraldDeep max-w-xs sm:max-w-sm">
+            </select>
+            <button type="button" onclick="shuffleCurrentQuiz()" class="bg-amber-500 hover:bg-amber-600 text-emerald-950 text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-shuffle"></i> Acak Soal
+            </button>
           </div>
-          <div id="kuis-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
         </div>
-        <div id="quiz-runner-view" class="hidden space-y-5"></div>
+
+        <!-- Lembar Soal Kuis Langsung Tampil Di Sini -->
+        <div id="quiz-runner-view" class="space-y-5"></div>
       </section>
 
       <!-- ============ PAGE 4: TES SUMATIF ============ -->
@@ -979,9 +985,8 @@
 
       if (page === 'perangkat') renderPerangkat();
       if (page === 'kuis') {
-        document.getElementById('kuis-catalog-view').classList.remove('hidden');
-        document.getElementById('quiz-runner-view').classList.add('hidden');
-        renderKuisCatalog();
+        renderKuisDropdown();
+        window.startQuiz('Kuis', `Kuis P${selectedQuizP}`, selectedQuizP, false);
       }
       if (page === 'sumatif') renderSumatifList();
       if (page === 'rekap') renderRekap();
@@ -4778,28 +4783,48 @@ function buildDocContent(type, t) {
       return QUIZ_TKA_DB[1];
     }
 
-    function renderKuisCatalog() {
-      const semFilter = document.getElementById('filter-kuis-semester').value;
-      const filtered = appData.topics.filter(t => semFilter === 'all' || t.sem === semFilter);
-      const grid = document.getElementById('kuis-grid');
-      grid.innerHTML = filtered.map(t => `
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm hover:border-amber-400 transition flex flex-col justify-between gap-3">
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${t.sem === 'Ganjil' ? 'bg-emerald-100 text-emeraldDeep' : 'bg-amber-100 text-amber-800'}">P${t.p} • ${t.sem}</span>
-              <span class="text-[10px] font-bold text-slate-400">4 Soal TKA</span>
-            </div>
-            <h3 class="font-bold text-slate-800 text-sm line-clamp-2">${t.topic}</h3>
-            <p class="text-[11px] text-slate-500 mt-1">PG • PGK • MCMA • Menjodohkan</p>
-          </div>
-          <button onclick="startQuiz('Kuis', 'Kuis P${t.p}: ${t.topic.replace(/'/g, '')}', ${t.p})"
-            class="w-full bg-emeraldDeep hover:bg-emeraldMid text-white text-xs font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-file-lines"></i> Buka Lembar Kuis
-          </button>
-        </div>
-      `).join('');
+    let selectedQuizP = 1;
+    let activeQuizQuestions = [];
+
+    // Fungsi Pengacak (Fisher-Yates Shuffle)
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
     }
-    document.getElementById('filter-kuis-semester').addEventListener('change', renderKuisCatalog);
+
+    function renderKuisDropdown() {
+      const semFilter = document.getElementById('filter-kuis-semester').value;
+      const pSelect = document.getElementById('filter-kuis-pertemuan');
+      const filtered = appData.topics.filter(t => semFilter === 'all' || t.sem === semFilter);
+
+      pSelect.innerHTML = filtered.map(t =>
+        `<option value="${t.p}">P${t.p} (${t.sem}) — ${t.topic}</option>`
+      ).join('');
+
+      if (filtered.length > 0) {
+        if (!filtered.some(t => t.p === selectedQuizP)) selectedQuizP = filtered[0].p;
+        pSelect.value = String(selectedQuizP);
+      }
+    }
+
+    document.getElementById('filter-kuis-semester').addEventListener('change', () => {
+      renderKuisDropdown();
+      window.startQuiz('Kuis', `Kuis P${selectedQuizP}`, selectedQuizP, false);
+    });
+    document.getElementById('filter-kuis-pertemuan').addEventListener('change', (e) => {
+      selectedQuizP = parseInt(e.target.value, 10);
+      window.startQuiz('Kuis', `Kuis P${selectedQuizP}`, selectedQuizP, false);
+    });
+
+    // Tombol Acak Soal (mengacak urutan soal 1-4 beserta opsi PG, PGK, pernyataan MCMA, dan pasangan Match)
+    window.shuffleCurrentQuiz = function() {
+      window.startQuiz('Kuis', `Kuis P${selectedQuizP}`, selectedQuizP, true);
+      showToast('Urutan soal dan pilihan jawaban berhasil diacak!');
+    };
 
     function renderSumatifList() {
       document.querySelectorAll('.sumatif-tab').forEach(btn => {
@@ -4831,34 +4856,47 @@ function buildDocContent(type, t) {
       btn.addEventListener('click', () => { activeSumatifTab = btn.dataset.sumatif; renderSumatifList(); });
     });
 
-    window.startSumatif = (title) => { navigateTo('kuis'); window.startQuiz('Sumatif', title, 20); };
+    window.startSumatif = (title) => {
+      selectedQuizP = 20;
+      navigateTo('kuis');
+      window.startQuiz('Sumatif', title, 20, true);
+    };
 
-    // ==================== RUNNER KUIS GAYA MODUL AJAR / LKPD (TANPA TIMER) ====================
-    window.startQuiz = function(category, title, pNumber) {
+    // ==================== RUNNER KUIS LANGSUNG DI HALAMAN + ACAK SOAL ====================
+    window.startQuiz = function(category, title, pNumber, doShuffle = false) {
       if (activeQuizTimer) { clearInterval(activeQuizTimer); activeQuizTimer = null; }
+      selectedQuizP = pNumber;
       const topicObj = appData.topics.find(x => x.p === pNumber) || appData.topics[0];
-      const questions = getQuizQuestions(pNumber);
+      const baseQuestions = JSON.parse(JSON.stringify(getQuizQuestions(pNumber)));
 
-      document.getElementById('kuis-catalog-view').classList.add('hidden');
+      // Jika fitur acak aktif, acak urutan soal & isi opsinya dengan tetap menjaga kunci jawaban benar
+      if (doShuffle) {
+        activeQuizQuestions = shuffleArray(baseQuestions.map(q => {
+          if (q.type === 'PG') {
+            const correctText = q.options[q.correct];
+            q.options = shuffleArray(q.options);
+            q.correct = q.options.indexOf(correctText);
+          } else if (q.type === 'PGK') {
+            const correctTexts = q.correct.map(i => q.options[i]);
+            q.options = shuffleArray(q.options);
+            q.correct = correctTexts.map(txt => q.options.indexOf(txt)).sort((a, b) => a - b);
+          } else if (q.type === 'MCMA') {
+            q.statements = shuffleArray(q.statements);
+          } else if (q.type === 'MATCH') {
+            q.pairs = shuffleArray(q.pairs);
+          }
+          return q;
+        }));
+      } else {
+        activeQuizQuestions = baseQuestions;
+      }
+
       const runner = document.getElementById('quiz-runner-view');
-      runner.classList.remove('hidden');
-
       const studentName = currentSession?.nama || '-';
       const studentClass = currentSession?.kelas || '-';
       const todayStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
 
       runner.innerHTML = `
-        <!-- Tombol Kembali -->
-        <div class="flex items-center justify-between gap-2 mb-3 no-print">
-          <button onclick="navigateTo('kuis')" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold flex items-center gap-1.5 transition">
-            <i class="fa-solid fa-arrow-left"></i> Kembali ke Daftar Kuis
-          </button>
-          <span class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
-            <i class="fa-solid fa-circle-check mr-1"></i> Tanpa Timer • Koreksi & Nilai Otomatis
-          </span>
-        </div>
-
-        <!-- Lembar Kuis Gaya Modul Ajar / LKPD -->
         <div class="bg-white rounded-2xl border border-slate-300 shadow-md p-6 sm:p-10" style="font-family: Arial, sans-serif; color: #1e293b;">
           ${buildKopSuratHTML()}
 
@@ -4867,9 +4905,9 @@ function buildDocContent(type, t) {
           </h2>
           <p style="text-align:center; margin:0 0 14px 0; font-size:12px; color:#475569;">
             <strong>${topicObj.bab.toUpperCase()} (${topicObj.sem}) : ${topicObj.topic}</strong>
+            ${doShuffle ? '<span style="margin-left:8px; background:#fef3c7; color:#92400e; padding:2px 8px; border-radius:999px; font-size:10.5px; font-weight:bold;">🔀 Soal Teracak</span>' : ''}
           </p>
 
-          <!-- Identitas Santri -->
           <table style="width:100%; border:1px solid #94a3b8; border-collapse:collapse; margin-bottom:14px; font-size:12px;">
             <tr>
               <td style="padding:6px 10px; border:1px solid #94a3b8; width:45%;"><strong>Nama Santri:</strong> ${studentName}</td>
@@ -4883,16 +4921,15 @@ function buildDocContent(type, t) {
             </tr>
           </table>
 
-          <!-- Petunjuk -->
           <div style="background:#f8fafc; border-left:4px solid #064e3b; padding:8px 12px; margin-bottom:18px; font-size:11.5px;">
             <strong>Petunjuk Pengerjaan:</strong><br/>
-            1. Bacalah setiap butir soal dengan tenang dan teliti (tidak ada batasan waktu/timer).<br/>
-            2. Terdiri dari 4 bentuk soal TKA: <strong>Nomor 1 (PG)</strong>, <strong>Nomor 2 (PGK – boleh lebih dari 1)</strong>, <strong>Nomor 3 (MCMA – Benar/Salah)</strong>, dan <strong>Nomor 4 (Menjodohkan)</strong>.<br/>
+            1. Bacalah setiap butir soal dengan tenang dan teliti (tanpa timer).<br/>
+            2. Klik tombol <strong>"Acak Soal"</strong> di kanan atas jika ingin mengacak urutan soal dan pilihan jawaban.<br/>
             3. Tekan tombol <strong>"Koreksi & Lihat Nilai"</strong> di bagian bawah untuk mendapatkan skor otomatis dan pembahasan.
           </div>
 
           <form id="active-quiz-form" class="space-y-6">
-            ${questions.map((q, idx) => {
+            ${activeQuizQuestions.map((q, idx) => {
               const headerColor = q.type === 'PG' ? '#064e3b' : q.type === 'PGK' ? '#047857' : q.type === 'MCMA' ? '#d97706' : '#0f766e';
               const typeLabel = q.type === 'PG' ? 'PILIHAN GANDA (PG)' : q.type === 'PGK' ? 'PILIHAN GANDA KOMPLEKS (PGK)' : q.type === 'MCMA' ? 'BENAR / SALAH (MCMA)' : 'MENJODOHKAN';
 
@@ -4907,7 +4944,7 @@ function buildDocContent(type, t) {
                       <div class="space-y-2">
                         ${q.options.map((opt, oi) => `
                           <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 hover:bg-emerald-50/50 cursor-pointer text-[13px]">
-                            <input type="radio" name="q-pg" value="${oi}" required class="mt-0.5 accent-emerald-700"/>
+                            <input type="radio" name="q-pg-${idx}" value="${oi}" required class="mt-0.5 accent-emerald-700"/>
                             <span><strong>${String.fromCharCode(65 + oi)}.</strong> ${opt}</span>
                           </label>
                         `).join('')}
@@ -4929,7 +4966,7 @@ function buildDocContent(type, t) {
                       <div class="space-y-2">
                         ${q.options.map((opt, oi) => `
                           <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 hover:bg-emerald-50/50 cursor-pointer text-[13px]">
-                            <input type="checkbox" name="q-pgk" value="${oi}" class="mt-0.5 accent-emerald-700"/>
+                            <input type="checkbox" name="q-pgk-${idx}" value="${oi}" class="mt-0.5 accent-emerald-700"/>
                             <span>${opt}</span>
                           </label>
                         `).join('')}
@@ -4960,8 +4997,8 @@ function buildDocContent(type, t) {
                             ${q.statements.map((st, si) => `
                               <tr>
                                 <td style="border:1px solid #cbd5e1; padding:8px;">${st.text}</td>
-                                <td style="border:1px solid #cbd5e1; padding:8px; text-align:center;"><input type="radio" name="mcma-${si}" value="Benar" required class="accent-emerald-700"/></td>
-                                <td style="border:1px solid #cbd5e1; padding:8px; text-align:center;"><input type="radio" name="mcma-${si}" value="Salah" required class="accent-emerald-700"/></td>
+                                <td style="border:1px solid #cbd5e1; padding:8px; text-align:center;"><input type="radio" name="mcma-${idx}-${si}" value="Benar" required class="accent-emerald-700"/></td>
+                                <td style="border:1px solid #cbd5e1; padding:8px; text-align:center;"><input type="radio" name="mcma-${idx}-${si}" value="Salah" required class="accent-emerald-700"/></td>
                               </tr>
                             `).join('')}
                           </tbody>
@@ -4983,7 +5020,7 @@ function buildDocContent(type, t) {
                       ${q.pairs.map((pair, pi) => `
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center p-2.5 rounded-lg bg-slate-50 border border-slate-200">
                           <span class="font-semibold text-[13px] text-emeraldDeep">${pi + 1}. ${pair.left}</span>
-                          <select name="match-${pi}" required class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-[12.5px] outline-none focus:border-emeraldDeep">
+                          <select name="match-${idx}-${pi}" required class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-[12.5px] outline-none focus:border-emeraldDeep">
                             <option value="">-- Pilih Pasangan --</option>
                             ${q.pairs.slice().sort((a, b) => a.right.localeCompare(b.right)).map(p => `<option value="${p.right}">${p.right}</option>`).join('')}
                           </select>
@@ -4995,81 +5032,75 @@ function buildDocContent(type, t) {
                 </div>`;
             }).join('')}
 
-            <!-- Tombol Submit -->
             <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 no-print">
-              <p class="text-xs text-slate-500 italic">Pastikan seluruh soal (1–4) telah dijawab sebelum menekan tombol koreksi.</p>
+              <button type="button" onclick="shuffleCurrentQuiz()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold py-2.5 px-5 rounded-xl text-xs transition flex items-center gap-1.5">
+                <i class="fa-solid fa-shuffle"></i> Acak Ulang Soal
+              </button>
               <button type="submit" id="btn-submit-quiz" class="bg-emeraldDeep hover:bg-emeraldMid text-white font-bold py-3 px-7 rounded-xl text-sm shadow-lg transition flex items-center gap-2">
                 <i class="fa-solid fa-check-double"></i> Koreksi & Lihat Nilai
               </button>
             </div>
           </form>
 
-          <!-- Kotak Hasil Skor Akhir -->
           <div id="quiz-result-box" class="hidden mt-6"></div>
         </div>
       `;
 
       renderMath(runner);
 
-      // PROSES KOREKSI & NILAI OTOMATIS
+      // PROSES KOREKSI & NILAI OTOMATIS (MENYESUAIKAN URUTAN ACAK)
       document.getElementById('active-quiz-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const fd = new FormData(e.target);
         let totalScore = 0;
 
-        // 1. Koreksi PG (25 poin)
-        const pgAns = parseInt(fd.get('q-pg'), 10);
-        const pgCorrect = pgAns === questions[0].correct;
-        if (pgCorrect) totalScore += 25;
-        const fb0 = document.getElementById('q-feedback-0');
-        fb0.className = `mt-3 p-3 rounded-lg text-xs border ${pgCorrect ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-rose-50 border-rose-300 text-rose-900'}`;
-        fb0.innerHTML = `<strong>${pgCorrect ? '✓ Benar (+25 Poin)' : `✗ Kurang Tepat (0 Poin) — Kunci: ${String.fromCharCode(65 + questions[0].correct)}`}</strong><br/>Pembahasan: ${questions[0].explanation}`;
-
-        // 2. Koreksi PGK (25 poin)
-        const pgkSelected = [...e.target.querySelectorAll('input[name="q-pgk"]:checked')].map(c => parseInt(c.value, 10)).sort((a, b) => a - b);
-        const pgkKey = questions[1].correct.slice().sort((a, b) => a - b);
-        const pgkCorrect = pgkSelected.join(',') === pgkKey.join(',');
-        let pgkScore = 0;
-        if (pgkCorrect) {
-          pgkScore = 25;
-        } else if (pgkSelected.length > 0) {
-          const rightPicked = pgkSelected.filter(v => pgkKey.includes(v)).length;
-          const wrongPicked = pgkSelected.filter(v => !pgkKey.includes(v)).length;
-          pgkScore = Math.max(0, Math.round(((rightPicked - wrongPicked) / pgkKey.length) * 25));
-        }
-        totalScore += pgkScore;
-        const fb1 = document.getElementById('q-feedback-1');
-        fb1.className = `mt-3 p-3 rounded-lg text-xs border ${pgkScore === 25 ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-amber-50 border-amber-300 text-amber-900'}`;
-        fb1.innerHTML = `<strong>${pgkScore === 25 ? '✓ Benar Sempurna (+25 Poin)' : `Skor PGK: +${pgkScore}/25 Poin`}</strong><br/>Pembahasan: ${questions[1].explanation}`;
-
-        // 3. Koreksi MCMA (25 poin)
-        let mRight = 0;
-        questions[2].statements.forEach((st, si) => {
-          if (fd.get(`mcma-${si}`) === st.answer) mRight++;
+        activeQuizQuestions.forEach((q, idx) => {
+          const fb = document.getElementById(`q-feedback-${idx}`);
+          if (q.type === 'PG') {
+            const pgAns = parseInt(fd.get(`q-pg-${idx}`), 10);
+            const pgCorrect = pgAns === q.correct;
+            if (pgCorrect) totalScore += 25;
+            fb.className = `mt-3 p-3 rounded-lg text-xs border ${pgCorrect ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-rose-50 border-rose-300 text-rose-900'}`;
+            fb.innerHTML = `<strong>${pgCorrect ? '✓ Benar (+25 Poin)' : `✗ Kurang Tepat (0 Poin) — Kunci: ${String.fromCharCode(65 + q.correct)}`}</strong><br/>Pembahasan: ${q.explanation}`;
+          } else if (q.type === 'PGK') {
+            const pgkSelected = [...e.target.querySelectorAll(`input[name="q-pgk-${idx}"]:checked`)].map(c => parseInt(c.value, 10)).sort((a, b) => a - b);
+            const pgkKey = q.correct.slice().sort((a, b) => a - b);
+            let pgkScore = 0;
+            if (pgkSelected.join(',') === pgkKey.join(',')) {
+              pgkScore = 25;
+            } else if (pgkSelected.length > 0) {
+              const rightPicked = pgkSelected.filter(v => pgkKey.includes(v)).length;
+              const wrongPicked = pgkSelected.filter(v => !pgkKey.includes(v)).length;
+              pgkScore = Math.max(0, Math.round(((rightPicked - wrongPicked) / pgkKey.length) * 25));
+            }
+            totalScore += pgkScore;
+            fb.className = `mt-3 p-3 rounded-lg text-xs border ${pgkScore === 25 ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-amber-50 border-amber-300 text-amber-900'}`;
+            fb.innerHTML = `<strong>${pgkScore === 25 ? '✓ Benar Sempurna (+25 Poin)' : `Skor PGK: +${pgkScore}/25 Poin`}</strong><br/>Pembahasan: ${q.explanation}`;
+          } else if (q.type === 'MCMA') {
+            let mRight = 0;
+            q.statements.forEach((st, si) => {
+              if (fd.get(`mcma-${idx}-${si}`) === st.answer) mRight++;
+            });
+            const mcmaScore = Math.round((mRight / q.statements.length) * 25);
+            totalScore += mcmaScore;
+            fb.className = `mt-3 p-3 rounded-lg text-xs border ${mRight === q.statements.length ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-amber-50 border-amber-300 text-amber-900'}`;
+            fb.innerHTML = `<strong>Benar ${mRight}/${q.statements.length} pernyataan (+${mcmaScore}/25 Poin)</strong><br/>Pembahasan: ${q.explanation}`;
+          } else if (q.type === 'MATCH') {
+            let mtRight = 0;
+            q.pairs.forEach((pair, pi) => {
+              if (fd.get(`match-${idx}-${pi}`) === pair.right) mtRight++;
+            });
+            const matchScore = Math.round((mtRight / q.pairs.length) * 25);
+            totalScore += matchScore;
+            fb.className = `mt-3 p-3 rounded-lg text-xs border ${mtRight === q.pairs.length ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-amber-50 border-amber-300 text-amber-900'}`;
+            fb.innerHTML = `<strong>Pasangan tepat ${mtRight}/${q.pairs.length} (+${matchScore}/25 Poin)</strong><br/>Pembahasan: ${q.explanation}`;
+          }
         });
-        const mcmaScore = Math.round((mRight / questions[2].statements.length) * 25);
-        totalScore += mcmaScore;
-        const fb2 = document.getElementById('q-feedback-2');
-        fb2.className = `mt-3 p-3 rounded-lg text-xs border ${mRight === questions[2].statements.length ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-amber-50 border-amber-300 text-amber-900'}`;
-        fb2.innerHTML = `<strong>Benar ${mRight}/${questions[2].statements.length} pernyataan (+${mcmaScore}/25 Poin)</strong><br/>Pembahasan: ${questions[2].explanation}`;
 
-        // 4. Koreksi Menjodohkan (25 poin)
-        let mtRight = 0;
-        questions[3].pairs.forEach((pair, pi) => {
-          if (fd.get(`match-${pi}`) === pair.right) mtRight++;
-        });
-        const matchScore = Math.round((mtRight / questions[3].pairs.length) * 25);
-        totalScore += matchScore;
-        const fb3 = document.getElementById('q-feedback-3');
-        fb3.className = `mt-3 p-3 rounded-lg text-xs border ${mtRight === questions[3].pairs.length ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-amber-50 border-amber-300 text-amber-900'}`;
-        fb3.innerHTML = `<strong>Pasangan tepat ${mtRight}/${questions[3].pairs.length} (+${matchScore}/25 Poin)</strong><br/>Pembahasan: ${questions[3].explanation}`;
-
-        // Kunci seluruh input agar tidak diubah setelah dikoreksi
         e.target.querySelectorAll('input, select').forEach(el => el.disabled = true);
         const btnSubmit = document.getElementById('btn-submit-quiz');
         if (btnSubmit) btnSubmit.classList.add('hidden');
 
-        // Simpan ke Rekap Nilai
         appData.scores.unshift({
           id: 's-' + Date.now(),
           date: new Date().toISOString().split('T')[0],
@@ -5093,7 +5124,7 @@ function buildDocContent(type, t) {
             <p style="margin:4px 0 14px 0; font-size:13px;">Predikat: <strong class="px-3 py-1 rounded-full ${pred.cls}">${pred.label}</strong></p>
             <div class="flex flex-wrap justify-center gap-3 no-print">
               <button type="button" onclick="navigateTo('rekap')" class="bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold py-2.5 px-5 rounded-xl text-sm transition">Lihat Rekap Nilai</button>
-              <button type="button" onclick="navigateTo('kuis')" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-2.5 px-5 rounded-xl text-sm transition">Kembali ke Daftar Kuis</button>
+              <button type="button" onclick="shuffleCurrentQuiz()" class="bg-emeraldDeep hover:bg-emeraldMid text-white font-bold py-2.5 px-5 rounded-xl text-sm transition"><i class="fa-solid fa-shuffle mr-1"></i> Kerjakan Lagi (Acak)</button>
             </div>
           </div>
         `;
