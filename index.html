@@ -55,19 +55,50 @@
       to { opacity: 1; transform: translateY(0); }
     }
     @media print {
-      body * { visibility: hidden; }
-      #preview-print-area, #preview-print-area * { visibility: visible; }
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      html, body {
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: visible !important;
+      }
+      /* Sembunyikan seluruh halaman utama & elemen non-cetak agar tidak memakan ruang halaman */
+      #login-screen,
+      #app-shell,
+      #toast-container,
+      #edit-modal,
+      .no-print {
+        display: none !important;
+      }
+      /* Jadikan modal pratinjau mengalir normal di halaman cetak */
+      #preview-modal {
+        display: block !important;
+        position: static !important;
+        inset: auto !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        backdrop-filter: none !important;
+      }
+      #preview-modal > div {
+        max-height: none !important;
+        max-width: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+      }
       #preview-print-area {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        padding: 20px;
-        background: white !important;
-        color: black !important;
+        position: static !important;
+        width: 100% !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        color: #000000 !important;
         box-shadow: none !important;
       }
-      .no-print { display: none !important; }
     }
     .katex { font-size: 1.05em; }
   </style>
@@ -1335,16 +1366,29 @@ const MODUL_DEEP_LEARNING_DB = {
 };
 
 // =========================================================================
-// DATABASE 40 BAHAN AJAR DEEP LEARNING + 2 CONTOH SOAL (DASAR & HOTS TKA)
+// DATABASE 40 BAHAN AJAR DEEP LEARNING (MATERI LENGKAP + 2 CONTOH SOAL)
 // =========================================================================
 const BAHAN_AJAR_DB = {
-  // BAB 1: PENGUKURAN DALAM KERJA ILMIAH (SEMESTER GANJIL)
+  // ======================== BAB 1: PENGUKURAN (P1–P20) ========================
   1: {
-    uraian: "Fisika adalah ilmu fundamental yang mempelajari materi, energi, dan interaksinya sebagai bagian dari Sunnatullah. Hakikat fisika mencakup 3 pilar: <strong>Fisika sebagai Produk</strong> (fakta, konsep, prinsip, hukum, teori), <strong>Fisika sebagai Proses</strong> (cara berpikir dan kerja ilmiah), serta <strong>Fisika sebagai Sikap</strong> (jujur, objektif, terbuka, tekun).",
+    uraian: `
+      <strong>A. Pengertian Fisika</strong><br/>
+      Fisika adalah ilmu alam fundamental yang mempelajari materi (zat), energi, gerak, waktu, serta interaksi keduanya di alam semesta. Bagi seorang santri, hukum-hukum fisika merupakan bagian dari <em>Sunnatullah</em>—ketetapan Allah SWT yang teratur, konsisten, dan dapat dipelajari melalui akal serta pengamatan.<br/><br/>
+      <strong>B. Tiga Pilar Hakikat Fisika</strong><br/>
+      1. <strong>Fisika sebagai Produk (<em>A Body of Knowledge</em>):</strong> Kumpulan pengetahuan ilmiah yang telah teruji kebenarannya melalui eksperimen, terdiri atas:
+      <ul style="margin:4px 0 6px 18px; padding:0;">
+        <li><strong>Fakta:</strong> kenyataan yang dapat diamati (contoh: es mencair saat dipanaskan).</li>
+        <li><strong>Konsep:</strong> ide atau pengertian dasar (contoh: suhu, gaya, massa, energi).</li>
+        <li><strong>Prinsip & Hukum:</strong> hubungan antar-konsep yang selalu berlaku (contoh: Hukum Newton $F = m \\cdot a$).</li>
+        <li><strong>Teori:</strong> penjelasan ilmiah menyeluruh terhadap suatu fenomena (contoh: teori relativitas).</li>
+      </ul>
+      2. <strong>Fisika sebagai Proses (<em>A Way of Investigating</em>):</strong> Cara kerja ilmiah untuk menemukan pengetahuan, mulai dari mengamati, bertanya, membuat hipotesis, melakukan eksperimen, mengolah data, hingga menarik kesimpulan.<br/>
+      3. <strong>Fisika sebagai Sikap (<em>A Way of Thinking</em>):</strong> Karakter ilmuwan yang sejalan dengan akhlak Islam, yaitu jujur (<em>shiddiq</em>), objektif, teliti, sabar, rasa ingin tahu tinggi, dan terbuka menerima bukti baru.
+    `,
     aplikasi: "Gema suara adzan dari pengeras suara masjid (akustik), pendinginan air wudhu (termodinamika), lampu penerangan asrama (listrik & optik), dan gerak bola di lapangan pesantren (mekanika).",
     soalDasar: {
-      tanya: "Manakah di antara pernyataan berikut yang termasuk contoh <em>fisika sebagai produk</em>?",
-      jawab: "<strong>Pembahasan:</strong> Produk fisika adalah kumpulan pengetahuan yang sudah teruji, seperti Hukum Newton ($F = m \\cdot a$), konsep energi kinetik, dan teori relativitas. Adapun melakukan eksperimen dan bersikap jujur adalah bagian dari proses dan sikap ilmiah."
+      tanya: "Manakah di antara pernyataan berikut yang termasuk contoh <em>fisika sebagai produk</em>?<br/>(1) Melakukan pengukuran panjang meja dengan mistar<br/>(2) Hukum Newton tentang gerak ($F = m \\cdot a$)<br/>(3) Bersikap jujur dan teliti saat mencatat data<br/>(4) Konsep energi kinetik ($E_k = \\frac{1}{2}mv^2$)<br/>(5) Merumuskan hipotesis sebelum eksperimen",
+      jawab: "<strong>Pembahasan:</strong> Jawaban yang tepat adalah <strong>(2) dan (4)</strong>. Produk fisika adalah kumpulan pengetahuan yang sudah teruji seperti fakta, konsep, prinsip, hukum, dan teori. Adapun (1) dan (5) adalah <em>fisika sebagai proses</em>, serta (3) adalah <em>fisika sebagai sikap</em>."
     },
     soalHots: {
       tanya: "[HOTS - PGK] Seorang santri mengamati bahwa air panas di dalam termos logam bertahan lebih lama dibanding di gelas kaca terbuka, lalu ia merumuskan dugaan bahwa permukaan termos mengurangi perpindahan kalor secara radiasi dan konveksi. Aktivitas yang mencerminkan hakikat fisika sebagai <em>proses</em> sekaligus <em>sikap</em> adalah...",
@@ -1352,7 +1396,20 @@ const BAHAN_AJAR_DB = {
     }
   },
   2: {
-    uraian: "Metode ilmiah adalah prosedur sistematis untuk memecahkan masalah sains: (1) Observasi & perumusan masalah, (2) Studi pustaka, (3) Hipotesis (dugaan sementara), (4) Eksperimen terkontrol (variabel bebas, terikat, kontrol), (5) Analisis data, dan (6) Kesimpulan. Keselamatan Kerja (K3) laboratorium wajib dipatuhi agar penelitian aman.",
+    uraian: `
+      <strong>A. Langkah-Langkah Metode Ilmiah</strong><br/>
+      Metode ilmiah adalah prosedur sistematis untuk memecahkan masalah sains secara objektif dan dapat diuji ulang:
+      <ol style="margin:4px 0 6px 18px; padding:0;">
+        <li><strong>Observasi & Merumuskan Masalah:</strong> mengamati fenomena lalu mengajukan pertanyaan ilmiah.</li>
+        <li><strong>Studi Pustaka:</strong> mencari referensi atau teori yang relevan.</li>
+        <li><strong>Menyusun Hipotesis:</strong> membuat dugaan sementara yang dapat diuji.</li>
+        <li><strong>Eksperimen Terkontrol:</strong> menguji hipotesis dengan mengatur 3 variabel: <em>variabel bebas</em> (yang diubah), <em>variabel terikat</em> (yang diukur/diamati), dan <em>variabel kontrol</em> (yang dibuat tetap sama).</li>
+        <li><strong>Analisis Data:</strong> mengolah data dalam tabel atau grafik.</li>
+        <li><strong>Kesimpulan:</strong> menjawab masalah berdasarkan bukti eksperimen.</li>
+      </ol>
+      <strong>B. Keselamatan Kerja (K3) Laboratorium</strong><br/>
+      Saat praktikum, santri wajib mengenakan jas lab/pakaian rapi, membaca petunjuk alat, tidak makan/minum di area percobaan, serta segera melaporkan jika ada alat kaca yang pecah atau kabel terkelupas.
+    `,
     aplikasi: "Menguji apakah warna jemuran baju santri memengaruhi kecepatan pengeringan baju di bawah terik matahari.",
     soalDasar: {
       tanya: "Dalam eksperimen 'Pengaruh intensitas cahaya matahari terhadap waktu pengeringan kain', manakah yang merupakan <em>variabel terikat</em>?",
@@ -1364,7 +1421,21 @@ const BAHAN_AJAR_DB = {
     }
   },
   3: {
-    uraian: "Besaran pokok adalah besaran yang satuannya telah ditetapkan terlebih dahulu sebagai standar internasional (SI). Ada 7 besaran pokok: Panjang (meter, m), Massa (kilogram, kg), Waktu (sekon, s), Kuat Arus Listrik (ampere, A), Suhu (kelvin, K), Jumlah Zat (mol), dan Intensitas Cahaya (kandela, cd).",
+    uraian: `
+      <strong>A. Pengertian Besaran & Satuan</strong><br/>
+      <strong>Besaran</strong> adalah segala sesuatu yang dapat diukur dan dinyatakan dengan angka serta satuan. Agar hasil pengukuran diakui secara global, para ilmuwan menetapkan <strong>Sistem Internasional (SI)</strong> sehingga ukuran tidak lagi bergantung pada jengkal atau depa yang berbeda-beda.<br/><br/>
+      <strong>B. Tujuh Besaran Pokok SI</strong><br/>
+      Besaran pokok adalah besaran dasar yang satuannya telah ditetapkan terlebih dahulu:
+      <ul style="margin:4px 0 6px 18px; padding:0;">
+        <li><strong>Panjang:</strong> meter ($\\text{m}$) — alat ukur: mistar, jangka sorong, mikrometer sekrup</li>
+        <li><strong>Massa:</strong> kilogram ($\\text{kg}$) — alat ukur: neraca Ohaus, neraca digital</li>
+        <li><strong>Waktu:</strong> sekon ($\\text{s}$) — alat ukur: stopwatch</li>
+        <li><strong>Kuat Arus Listrik:</strong> ampere ($\\text{A}$) — alat ukur: amperemeter</li>
+        <li><strong>Suhu:</strong> kelvin ($\\text{K}$) — alat ukur: termometer</li>
+        <li><strong>Jumlah Zat:</strong> mol ($\\text{mol}$)</li>
+        <li><strong>Intensitas Cahaya:</strong> kandela ($\\text{cd}$) — alat ukur: luxmeter</li>
+      </ul>
+    `,
     aplikasi: "Membaca label suhu lemari pendingin, berat beras di dapur pesantren (kg), dan timer waktu shalat.",
     soalDasar: {
       tanya: "Sebutkan tiga besaran pokok beserta satuan SI-nya yang digunakan untuk mengukur ruang kelas!",
@@ -1376,7 +1447,20 @@ const BAHAN_AJAR_DB = {
     }
   },
   4: {
-    uraian: "Besaran turunan adalah besaran yang diturunkan dari satu atau lebih besaran pokok. Contoh: Luas ($\\text{m}^2$), Volume ($\\text{m}^3$), Kecepatan ($\\text{m/s}$), Percepatan ($\\text{m/s}^2$), Gaya ($\\text{N} = \\text{kg}\\cdot\\text{m/s}^2$), dan Usaha ($\\text{J} = \\text{kg}\\cdot\\text{m}^2/\\text{s}^2$).",
+    uraian: `
+      <strong>A. Besaran Turunan</strong><br/>
+      Besaran turunan adalah besaran yang diturunkan atau dibentuk dari satu atau lebih besaran pokok. Contoh penting dalam fisika kelas X:
+      <ul style="margin:4px 0 6px 18px; padding:0;">
+        <li><strong>Luas ($A$):</strong> $\\text{panjang} \\times \\text{lebar} \\rightarrow \\text{m}^2$</li>
+        <li><strong>Volume ($V$):</strong> $\\text{panjang} \\times \\text{lebar} \\times \\text{tinggi} \\rightarrow \\text{m}^3$</li>
+        <li><strong>Kecepatan ($v$):</strong> $\\text{perpindahan}/\\text{waktu} \\rightarrow \\text{m/s}$</li>
+        <li><strong>Percepatan ($a$):</strong> $\\text{kecepatan}/\\text{waktu} \\rightarrow \\text{m/s}^2$</li>
+        <li><strong>Gaya ($F$):</strong> $\\text{massa} \\times \\text{percepatan} \\rightarrow \\text{kg}\\cdot\\text{m/s}^2 = \\text{N}$</li>
+        <li><strong>Usaha/Energi ($W, E$):</strong> $\\text{gaya} \\times \\text{perpindahan} \\rightarrow \\text{kg}\\cdot\\text{m}^2/\\text{s}^2 = \\text{J}$</li>
+      </ul>
+      <strong>B. Trik Cepat Konversi Satuan</strong><br/>
+      Untuk mengubah kelajuan dari $\\text{km/jam}$ ke $\\text{m/s}$, kalikan dengan $\\frac{1000}{3600} = \\frac{5}{18}$. Sebaliknya, dari $\\text{m/s}$ ke $\\text{km/jam}$ kalikan dengan $\\frac{18}{5}$.
+    `,
     aplikasi: "Mengkonversi kecepatan kendaraan di jalan raya dari $\\text{km/jam}$ ke $\\text{m/s}$ untuk analisis keselamatan berkendara.",
     soalDasar: {
       tanya: "Sebuah mobil melaju dengan kelajuan $72\\,\\text{km/jam}$. Nyatakan kelajuan tersebut dalam satuan SI ($\\text{m/s}$)!",
@@ -1388,7 +1472,15 @@ const BAHAN_AJAR_DB = {
     }
   },
   5: {
-    uraian: "Dimensi suatu besaran menggambarkan cara besaran tersebut tersusun dari besaran pokok. Dimensi pokok: Panjang $[L]$, Massa $[M]$, Waktu $[T]$, Kuat Arus $[I]$, Suhu $[\\theta]$, Jumlah Zat $[N]$, Intensitas Cahaya $[J]$. Analisis dimensi berfungsi menguji konsistensi kebenaran suatu persamaan fisika.",
+    uraian: `
+      <strong>A. Pengertian Dimensi</strong><br/>
+      Dimensi menunjukkan bagaimana suatu besaran turunan tersusun dari besaran-besaran pokok. Dimensi ditulis menggunakan huruf kapital di dalam kurung siku:<br/>
+      • Panjang: $[L]$  |  Massa: $[M]$  |  Waktu: $[T]$  |  Kuat Arus: $[I]$  |  Suhu: $[\\theta]$  |  Jumlah Zat: $[N]$  |  Intensitas Cahaya: $[J]$.<br/><br/>
+      <strong>B. Manfaat Analisis Dimensi</strong><br/>
+      1. Memeriksa apakah suatu rumus fisika <em>benar atau salah</em> secara logika (dimensi ruas kiri harus sama dengan ruas kanan).<br/>
+      2. Membuktikan kesetaraan dua besaran berbeda (contoh: Usaha dan Energi sama-sama memiliki dimensi $[M][L]^2[T]^{-2}$).<br/>
+      3. Menurunkan satuan besaran turunan dengan cepat.
+    `,
     aplikasi: "Insinyur menggunakan analisis dimensi untuk memvalidasi rumus aerodinamika dan konstruksi bangunan sebelum dibangun.",
     soalDasar: {
       tanya: "Tentukan dimensi dari besaran Gaya ($F = m \\cdot a$) dan Energi Kinetik ($E_k = \\frac{1}{2}mv^2$)!",
@@ -1400,7 +1492,15 @@ const BAHAN_AJAR_DB = {
     }
   },
   6: {
-    uraian: "Notasi ilmiah menuliskan bilangan sangat besar atau sangat kecil dalam bentuk $a \\times 10^n$ dengan $1 \\le a < 10$ dan $n$ bilangan bulat. Awalan satuan (prefix) seperti kilo ($10^3$), mega ($10^6$), mili ($10^{-3}$), mikro ($10^{-6}$), dan nano ($10^{-9}$) mempermudah pembacaan data ilmiah.",
+    uraian: `
+      <strong>A. Notasi Ilmiah (Bentuk Baku)</strong><br/>
+      Notasi ilmiah memudahkan penulisan angka yang sangat besar (seperti jarak bumi–matahari) atau sangat kecil (seperti diameter atom) dengan pola:<br/>
+      $$x = a \\times 10^n$$
+      dengan syarat <strong>$1 \\le a < 10$</strong> dan $n$ adalah bilangan bulat. Jika koma digeser ke kiri, pangkat $n$ bernilai positif; jika digeser ke kanan, pangkat $n$ bernilai negatif.<br/><br/>
+      <strong>B. Awalan Satuan (Prefix SI) yang Sering Dipakai</strong><br/>
+      • Giga ($\\text{G}$) = $10^9$  |  Mega ($\\text{M}$) = $10^6$  |  Kilo ($\\text{k}$) = $10^3$<br/>
+      • Mili ($\\text{m}$) = $10^{-3}$  |  Mikro ($\\mu$) = $10^{-6}$  |  Nano ($\\text{n}$) = $10^{-9}$.
+    `,
     aplikasi: "Menulis panjang gelombang cahaya tampak ($500\\,\\text{nm}$) atau kapasitas pembangkit listrik tenaga surya ($2,5\\,\\text{MW}$).",
     soalDasar: {
       tanya: "Tuliskan bilangan $0,00045\\,\\text{m}$ dan $380.000.000\\,\\text{m}$ dalam notasi ilmiah yang benar!",
@@ -1412,7 +1512,18 @@ const BAHAN_AJAR_DB = {
     }
   },
   7: {
-    uraian: "Angka Penting (AP) terdiri dari angka pasti dan satu angka taksiran. Aturan utama: (1) Semua angka bukan nol adalah AP; (2) Angka nol di antara angka bukan nol adalah AP; (3) Angka nol di sebelah kiri angka bukan nol bukan AP; (4) Angka nol di sebelah kanan desimal setelah angka bukan nol adalah AP.",
+    uraian: `
+      <strong>A. Apa Itu Angka Penting (AP)?</strong><br/>
+      Angka penting adalah semua angka yang diperoleh dari hasil pengukuran, terdiri dari <em>angka pasti</em> (terbaca jelas pada skala) dan <em>satu angka taksiran</em> (angka terakhir yang diperkirakan).<br/><br/>
+      <strong>B. Lima Aturan Menentukan Angka Penting</strong>
+      <ol style="margin:4px 0 6px 18px; padding:0;">
+        <li>Semua angka <strong>bukan nol</strong> (1–9) adalah angka penting.</li>
+        <li>Angka nol yang terletak <strong>di antara</strong> angka bukan nol adalah AP (contoh: $405$ memiliki 3 AP).</li>
+        <li>Angka nol <strong>di sebelah kiri</strong> angka bukan nol <strong>bukan AP</strong> (contoh: $0,0025$ hanya 2 AP).</li>
+        <li>Angka nol <strong>di sebelah kanan tanda desimal</strong> setelah angka bukan nol adalah AP (contoh: $2,500$ memiliki 4 AP).</li>
+        <li>Angka hasil membilang (eksak) seperti "12 santri" tidak terbatas aturan AP pengukuran.</li>
+      </ol>
+    `,
     aplikasi: "Melaporkan ketelitian hasil timbangan bahan kimia atau ukuran panjang kabel listrik di bengkel pesantren.",
     soalDasar: {
       tanya: "Tentukan jumlah angka penting dari hasil pengukuran berikut: (a) $0,00504\\,\\text{m}$, (b) $2,500\\,\\text{cm}$!",
@@ -1420,11 +1531,20 @@ const BAHAN_AJAR_DB = {
     },
     soalHots: {
       tanya: "[HOTS - Analisis] Santri X mengukur panjang meja dengan mistar (NST 1 mm) dan mencatat $1,200\\,\\text{m}$, sedangkan Santri Y mencatat $1,20\\,\\text{m}$. Manakah pelaporan yang lebih jujur sesuai aturan angka penting?",
-      jawab: "<strong>Pembahasan:</strong> Mistar berketelitian $1\\,\\text{mm} = 0,001\\,\\text{m}$ (3 angka di belakang koma dalam satuan meter). Angka taksiran berada pada desimal ke-3 atau ke-4, sehingga untuk mistar biasa ketelitiannya adalah $0,1\\,\\text{cm} = 0,001\\,\\text{m}$. Jadi $1,200\\,\\text{m}$ menunjukkan skala milimeter dengan lebih tepat dibanding $1,20\\,\\text{m}$."
+      jawab: "<strong>Pembahasan:</strong> Mistar berketelitian $1\\,\\text{mm} = 0,001\\,\\text{m}$ (3 angka di belakang koma dalam satuan meter). Jadi $1,200\\,\\text{m}$ menunjukkan skala milimeter dengan lebih tepat dibanding $1,20\\,\\text{m}$."
     }
   },
   8: {
-    uraian: "Operasi hitung angka penting memiliki dua aturan utama: (1) <strong>Penjumlahan & Pengurangan</strong>: hasil hanya boleh mengandung satu angka taksiran (mengikuti jumlah angka di belakang koma paling sedikit). (2) <strong>Perkalian & Pembagian</strong>: hasil dibulatkan mengikuti jumlah angka penting paling sedikit dari bilangan yang dioperasikan.",
+    uraian: `
+      <strong>A. Operasi Penjumlahan & Pengurangan</strong><br/>
+      Hasil operasi hanya boleh mengandung <strong>satu angka taksiran</strong>. Cara mudahnya: bulatkan hasil akhir mengikuti bilangan yang memiliki <strong>jumlah angka di belakang koma (desimal) paling sedikit</strong>.<br/>
+      <em>Contoh:</em> $12,35 + 2,4 = 14,75 \\rightarrow 14,8$ (mengikuti $2,4$ yang hanya 1 desimal).<br/><br/>
+      <strong>B. Operasi Perkalian & Pembagian</strong><br/>
+      Hasil operasi dibulatkan mengikuti bilangan yang memiliki <strong>jumlah angka penting (AP) paling sedikit</strong>.<br/>
+      <em>Contoh:</em> $2,51$ (3 AP) $\\times 1,2$ (2 AP) $= 3,012 \\rightarrow 3,0$ (2 AP).<br/><br/>
+      <strong>C. Aturan Pembulatan Angka 5</strong><br/>
+      Angka $< 5$ dibulatkan ke bawah; $> 5$ dibulatkan ke atas. Jika tepat $5$, bulatkan ke angka genap terdekat (contoh: $2,35 \\rightarrow 2,4$ dan $2,25 \\rightarrow 2,2$).
+    `,
     aplikasi: "Menghitung luas ubin kamar asrama atau volume air di bak penampungan dengan presisi sesuai alat ukur.",
     soalDasar: {
       tanya: "Hitunglah hasil $12,35\\,\\text{cm} + 2,4\\,\\text{cm}$ menurut aturan angka penting!",
@@ -1436,7 +1556,13 @@ const BAHAN_AJAR_DB = {
     }
   },
   9: {
-    uraian: "Mistar (penggaris) umumnya memiliki Nilai Skala Terkecil (NST) sebesar $1\\,\\text{mm} = 0,1\\,\\text{cm}$. Untuk mendapatkan data akurat, posisi mata pengamat wajib tegak lurus di atas garis skala guna menghindari <em>kesalahan paralaks</em>.",
+    uraian: `
+      <strong>A. Nilai Skala Terkecil (NST) Mistar</strong><br/>
+      Mistar (penggaris) adalah alat ukur panjang paling sederhana dengan <strong>NST = $1\\,\\text{mm} = 0,1\\,\\text{cm}$</strong>. Artinya, mistar hanya dapat dipercaya untuk mengukur hingga ketelitian milimeter.<br/><br/>
+      <strong>B. Cara Mengukur Tanpa Kesalahan Paralaks</strong><br/>
+      1. Letakkan salah satu ujung benda tepat pada angka $0$ (jika ujung penggaris rusak, mulai dari angka bulat seperti $1,0\\,\\text{cm}$ lalu kurangkan hasil akhir dengan titik awal).<br/>
+      2. <strong>Posisi mata pengamat wajib tegak lurus</strong> tepat di atas garis skala yang dibaca agar tidak terjadi <em>kesalahan paralaks</em> (pergeseran bacaan akibat sudut pandang miring).
+    `,
     aplikasi: "Mengukur panjang kitab pelajaran, lebar sajadah, atau tinggi meja belajar di asrama.",
     soalDasar: {
       tanya: "Jika ujung kiri pensil berada pada angka $2,3\\,\\text{cm}$ dan ujung kanannya berada pada angka $14,8\\,\\text{cm}$, berapakah panjang pensil tersebut?",
@@ -1444,11 +1570,23 @@ const BAHAN_AJAR_DB = {
     },
     soalHots: {
       tanya: "[HOTS - Evaluasi] Mengapa pengukuran tebal selembar kertas dengan mistar menghasilkan nilai yang tidak dapat dipercaya secara ilmiah?",
-      jawab: "<strong>Pembahasan:</strong> Karena ketebalan 1 lembar kertas ($\approx 0,1\\,\\text{mm}$) jauh lebih kecil daripada Nilai Skala Terkecil (NST) mistar ($1\\,\\text{mm}$). Pengukuran menjadi tidak sensitif dan tingkat ketidakpastian relatifnya sangat besar."
+      jawab: "<strong>Pembahasan:</strong> Karena ketebalan 1 lembar kertas ($\\approx 0,1\\,\\text{mm}$) jauh lebih kecil daripada Nilai Skala Terkecil (NST) mistar ($1\\,\\text{mm}$). Pengukuran menjadi tidak sensitif dan tingkat ketidakpastian relatifnya sangat besar."
     }
   },
   10: {
-    uraian: "Jangka sorong digunakan untuk mengukur diameter luar, diameter dalam, dan kedalaman benda dengan ketelitian $0,01\\,\\text{cm}$ ($0,1\\,\\text{mm}$). Rumus pembacaan: $x = \\text{Skala Utama (SU)} + (\\text{Skala Nonius (SN)} \\times 0,01\\,\\text{cm})$.",
+    uraian: `
+      <strong>A. Fungsi & Bagian Jangka Sorong</strong><br/>
+      Jangka sorong memiliki ketelitian <strong>$0,01\\,\\text{cm}$ ($0,1\\,\\text{mm}$)</strong>—sepuluh kali lebih teliti daripada mistar. Bagian utamanya:
+      <ul style="margin:4px 0 6px 18px; padding:0;">
+        <li><strong>Rahang luar:</strong> mengukur diameter luar atau tebal benda.</li>
+        <li><strong>Rahang dalam:</strong> mengukur diameter dalam pipa/tabung.</li>
+        <li><strong>Tangkai/ekor pengukur kedalaman:</strong> mengukur kedalaman lubang/gelas.</li>
+      </ul>
+      <strong>B. Langkah Membaca Jangka Sorong</strong><br/>
+      1. Baca <strong>Skala Utama (SU)</strong>: angka terakhir di sebelah <em>kiri</em> angka nol skala nonius (dalam $\\text{cm}$).<br/>
+      2. Baca <strong>Skala Nonius (SN)</strong>: cari garis skala nonius yang <em>paling lurus/berimpit</em> dengan garis skala utama.<br/>
+      3. Hitung: $x = \\text{SU} + (\\text{SN} \\times 0,01\\,\\text{cm})$.
+    `,
     aplikasi: "Mengukur diameter dalam dan luar pipa instalasi air wudhu serta ketebalan uang logam.",
     soalDasar: {
       tanya: "Pada pengukuran diameter kelereng dengan jangka sorong, terbaca $\\text{SU} = 2,4\\,\\text{cm}$ dan garis nonius ke-6 berimpit dengan skala utama. Berapa hasil pengukurannya?",
@@ -1460,7 +1598,14 @@ const BAHAN_AJAR_DB = {
     }
   },
   11: {
-    uraian: "Mikrometer sekrup adalah alat ukur panjang berketelitian tinggi hingga $0,01\\,\\text{mm}$ ($0,001\\,\\text{cm}$). Terdiri dari skala utama (dalam mm dan setengah mm) serta skala putar/nonius. Rumus pembacaan: $x = \\text{SU} + (\\text{SN} \\times 0,01\\,\\text{mm})$.",
+    uraian: `
+      <strong>A. Fungsi & Bagian Mikrometer Sekrup</strong><br/>
+      Mikrometer sekrup adalah alat ukur panjang berketelitian sangat tinggi hingga <strong>$0,01\\,\\text{mm}$ ($0,001\\,\\text{cm}$)</strong>, ideal untuk mengukur tebal kertas, plat logam tipis, dan diameter kawat. Gunakan <em>ratchet knob</em> (roda bergerigi di ujung) saat menjepit benda agar tekanan konstan dan benda tidak penyok.<br/><br/>
+      <strong>B. Langkah Membaca Mikrometer Sekrup</strong><br/>
+      1. Baca <strong>Skala Utama (SU)</strong>: garis terakhir yang terlihat di sebelah kiri selubung putar. Perhatikan apakah garis bawah ($0,5\\,\\text{mm}$) sudah terlihat atau belum.<br/>
+      2. Baca <strong>Skala Putar/Nonius (SN)</strong>: angka yang tepat sejajar dengan garis horizontal sumbu utama.<br/>
+      3. Hitung: $x = \\text{SU} + (\\text{SN} \\times 0,01\\,\\text{mm})$.
+    `,
     aplikasi: "Mengukur ketebalan plat logam, diameter kawat tembaga, atau ketebalan kertas mushaf Al-Qur'an.",
     soalDasar: {
       tanya: "Pembacaan mikrometer sekrup menunjukkan skala utama $4,5\\,\\text{mm}$ dan garis skala putar ke-23 tepat sejajar dengan sumbu horizontal. Berapa hasil ukurnya?",
@@ -1472,7 +1617,14 @@ const BAHAN_AJAR_DB = {
     }
   },
   12: {
-    uraian: "Neraca Ohaus tiga lengan bekerja dengan prinsip kesetimbangan torsi. Sebelum menimbang, wajib melakukan <em>kalibrasi nol</em> (memutar sekrup pengatur hingga jarum tepat di angka nol). Massa total adalah penjumlahan posisi anak timbangan ratusan, puluhan, dan satuan gram.",
+    uraian: `
+      <strong>A. Prinsip Kerja Neraca Ohaus Tiga Lengan</strong><br/>
+      Neraca Ohaus bekerja berdasarkan prinsip kesetimbangan lengan (momen gaya/torsi). Ketiga lengannya masing-masing berskala ratusan gram ($0$–$500\\,\\text{g}$), puluhan gram ($0$–$100\\,\\text{g}$), dan satuan gram ($0$–$10\\,\\text{g}$ dengan skala terkecil $0,1\\,\\text{g}$).<br/><br/>
+      <strong>B. Prosedur Menimbang yang Benar</strong><br/>
+      1. <strong>Kalibrasi nol:</strong> kosongkan piringan neraca, geser semua beban ke angka $0$, lalu putar sekrup kalibrasi hingga jarum tepat menunjuk garis nol.<br/>
+      2. Letakkan benda di piringan, geser beban dari lengan terbesar hingga terkecil sampai jarum kembali seimbang.<br/>
+      3. Jumlahkan nilai ketiga lengan: $m = m_{\\text{ratusan}} + m_{\\text{puluhan}} + m_{\\text{satuan}}$.
+    `,
     aplikasi: "Menimbang sampel batu/logam di laboratorium serta membandingkan akurasi timbangan analog dan digital.",
     soalDasar: {
       tanya: "Pada neraca Ohaus terbaca lengan ratusan = $300\\,\\text{g}$, puluhan = $40\\,\\text{g}$, dan satuan = $6,5\\,\\text{g}$. Berapakah massa benda?",
@@ -1484,7 +1636,13 @@ const BAHAN_AJAR_DB = {
     }
   },
   13: {
-    uraian: "Stopwatch mengukur selang waktu dengan ketelitian hingga $0,01\\,\\text{s}$ (digital) atau $0,1\\,\\text{s}$ (analog). Termometer mengukur suhu berdasarkan sifat termometrik (pemuaian zat). Hubungan skala suhu Celsius ke Kelvin: $T(\\text{K}) = t(^\\circ\\text{C}) + 273,15$.",
+    uraian: `
+      <strong>A. Alat Ukur Waktu: Stopwatch</strong><br/>
+      Stopwatch digunakan untuk mengukur selang waktu berlangsungnya suatu peristiwa. Stopwatch analog umumnya berketelitian $0,1\\,\\text{s}$–$0,2\\,\\text{s}$, sedangkan stopwatch digital mencapai $0,01\\,\\text{s}$. Untuk mengurangi pengaruh waktu reaksi manusia saat menekan tombol, lakukan pengukuran pada beberapa getaran/ayunan sekaligus lalu dibagi jumlahnya.<br/><br/>
+      <strong>B. Alat Ukur Suhu: Termometer & Skala SI</strong><br/>
+      Termometer memanfaatkan sifat termometrik zat (misalnya pemuaian raksa atau alkohol). Meskipun kehidupan sehari-hari memakai skala Celsius ($^\\circ\\text{C}$), satuan SI suhu adalah <strong>Kelvin ($\\text{K}$)</strong>:<br/>
+      $$T(\\text{K}) = t(^\\circ\\text{C}) + 273,15$$
+    `,
     aplikasi: "Mengukur periode ayunan bandul sederhana dan memantau suhu air hangat saat eksperimen kalor.",
     soalDasar: {
       tanya: "Suhu ruangan kelas tercatat $27^\\circ\\text{C}$. Nyatakan suhu tersebut dalam skala SI (Kelvin)!",
@@ -1496,7 +1654,12 @@ const BAHAN_AJAR_DB = {
     }
   },
   14: {
-    uraian: "Kesalahan pengukuran dibagi menjadi dua: (1) <strong>Kesalahan Sistematis</strong> (kalibrasi, titik nol, paralaks, kondisi alat aus) yang membuat hasil selalu melenceng ke satu arah; (2) <strong>Kesalahan Acak</strong> (getaran, suhu berubah tiba-tiba, keterbatasan indra) yang menyebabkan data berfluktuasi.",
+    uraian: `
+      <strong>A. Mengapa Pengukuran Tidak Pernah 100% Sempurna?</strong><br/>
+      Setiap pengukuran selalu memiliki selisih kecil terhadap nilai sebenarnya (galat/kesalahan). Sumber kesalahan dibagi menjadi dua kelompok besar:<br/>
+      1. <strong>Kesalahan Sistematis:</strong> membuat hasil pengukuran selalu melenceng ke satu arah (selalu terlalu besar atau terlalu kecil). Penyebabnya: <em>kalibrasi alat buruk, titik nol bergeser, kesalahan paralaks, atau alat memuai/aus</em>. Cara mengatasi: kalibrasi ulang atau perbaiki teknik baca.<br/>
+      2. <strong>Kesalahan Acak:</strong> menyebabkan data berfluktuasi naik-turun secara tidak menentu. Penyebabnya: <em>getaran meja, perubahan suhu mendadak, kebisingan, atau refleks tangan pengamat</em>. Cara mengatasi: lakukan pengukuran berulang dan ambil rata-ratanya.
+    `,
     aplikasi: "Mengevaluasi mengapa data praktikum 5 kelompok di kelas bisa sedikit berbeda satu sama lain.",
     soalDasar: {
       tanya: "Kelompokkan contoh berikut ke dalam kesalahan sistematis atau acak: (a) Mistar kayu memuai karena panas, (b) Tangan pengamat sedikit bergetar saat menekan stopwatch.",
@@ -1508,19 +1671,35 @@ const BAHAN_AJAR_DB = {
     }
   },
   15: {
-    uraian: "Pengukuran tunggal adalah pengukuran yang hanya dilakukan satu kali. Ketidakpastian mutlak bernilai setengah Nilai Skala Terkecil alat: $\\Delta x = \\frac{1}{2}\\text{NST}$. Format pelaporan baku adalah $x = (x_0 \\pm \\Delta x)\\,\\text{satuan}$.",
+    uraian: `
+      <strong>A. Ketidakpastian pada Pengukuran Tunggal</strong><br/>
+      Jika suatu benda hanya diukur <strong>satu kali</strong>, kita wajib tetap melaporkan rentang ketidakpastian yang berasal dari keterbatasan skala alat ukur. Ketidakpastian mutlak ($\\Delta x$) didefinisikan sebagai <strong>setengah Nilai Skala Terkecil (NST)</strong>:<br/>
+      $$\\Delta x = \\frac{1}{2} \\times \\text{NST}$$
+      • Mistar ($\\text{NST} = 0,1\\,\\text{cm}$) $\\Rightarrow \\Delta x = 0,05\\,\\text{cm}$<br/>
+      • Jangka sorong ($\\text{NST} = 0,01\\,\\text{cm}$) $\\Rightarrow \\Delta x = 0,005\\,\\text{cm}$<br/>
+      • Mikrometer sekrup ($\\text{NST} = 0,01\\,\\text{mm}$) $\\Rightarrow \\Delta x = 0,005\\,\\text{mm}$<br/>
+      Format pelaporan baku: <strong>$x = (x_0 \\pm \\Delta x)\\,\\text{satuan}$</strong> dengan jumlah angka desimal $x_0$ disamakan dengan $\\Delta x$.
+    `,
     aplikasi: "Melaporkan panjang meja hasil sekali ukur dengan mistar ($\\text{NST} = 0,1\\,\\text{cm} \\Rightarrow \\Delta x = 0,05\\,\\text{cm}$).",
     soalDasar: {
       tanya: "Panjang sebuah buku diukur satu kali dengan mistar ($\\text{NST} = 0,1\\,\\text{cm}$) dan terbaca $21,4\\,\\text{cm}$. Tuliskan pelaporan hasil ukur beserta ketidakpastiannya!",
       jawab: "<strong>Pembahasan:</strong> $\\Delta x = \\frac{1}{2}(0,1) = 0,05\\,\\text{cm}$. Pelaporan: $x = (21,40 \\pm 0,05)\\,\\text{cm}$."
     },
     soalHots: {
-      tanya: "[HOTS - PGK] Sebuah kawat diukur sekali dengan mikrometer sekrup ($\text{NST} = 0,01\\,\\text{mm}$) dan terbaca $2,35\\,\\text{mm}$. Manakah rentang nilai sebenarnya diameter kawat tersebut?",
+      tanya: "[HOTS - PGK] Sebuah kawat diukur sekali dengan mikrometer sekrup ($\\text{NST} = 0,01\\,\\text{mm}$) dan terbaca $2,35\\,\\text{mm}$. Manakah rentang nilai sebenarnya diameter kawat tersebut?",
       jawab: "<strong>Pembahasan:</strong> $\\Delta x = \\frac{1}{2}(0,01) = 0,005\\,\\text{mm}$. Maka rentang nilai sebenarnya berada di antara $2,345\\,\\text{mm}$ hingga $2,355\\,\\text{mm}$."
     }
   },
   16: {
-    uraian: "Pengukuran berulang dilakukan $n$ kali ($n \\ge 3$) untuk mereduksi kesalahan acak. Nilai terbaik adalah nilai rata-rata $\\bar{x} = \\frac{\\sum x_i}{n}$, dan ketidakpastian mutlak dihitung dengan simpangan baku sampel: $\\Delta x = \\frac{1}{n}\\sqrt{\\frac{n\\sum x_i^2 - (\\sum x_i)^2}{n-1}}$.",
+    uraian: `
+      <strong>A. Mengapa Perlu Pengukuran Berulang?</strong><br/>
+      Untuk mereduksi kesalahan acak dan meningkatkan kepercayaan data, pengukuran sebaiknya diulang sebanyak $n$ kali ($n \\ge 3$, idealnya $5$–$10$ kali).<br/><br/>
+      <strong>B. Rumus Nilai Terbaik & Ketidakpastian Mutlak</strong><br/>
+      1. <strong>Nilai terbaik (rata-rata):</strong> $\\bar{x} = \\frac{x_1 + x_2 + \\dots + x_n}{n} = \\frac{\\sum x_i}{n}$.<br/>
+      2. <strong>Ketidakpastian mutlak (simpangan baku nilai rata-rata):</strong><br/>
+      $$\\Delta x = \\frac{1}{n}\\sqrt{\\frac{n\\sum x_i^2 - (\\sum x_i)^2}{n-1}}$$
+      Semakin rapat data hasil percobaan, semakin kecil nilai $\\Delta x$ dan semakin <strong>presisi</strong> hasil pengukuran tersebut.
+    `,
     aplikasi: "Menghitung rata-rata dan tingkat penyebaran data dari 5 kali pengukuran diameter kelereng.",
     soalDasar: {
       tanya: "Tiga kali pengukuran panjang tali menghasilkan data: $10,0\\,\\text{cm}$, $10,2\\,\\text{cm}$, dan $9,8\\,\\text{cm}$. Hitung nilai rata-rata ($\\bar{x}$)-nya!",
@@ -1532,7 +1711,16 @@ const BAHAN_AJAR_DB = {
     }
   },
   17: {
-    uraian: "Ketidakpastian Relatif (KSR) menyatakan persentase kesalahan terhadap nilai rata-rata: $\\text{KSR} = \\frac{\\Delta x}{\\bar{x}} \\times 100\\%$. Aturan jumlah AP yang berhak dilaporkan: $\\text{KSR} \\approx 0,1\\%$ (4 AP), $\\text{KSR} \\approx 1\\%$ (3 AP), $\\text{KSR} \\approx 10\\%$ (2 AP).",
+    uraian: `
+      <strong>A. Ketidakpastian Relatif (KSR)</strong><br/>
+      Untuk menilai seberapa teliti suatu pengukuran secara proporsional, digunakan <strong>Ketidakpastian Relatif (KSR)</strong> dalam persen:<br/>
+      $$\\text{KSR} = \\frac{\\Delta x}{\\bar{x}} \\times 100\\%$$
+      Semakin kecil nilai KSR, semakin tinggi ketelitian percobaan.<br/><br/>
+      <strong>B. Aturan Angka yang Berhak Dilaporkan</strong><br/>
+      • Jika $\\text{KSR} \\approx 0,1\\%$, hasil berhak dilaporkan dengan <strong>4 angka penting (4 AP)</strong>.<br/>
+      • Jika $\\text{KSR} \\approx 1\\%$, hasil berhak dilaporkan dengan <strong>3 angka penting (3 AP)</strong>.<br/>
+      • Jika $\\text{KSR} \\approx 10\\%$, hasil berhak dilaporkan dengan <strong>2 angka penting (2 AP)</strong>.
+    `,
     aplikasi: "Menentukan apakah hasil eksperimen fisika memenuhi standar ketelitian laboratorium (misal $\\text{KSR} < 5\\%$).",
     soalDasar: {
       tanya: "Suatu pengukuran menghasilkan $x = (20,0 \\pm 0,2)\\,\\text{cm}$. Hitung ketidakpastian relatif (KSR)-nya!",
@@ -1544,7 +1732,14 @@ const BAHAN_AJAR_DB = {
     }
   },
   18: {
-    uraian: "Grafik linear mengikuti persamaan $y = mx + c$, di mana $m = \\frac{\\Delta y}{\\Delta x}$ adalah kemiringan (gradien) dan $c$ adalah titik potong sumbu-$y$. Garis *best-fit* ditarik melalui sebaran titik data secara seimbang untuk meminimalkan galat acak.",
+    uraian: `
+      <strong>A. Mengubah Tabel Data Menjadi Grafik Linear</strong><br/>
+      Grafik linear menggambarkan hubungan sebanding antara dua besaran fisika mengikuti persamaan garis lurus:<br/>
+      $$y = mx + c$$
+      di mana $x$ adalah variabel bebas (sumbu mendatar), $y$ adalah variabel terikat (sumbu tegak), $c$ adalah titik potong sumbu-$y$, dan $m = \\frac{\\Delta y}{\\Delta x} = \\frac{y_2 - y_1}{x_2 - x_1}$ adalah <strong>kemiringan (gradien)</strong>.<br/><br/>
+      <strong>B. Makna Fisis Gradien</strong><br/>
+      Saat kita memplot massa $m$ (sumbu-$y$) terhadap volume $V$ (sumbu-$x$), gradien garis *best-fit* langsung memberikan nilai <strong>massa jenis ($\\rho = m/V$)</strong> benda secara lebih akurat daripada sekali hitung.
+    `,
     aplikasi: "Membuat grafik hubungan massa ($m$) vs volume ($V$) untuk mencari massa jenis benda ($\\rho$) dari gradien garis.",
     soalDasar: {
       tanya: "Sebuah grafik linear melewati titik $(2, 4)$ dan $(6, 12)$. Berapakah gradien ($m$) garis tersebut?",
@@ -1556,7 +1751,19 @@ const BAHAN_AJAR_DB = {
     }
   },
   19: {
-    uraian: "Laporan praktikum yang baik bersifat sistematis, jujur, dan dapat diuji ulang (*reproducible*). Komponen utamanya meliputi: Judul, Tujuan, Dasar Teori, Alat & Bahan, Prosedur Kerja, Tabel Data, Analisis Ketidakpastian, dan Kesimpulan.",
+    uraian: `
+      <strong>A. Sistematika Laporan Praktikum Ilmiah</strong><br/>
+      Laporan praktikum yang baik harus jujur, rapi, dan memungkinkan orang lain mengulangi percobaan yang sama (<em>reproducible</em>). Struktur standarnya:
+      <ol style="margin:4px 0 6px 18px; padding:0;">
+        <li><strong>Judul & Tujuan Praktikum</strong></li>
+        <li><strong>Dasar Teori Singkat</strong> (konsep & rumus kunci)</li>
+        <li><strong>Alat, Bahan, & Prosedur Kerja</strong></li>
+        <li><strong>Tabel Data Pengamatan</strong> (lengkap dengan satuan SI)</li>
+        <li><strong>Pengolahan Data & Analisis Ketidakpastian</strong> ($\\bar{x}, \\Delta x, \\text{KSR}$)</li>
+        <li><strong>Kesimpulan</strong> (menjawab tujuan)</li>
+      </ol>
+      <strong>B. Etika Ilmiah:</strong> Jangan pernah mengubah data agar "terlihat sama dengan buku". Jika ada selisih, jelaskan kemungkinan sumber kesalahannya secara objektif.
+    `,
     aplikasi: "Menyusun laporan akhir praktikum penentuan massa jenis kelereng/batu secara berkelompok.",
     soalDasar: {
       tanya: "Mengapa bagian 'Kesimpulan' dalam laporan praktikum harus selalu menjawab bagian 'Tujuan'?",
@@ -1568,7 +1775,16 @@ const BAHAN_AJAR_DB = {
     }
   },
   20: {
-    uraian: "Rangkuman Bab 1: Seluruh kegiatan pengukuran dalam kerja ilmiah dimulai dari pemilihan besaran dan satuan SI, pengujian dimensi, penggunaan alat ukur sesuai NST, perhitungan angka penting, analisis ketidakpastian tunggal/berulang, hingga pelaporan ilmiah dalam bentuk grafik.",
+    uraian: `
+      <strong>A. Peta Konsep Besar Bab 1 (Pengukuran dalam Kerja Ilmiah)</strong><br/>
+      Seluruh rangkaian materi Semester Ganjil saling terhubung membentuk satu alur kerja ilmuwan:
+      <ul style="margin:4px 0 6px 18px; padding:0;">
+        <li><strong>Fondasi:</strong> Hakikat Fisika (produk, proses, sikap) & Metode Ilmiah.</li>
+        <li><strong>Bahasa Sains:</strong> 7 Besaran Pokok SI, Besaran Turunan, Konversi, Dimensi ($[M][L][T]$), & Notasi Ilmiah.</li>
+        <li><strong>Keterampilan Alat:</strong> Mistar ($0,1\\,\\text{cm}$), Jangka Sorong ($0,01\\,\\text{cm}$), Mikrometer Sekrup ($0,01\\,\\text{mm}$), Neraca Ohaus, Stopwatch, & Termometer.</li>
+        <li><strong>Kejujuran Data:</strong> Angka Penting, Ketidakpastian Tunggal ($\\frac{1}{2}\\text{NST}$), Berulang, KSR, Grafik Linear, & Laporan Ilmiah.</li>
+      </ul>
+    `,
     aplikasi: "Integrasi menyeluruh materi Bab 1 sebagai fondasi memahami mekanika dan energi pada semester genap.",
     soalDasar: {
       tanya: "Urutkan alat ukur panjang berikut dari ketelitian terendah hingga tertinggi: Mikrometer sekrup, Mistar, Jangka sorong!",
@@ -1580,9 +1796,17 @@ const BAHAN_AJAR_DB = {
     }
   },
 
-  // BAB 2: USAHA DAN ENERGI (SEMESTER GENAP)
+  // ======================== BAB 2: USAHA & ENERGI (P21–P30) ========================
   21: {
-    uraian: "Usaha ($W$, satuan Joule) dilakukan oleh gaya konstan $F$ yang menyebabkan benda berpindah sejauh $s$: $W = F s \\cos\\theta$. Usaha bernilai positif jika searah perpindahan ($\\theta < 90^\\circ$), negatif jika berlawanan ($\\theta > 90^\\circ$), dan nol jika tegak lurus ($\\theta = 90^\\circ$) atau tidak ada perpindahan ($s = 0$).",
+    uraian: `
+      <strong>A. Usaha dalam Fisika vs Bahasa Sehari-Hari</strong><br/>
+      Dalam fisika, <strong>usaha ($W$, satuan Joule)</strong> hanya terjadi jika sebuah gaya ($F$) menyebabkan benda <strong>berpindah</strong> sejauh $s$ dengan komponen gaya searah perpindahan. Mendorong tembok hingga kelelahan tetapi tembok tidak bergeser menghasilkan usaha <strong>nol ($W = 0$)</strong>.<br/><br/>
+      <strong>B. Persamaan & Tanda Usaha</strong><br/>
+      $$W = F \\cdot s \\cdot \\cos\\theta$$
+      • <strong>Usaha Positif ($\\theta < 90^\\circ$):</strong> gaya searah/mendukung perpindahan.<br/>
+      • <strong>Usaha Negatif ($\\theta > 90^\\circ$):</strong> gaya menghambat perpindahan (contoh: gaya gesek dan pengereman).<br/>
+      • <strong>Usaha Nol ($\\theta = 90^\\circ$ atau $s = 0$):</strong> gaya tegak lurus arah gerak (contoh: membawa tas berjalan mendatar).
+    `,
     aplikasi: "Menarik koper di lantai bandara atau mendorong gerobak barang belanjaan dapur pesantren.",
     soalDasar: {
       tanya: "Sebuah gaya $40\\,\\text{N}$ menarik balok sejauh $5\\,\\text{m}$ searah dengan perpindahan ($\\theta = 0^\\circ$). Hitung besar usahanya!",
@@ -1594,7 +1818,13 @@ const BAHAN_AJAR_DB = {
     }
   },
   22: {
-    uraian: "Jika bekerja beberapa gaya sekaligus, usaha total adalah jumlah aljabar usaha tiap gaya: $W_{\\text{total}} = \\sum F \\cdot s$. Jika gaya berubah-ubah terhadap perpindahan, besar usaha sama dengan <strong>luas daerah di bawah grafik $F$ terhadap $s$</strong>.",
+    uraian: `
+      <strong>A. Usaha oleh Beberapa Gaya (Resultan Gaya)</strong><br/>
+      Jika pada sebuah benda bekerja beberapa gaya sekaligus, usaha total adalah jumlah aljabar seluruh usaha gaya yang bekerja, atau hasil kali resultan gaya dengan perpindahan:<br/>
+      $$W_{\\text{total}} = W_1 + W_2 + \\dots = (\\sum F) \\cdot s$$
+      <strong>B. Usaha dari Grafik Gaya ($F$) terhadap Perpindahan ($s$)</strong><br/>
+      Jika besar gaya berubah-ubah selama benda bergerak, kita tidak bisa langsung memakai $F \\cdot s$. Solusinya, hitung <strong>luas daerah di bawah kurva grafik $F$–$s$</strong> (luas persegi panjang, segitiga, atau trapesium). Luas di atas sumbu-$s$ bernilai positif, di bawah sumbu-$s$ bernilai negatif.
+    `,
     aplikasi: "Menganalisis usaha dorong-menarik saat memindahkan lemari asrama atau membaca grafik gaya pegas.",
     soalDasar: {
       tanya: "Dua gaya $F_1 = 50\\,\\text{N}$ ke kanan dan $F_2 = 20\\,\\text{N}$ ke kiri bekerja pada meja yang bergeser $4\\,\\text{m}$ ke kanan. Berapa usaha totalnya?",
@@ -1606,7 +1836,14 @@ const BAHAN_AJAR_DB = {
     }
   },
   23: {
-    uraian: "Energi Kinetik ($E_k$) adalah energi yang dimiliki benda karena geraknya: $E_k = \\frac{1}{2} m v^2$. Energi kinetik berbanding lurus dengan massa ($m$) dan berbanding lurus dengan <strong>kuadrat kelajuan ($v^2$)</strong>.",
+    uraian: `
+      <strong>A. Pengertian Energi Kinetik ($E_k$)</strong><br/>
+      Energi kinetik adalah energi yang dimiliki oleh suatu benda <strong>karena geraknya</strong>. Setiap benda bermassa $m$ (kg) yang bergerak dengan kelajuan $v$ (m/s) memiliki energi kinetik sebesar:<br/>
+      $$E_k = \\frac{1}{2} m v^2$$
+      <strong>B. Faktor Pengaruh (Sangat Penting!)</strong><br/>
+      1. Sebanding dengan <strong>massa ($m$)</strong>: massa 2 kali lipat $\\rightarrow E_k$ jadi 2 kali lipat.<br/>
+      2. Sebanding dengan <strong>kuadrat kelajuan ($v^2$)</strong>: kelajuan 2 kali lipat $\\rightarrow E_k$ melonjak <strong>4 kali lipat</strong>! Inilah alasan fisika mengapa batas kecepatan di jalan raya sangat penting bagi keselamatan.
+    `,
     aplikasi: "Analisis dampak tabrakan kendaraan berdasarkan kecepatan saat melaju di jalan raya.",
     soalDasar: {
       tanya: "Benda bermassa $2\\,\\text{kg}$ bergerak dengan kelajuan $6\\,\\text{m/s}$. Berapakah energi kinetiknya?",
@@ -1618,7 +1855,14 @@ const BAHAN_AJAR_DB = {
     }
   },
   24: {
-    uraian: "Teorema Usaha – Energi Kinetik menyatakan bahwa usaha total yang dilakukan pada suatu benda sama dengan perubahan energi kinetiknya: $W_{\\text{total}} = \\Delta E_k = \\frac{1}{2} m (v_2^2 - v_1^2)$.",
+    uraian: `
+      <strong>A. Hubungan Usaha dan Energi Kinetik</strong><br/>
+      Ketika sebuah gaya melakukan usaha pada benda, kelajuan benda akan berubah. Hubungan keduanya dirangkum dalam <strong>Teorema Usaha–Energi Kinetik</strong>:<br/>
+      $$W_{\\text{total}} = \\Delta E_k = E_{k2} - E_{k1} = \\frac{1}{2}m(v_2^2 - v_1^2)$$
+      <strong>B. Interpretasi Fisis</strong><br/>
+      • Jika $W_{\\text{total}} > 0$, benda dipercepat ($v_2 > v_1$).<br/>
+      • Jika $W_{\\text{total}} < 0$, benda diperlambat ($v_2 < v_1$), misalnya saat sepeda direm hingga berhenti ($v_2 = 0$).
+    `,
     aplikasi: "Menghitung gaya pengereman yang dibutuhkan untuk menghentikan sepeda atau mobil dalam jarak tertentu.",
     soalDasar: {
       tanya: "Benda $2\\,\\text{kg}$ dipercepat dari diam hingga berkelajuan $10\\,\\text{m/s}$. Berapakah usaha total yang bekerja pada benda?",
@@ -1630,7 +1874,14 @@ const BAHAN_AJAR_DB = {
     }
   },
   25: {
-    uraian: "Energi Potensial Gravitasi ($E_p$) adalah energi yang tersimpan pada benda akibat posisinya dalam medan gravitasi bumi: $E_p = m g h$. Usaha gaya gravitasi sama dengan negatif perubahan energi potensial: $W_{\\text{grav}} = -\\Delta E_p$.",
+    uraian: `
+      <strong>A. Energi Potensial Gravitasi ($E_p$)</strong><br/>
+      Energi potensial gravitasi adalah energi yang tersimpan pada suatu benda karena <strong>posisi ketinggiannya</strong> terhadap titik acuan (biasanya permukaan tanah atau lantai):<br/>
+      $$E_p = m \\cdot g \\cdot h$$
+      dengan $m$ = massa ($\\text{kg}$), $g$ = percepatan gravitasi ($\\approx 9,8$ atau $10\\,\\text{m/s}^2$), dan $h$ = ketinggian ($\\text{m}$).<br/><br/>
+      <strong>B. Usaha Gaya Gravitasi</strong><br/>
+      Saat benda jatuh dari $h_1$ ke $h_2$, gaya gravitasi melakukan usaha positif sebesar $W_{\\text{grav}} = -\\Delta E_p = mg(h_1 - h_2)$.
+    `,
     aplikasi: "Menempatkan tandon air di menara tinggi asrama agar air mengalir deras ke keran tanpa pompa tambahan.",
     soalDasar: {
       tanya: "Buah kelapa bermassa $1,5\\,\\text{kg}$ berada di pohon setinggi $10\\,\\text{m}$ ($g = 10\\,\\text{m/s}^2$). Hitung energi potensialnya!",
@@ -1642,7 +1893,15 @@ const BAHAN_AJAR_DB = {
     }
   },
   26: {
-    uraian: "Benda elastis seperti pegas mematuhi Hukum Hooke ($F = k \\Delta x$) dan menyimpan energi potensial elastis ketika diregangkan atau ditekan sejauh $\\Delta x$: $E_{pp} = \\frac{1}{2} k (\\Delta x)^2 = \\frac{1}{2} F \\Delta x$.",
+    uraian: `
+      <strong>A. Hukum Hooke pada Benda Elastis</strong><br/>
+      Ketika pegas, karet, atau busur panah ditarik/ditekan sebesar $\\Delta x$ dari posisi setimbang, muncul gaya pemulih yang sebanding dengan pertambahan panjangnya:<br/>
+      $$F = k \\cdot \\Delta x$$
+      di mana $k$ adalah <strong>konstanta pegas ($\\text{N/m}$)</strong> yang menunjukkan seberapa kaku pegas tersebut.<br/><br/>
+      <strong>B. Energi Potensial Elastis Pegas ($E_{pp}$)</strong><br/>
+      Energi yang tersimpan di dalam pegas setara dengan luas segitiga di bawah grafik $F$–$\\Delta x$:<br/>
+      $$E_{pp} = \\frac{1}{2} F \\Delta x = \\frac{1}{2} k (\\Delta x)^2$$
+    `,
     aplikasi: "Sistem suspensi (shockbreaker) motor, timbangan pegas, dan alat olahraga panahan.",
     soalDasar: {
       tanya: "Pegas dengan konstanta $k = 200\\,\\text{N/m}$ ditarik hingga bertambah panjang $0,1\\,\\text{m}$. Hitung energi potensial pegasnya!",
@@ -1654,7 +1913,14 @@ const BAHAN_AJAR_DB = {
     }
   },
   27: {
-    uraian: "Hukum Kekekalan Energi Mekanik berlaku jika hanya gaya konservatif (gravitasi/pegas) yang bekerja tanpa gesekan: $E_{m1} = E_{m2} \\Rightarrow E_{p1} + E_{k1} = E_{p2} + E_{k2}$. Energi tidak pernah hilang, hanya berubah bentuk.",
+    uraian: `
+      <strong>A. Energi Mekanik ($E_m$)</strong><br/>
+      Energi mekanik adalah jumlah energi potensial dan energi kinetik suatu benda pada suatu titik: $E_m = E_p + E_k$.<br/><br/>
+      <strong>B. Hukum Kekekalan Energi Mekanik</strong><br/>
+      Jika tidak ada gaya gesek atau hambatan udara (hanya gaya konservatif seperti gravitasi dan pegas), maka <strong>nilai energi mekanik selalu tetap</strong>:<br/>
+      $$E_{m1} = E_{m2} \\Rightarrow E_{p1} + E_{k1} = E_{p2} + E_{k2}$$
+      Artinya, saat benda jatuh, energi potensialnya berkurang dan seluruhnya berubah menjadi energi kinetik (kecepatan bertambah).
+    `,
     aplikasi: "Lintasan luncuran, ayunan bandul, dan gerak jatuh bebas benda.",
     soalDasar: {
       tanya: "Bola bermassa $1\\,\\text{kg}$ jatuh bebas dari ketinggian $20\\,\\text{m}$ ($g = 10\\,\\text{m/s}^2$). Berapakah kecepatannya tepat saat menyentuh tanah?",
@@ -1666,7 +1932,13 @@ const BAHAN_AJAR_DB = {
     }
   },
   28: {
-    uraian: "Gaya konservatif (gravitasi, pegas) tidak bergantung lintasan dan menjaga energi mekanik tetap. Gaya non-konservatif (gesekan, hambatan udara) mengubah sebagian energi mekanik menjadi panas dan bunyi: $W_{\\text{gesek}} = -f_k \\cdot s = \\Delta E_m$.",
+    uraian: `
+      <strong>A. Gaya Konservatif vs Non-Konservatif</strong><br/>
+      • <strong>Gaya Konservatif</strong> (contoh: gravitasi, pegas): usahanya tidak bergantung pada bentuk lintasan dan menjaga energi mekanik tetap konstan.<br/>
+      • <strong>Gaya Non-Konservatif</strong> (contoh: gaya gesek lantai, hambatan udara): usahanya bergantung pada panjang lintasan dan <em>mengurangi energi mekanik</em> karena sebagian energi berubah menjadi panas, bunyi, atau getaran.<br/><br/>
+      <strong>B. Rumus Kehilangan Energi Mekanik</strong><br/>
+      $$W_{\\text{gesek}} = -f_k \\cdot s = \\Delta E_m = E_{m2} - E_{m1}$$
+    `,
     aplikasi: "Ban mobil terasa hangat setelah mengerem karena energi kinetik berubah menjadi energi kalor akibat gesekan.",
     soalDasar: {
       tanya: "Balok bermassa $2\\,\\text{kg}$ meluncur dari atas bidang miring kasar ($E_p = 100\\,\\text{J}$) dan tiba di bawah dengan $E_k = 70\\,\\text{J}$. Berapa energi yang hilang akibat gesekan?",
@@ -1678,7 +1950,14 @@ const BAHAN_AJAR_DB = {
     }
   },
   29: {
-    uraian: "Daya ($P$, Watt) adalah laju melakukan usaha setiap detik: $P = \\frac{W}{t} = F \\cdot v$. Efisiensi mesin ($\\eta$) adalah persentase energi masukan yang berhasil diubah menjadi energi keluaran berguna: $\\eta = \\frac{W_{\\text{out}}}{W_{\\text{in}}} \\times 100\\%$.",
+    uraian: `
+      <strong>A. Daya ($P$, satuan Watt)</strong><br/>
+      Daya mengukur <strong>seberapa cepat</strong> sebuah usaha dilakukan atau energi diubah setiap detiknya ($1\\,\\text{Watt} = 1\\,\\text{Joule/sekon}$):<br/>
+      $$P = \\frac{W}{t} = F \\cdot v$$
+      <strong>B. Efisiensi Mesin ($\\eta$)</strong><br/>
+      Di dunia nyata, tidak ada mesin yang 100% sempurna karena selalu ada energi yang terbuang menjadi panas/gesekan. Efisiensi mengukur persentase energi masukan yang berhasil diubah menjadi energi keluaran berguna:<br/>
+      $$\\eta = \\frac{W_{\\text{out}}}{W_{\\text{in}}} \\times 100\\% = \\frac{P_{\\text{out}}}{P_{\\text{in}}} \\times 100\\%$$
+    `,
     aplikasi: "Membandingkan efisiensi lampu LED dibandingkan lampu pijar konvensional.",
     soalDasar: {
       tanya: "Sebuah mesin mengangkat beban $200\\,\\text{N}$ setinggi $5\\,\\text{m}$ dalam waktu $10\\,\\text{s}$. Berapakah daya keluaran mesin tersebut?",
@@ -1690,7 +1969,14 @@ const BAHAN_AJAR_DB = {
     }
   },
   30: {
-    uraian: "Energi listrik dihitung dalam satuan kWh (kilowatt-jam): $E = P(\\text{kW}) \\times t(\\text{jam})$. Penerapan audit energi di asrama pesantren membantu menekan biaya tagihan listrik sekaligus mengamalkan akhlak anti-mubazir.",
+    uraian: `
+      <strong>A. Menghitung Energi Listrik (kWh)</strong><br/>
+      PLN menagih pemakaian listrik menggunakan satuan <strong>kWh (kilowatt-jam)</strong>. Energi yang dikonsumsi suatu peralatan elektronik dirumuskan:<br/>
+      $$E = P(\\text{kW}) \\times t(\\text{jam})$$
+      dengan $1\\,\\text{kW} = 1000\\,\\text{W}$. Biaya tagihan = $\\text{Total kWh} \\times \\text{tarif per kWh}$.<br/><br/>
+      <strong>B. Audit Energi Asrama</strong><br/>
+      Dengan mendata daya setiap lampu, kipas angin, dan pompa air serta jam pakainya, santri dapat menemukan titik pemborosan listrik dan mengamalkan akhlak tidak mubazir (QS. Al-Isra: 27).
+    `,
     aplikasi: "Audit pemakaian listrik kipas angin, lampu, dan setrika di kamar asrama santri.",
     soalDasar: {
       tanya: "Satu buah lampu $20\\,\\text{W}$ menyala selama $10\\,\\text{jam}$ setiap hari. Berapa kWh energi yang dikonsumsi dalam 1 bulan (30 hari)?",
@@ -1702,9 +1988,14 @@ const BAHAN_AJAR_DB = {
     }
   },
 
-  // BAB 3: ENERGI TERBARUKAN & TAK TERBARUKAN (SEMESTER GENAP)
+  // ======================== BAB 3: ENERGI TERBARUKAN (P31–P40) ========================
   31: {
-    uraian: "Energi tak terbarukan (batubara, minyak bumi, gas alam) berasal dari fosil yang terbentuk jutaan tahun lalu sehingga ketersediaannya terbatas dan akan habis. Sebaliknya, energi terbarukan (surya, angin, air, panas bumi, biomassa) dapat diperbarui secara alami.",
+    uraian: `
+      <strong>A. Sumber Energi Tak Terbarukan</strong><br/>
+      Sumber energi yang berasal dari sisa organisme purba (fosil) yang terkubur jutaan tahun lalu, yaitu <strong>minyak bumi, batubara, dan gas alam</strong>. Cadangannya terbatas, cepat habis jika dieksploitasi terus-menerus, serta pembakarannya menghasilkan emisi gas karbon yang mencemari udara.<br/><br/>
+      <strong>B. Sumber Energi Terbarukan (Energi Hijau)</strong><br/>
+      Sumber energi yang secara alami terus diperbarui dan tidak habis dalam skala waktu manusia, meliputi <strong>surya (matahari), angin, air, panas bumi (geotermal), dan biomassa</strong>. Transisi energi sangat penting untuk menjaga keberlanjutan masa depan.
+    `,
     aplikasi: "Menganalisis bauran energi nasional Indonesia dan kebutuhan transisi menuju energi hijau.",
     soalDasar: {
       tanya: "Sebutkan masing-masing 3 contoh sumber energi tak terbarukan dan energi terbarukan!",
@@ -1716,7 +2007,12 @@ const BAHAN_AJAR_DB = {
     }
   },
   32: {
-    uraian: "Pembakaran bahan bakar fosil melepaskan gas rumah kaca ($\\text{CO}_2$, $\\text{CH}_4$, $\\text{N}_2\\text{O}$) ke atmosfer. Gas ini memerangkap radiasi inframerah yang dipantulkan bumi sehingga suhu rata-rata permukaan bumi naik (*efek rumah kaca*).",
+    uraian: `
+      <strong>A. Mekanisme Efek Rumah Kaca</strong><br/>
+      Radiasi matahari masuk ke bumi dan menghangatkan permukaan. Sebagian panas dipantulkan kembali ke luar angkasa dalam bentuk radiasi inframerah. Gas rumah kaca di atmosfer (terutama <strong>$\\text{CO}_2$, $\\text{CH}_4$, dan $\\text{N}_2\\text{O}$</strong>) menyerap dan memantulkan kembali sebagian panas tersebut ke bumi.<br/><br/>
+      <strong>B. Dampak Pemanasan Global</strong><br/>
+      Secara alami efek rumah kaca menjaga bumi tetap hangat ($\\approx 15^\\circ\\text{C}$). Namun akibat pembakaran fosil berlebih, kadar $\\text{CO}_2$ melonjak sehingga memicu naiknya suhu rata-rata bumi, mencairnya es kutub, kenaikan permukaan air laut, dan cuaca ekstrem.
+    `,
     aplikasi: "Mengurangi emisi karbon dengan berjalan kaki/bersepeda ke sekolah dan mematikan kendaraan saat parkir.",
     soalDasar: {
       tanya: "Gas apa yang menjadi penyumbang terbesar pemanasan global akibat pembakaran bensin dan batubara?",
@@ -1724,11 +2020,17 @@ const BAHAN_AJAR_DB = {
     },
     soalHots: {
       tanya: "[HOTS - Penalaran] Mengapa efek rumah kaca sebenarnya dibutuhkan oleh kehidupan di bumi, namun menjadi berbahaya jika berlebihan?",
-      jawab: "<strong>Pembahasan:</strong> Efek rumah kaca alami menjaga bumi tetap hangat ($\approx 15^\\circ\\text{C}$) agar tidak membeku. Namun jika kadar $\\text{CO}_2$ berlebih, terlalu banyak panas terperangkap sehingga mencairkan es kutub dan memicu cuaca ekstrem."
+      jawab: "<strong>Pembahasan:</strong> Efek rumah kaca alami menjaga bumi tetap hangat ($\\approx 15^\\circ\\text{C}$) agar tidak membeku. Namun jika kadar $\\text{CO}_2$ berlebih, terlalu banyak panas terperangkap sehingga mencairkan es kutub dan memicu cuaca ekstrem."
     }
   },
   33: {
-    uraian: "Panel surya (PLTS) memanfaatkan efek fotovoltaik untuk mengubah energi cahaya matahari (foton: $E = hf$) langsung menjadi energi listrik arus searah (DC). Efisiensi panel surya dirumuskan: $\\eta = \\frac{P_{\\text{out}}}{I \\cdot A} \\times 100\\%$.",
+    uraian: `
+      <strong>A. Prinsip Kerja Panel Surya (Efek Fotovoltaik)</strong><br/>
+      Sel surya terbuat dari bahan semikonduktor (umumnya silikon). Ketika partikel cahaya matahari (foton, $E = hf$) menumbuk permukaan panel, elektron terlepas dan mengalir membentuk <strong>arus listrik searah (DC)</strong>. Melalui <em>inverter</em>, arus DC diubah menjadi arus bolak-balik (AC) agar dapat menyalakan peralatan rumah tangga.<br/><br/>
+      <strong>B. Daya & Efisiensi Panel Surya</strong><br/>
+      Daya cahaya masuk $P_{\\text{in}} = I \\cdot A$ (intensitas $\\times$ luas panel). Efisiensi panel surya:<br/>
+      $$\\eta = \\frac{P_{\\text{out}}}{I \\cdot A} \\times 100\\%$$
+    `,
     aplikasi: "Pemasangan lampu jalan tenaga surya dan atap panel surya di masjid pesantren.",
     soalDasar: {
       tanya: "Sebutkan urutan transformasi energi yang terjadi pada pembangkit listrik tenaga surya (PLTS)!",
@@ -1740,7 +2042,13 @@ const BAHAN_AJAR_DB = {
     }
   },
   34: {
-    uraian: "Turbin angin (PLTB) mengubah energi kinetik udara bergerak menjadi energi mekanik putar lalu energi listrik. Daya angin yang tersedia sangat sensitif terhadap kecepatan angin: $P_{\\text{angin}} = \\frac{1}{2} \\rho A v^3$.",
+    uraian: `
+      <strong>A. Transformasi Energi pada PLTB</strong><br/>
+      Turbin angin (PLTB) menangkap energi kinetik udara yang bergerak menggunakan baling-baling (rotor), mengubahnya menjadi energi mekanik putar pada poros, lalu menggerakkan generator untuk menghasilkan listrik bersih.<br/><br/>
+      <strong>B. Rumus Daya Angin</strong><br/>
+      $$P_{\\text{angin}} = \\frac{1}{2} \\rho A v^3$$
+      dengan $\\rho$ = massa jenis udara ($\\text{kg/m}^3$), $A$ = luas sapuan baling-baling ($\\text{m}^2$), dan $v$ = kecepatan angin ($\\text{m/s}$). Perhatikan pangkat <strong>tiga ($v^3$)</strong>: kenaikan kecepatan angin sedikit saja meningkatkan daya listrik secara drastis!
+    `,
     aplikasi: "Pemanfaatan potensi angin pesisir seperti PLTB Sidrap dan PLTB Tolo di Sulawesi Selatan.",
     soalDasar: {
       tanya: "Faktor apa saja yang memengaruhi besarnya daya listrik yang dapat diekstraksi oleh turbin angin?",
@@ -1752,7 +2060,13 @@ const BAHAN_AJAR_DB = {
     }
   },
   35: {
-    uraian: "PLTA dan Pembangkit Mikrohidro memanfaatkan energi potensial air yang mengalir dari ketinggian tertentu ($h$) dengan debit ($Q$) untuk memutar turbin generator: $P_{\\text{air}} = \\eta \\rho g Q h$.",
+    uraian: `
+      <strong>A. Prinsip Kerja PLTA & Mikrohidro</strong><br/>
+      Air yang disimpan di ketinggian memiliki energi potensial gravitasi ($E_p = mgh$). Saat dialirkan turun melalui pipa pesat (<em>penstock</em>), energi potensial berubah menjadi energi kinetik untuk memutar turbin dan generator listrik.<br/><br/>
+      <strong>B. Rumus Daya Air</strong><br/>
+      $$P_{\\text{air}} = \\eta \\cdot \\rho \\cdot g \\cdot Q \\cdot h$$
+      di mana $\\eta$ = efisiensi sistem, $\\rho$ = massa jenis air ($1000\\,\\text{kg/m}^3$), $Q$ = debit aliran air ($\\text{m}^3/\\text{s}$), dan $h$ = tinggi jatuh air ($\\text{m}$).
+    `,
     aplikasi: "Pembangkit listrik tenaga mikrohidro (PLTMH) untuk desa terpencil dan pesantren dekat aliran sungai.",
     soalDasar: {
       tanya: "Mengapa bendungan PLTA selalu dibangun pada posisi air yang jauh lebih tinggi daripada turbin generatornya?",
@@ -1764,8 +2078,13 @@ const BAHAN_AJAR_DB = {
     }
   },
   36: {
-    uraian: "Energi panas bumi (geotermal/PLTP) memanfaatkan uap panas dari dalam kerak bumi untuk memutar turbin uap secara kontinu 24 jam tanpa terpengaruh cuaca. Air yang telah mengembun diinjeksikan kembali ke bumi agar berkelanjutan.",
-    aplikasi: "Potensi besar Indonesia sebagai negara di jalur *Ring of Fire* yang memiliki sekitar 40% cadangan geotermal dunia.",
+    uraian: `
+      <strong>A. Mekanisme Kerja PLTP (Geotermal)</strong><br/>
+      Energi panas bumi berasal dari magma panas di dalam kerak bumi. Uap panas alami dari sumur produksi dialirkan untuk memutar turbin uap dan generator listrik. Setelah uap didinginkan di kondensor menjadi air, air tersebut <strong>diinjeksikan kembali</strong> ke dalam bumi agar cadangan uap tetap terjaga.<br/><br/>
+      <strong>B. Keunggulan Utama</strong><br/>
+      Berbeda dengan surya dan angin yang bergantung pada cuaca, PLTP mampu memasok listrik secara <strong>stabil 24 jam penuh (<em>base-load</em>)</strong> dan sangat cocok dikembangkan di Indonesia yang berada di jalur <em>Ring of Fire</em>.
+    `,
+    aplikasi: "Potensi besar Indonesia sebagai negara di jalur Ring of Fire yang memiliki sekitar 40% cadangan geotermal dunia.",
     soalDasar: {
       tanya: "Apa keunggulan utama PLTP (geotermal) dibandingkan PLTS (surya) dan PLTB (angin)?",
       jawab: "<strong>Pembahasan:</strong> PLTP mampu menghasilkan listrik secara <strong>stabil 24 jam penuh</strong> (base-load) tanpa bergantung pada cuaca, siang/malam, atau musim."
@@ -1776,7 +2095,12 @@ const BAHAN_AJAR_DB = {
     }
   },
   37: {
-    uraian: "Biomassa adalah energi dari bahan organik (sekam padi, kayu, sisa pertanian). Biogas dihasilkan melalui proses fermentasi anaerob (tanpa oksigen) limbah organik/kotoran ternak menjadi gas metana ($\\text{CH}_4$) yang dapat dipakai untuk memasak.",
+    uraian: `
+      <strong>A. Biomassa & Fermentasi Anaerob</strong><br/>
+      Biomassa adalah energi yang berasal dari bahan organik (sekam padi, kayu, sisa pertanian, kotoran ternak, dan sampah dapur). Melalui proses <strong>fermentasi anaerob</strong> (penguraian oleh bakteri tanpa oksigen di dalam <em>biodigester</em>), limbah organik diubah menjadi <strong>biogas</strong>.<br/><br/>
+      <strong>B. Kandungan & Manfaat Biogas</strong><br/>
+      Komponen utama biogas yang mudah terbakar adalah gas <strong>metana ($\\text{CH}_4$)</strong>. Selain menggantikan gas LPG untuk memasak di dapur pesantren, ampas fermentasi juga dapat dimanfaatkan sebagai pupuk organik berkualitas tinggi.
+    `,
     aplikasi: "Mengolah sampah organik dapur pesantren dan kotoran ternak menjadi bahan bakar memasak ramah lingkungan.",
     soalDasar: {
       tanya: "Gas utama yang mudah terbakar di dalam biogas hasil fermentasi anaerob adalah...",
@@ -1788,7 +2112,14 @@ const BAHAN_AJAR_DB = {
     }
   },
   38: {
-    uraian: "Konservasi energi adalah upaya sistematis menggunakan energi secara efisien dan mengurangi pemborosan. Konsep <em>Green Pesantren</em> memadukan teknologi hemat energi (lampu LED, desain ventilasi silang) dengan kebiasaan bijak santri.",
+    uraian: `
+      <strong>A. Pengertian Konservasi Energi</strong><br/>
+      Konservasi energi adalah upaya sistematis menggunakan energi seefisien mungkin dan menghilangkan pemborosan tanpa mengurangi kenyamanan atau produktivitas.<br/><br/>
+      <strong>B. Pilar Konsep <em>Green Pesantren</em></strong><br/>
+      1. <strong>Teknologi Hemat Energi:</strong> mengganti lampu pijar dengan lampu LED yang jauh lebih hemat daya.<br/>
+      2. <strong>Desain Bangunan Alami:</strong> ventilasi silang dan jendela lebar untuk cahaya matahari siang.<br/>
+      3. <strong>Perilaku Santri:</strong> mematikan lampu, kipas, dan keran air wudhu saat tidak digunakan.
+    `,
     aplikasi: "Kampanye hemat listrik, mematikan keran air wudhu saat tidak dipakai, dan memaksimalkan cahaya matahari siang.",
     soalDasar: {
       tanya: "Sebutkan 3 langkah konkret konservasi energi yang bisa dilakukan santri di kamar asrama!",
@@ -1800,7 +2131,12 @@ const BAHAN_AJAR_DB = {
     }
   },
   39: {
-    uraian: "Perancangan purwarupa energi terbarukan menggabungkan pemahaman konsep fisika (transformasi energi, efisiensi, daya), pemilihan bahan ramah lingkungan, dan presentasi solusi nyata untuk lingkungan sekitar.",
+    uraian: `
+      <strong>A. Prinsip Perancangan Purwarupa Energi Hijau</strong><br/>
+      Merancang alat energi terbarukan sederhana melibatkan 4 tahap rekayasa: (1) mengidentifikasi potensi sumber energi lokal (matahari/angin/air), (2) merancang skema transformasi energi hingga beban listrik, (3) menghitung efisiensi dan biaya bahan ramah lingkungan, serta (4) menguji dan mempresentasikan hasilnya.<br/><br/>
+      <strong>B. Contoh Proyek Miniatur</strong><br/>
+      Lampu taman PLTS otomatis dengan sensor cahaya (LDR), kincir air mikrohidro sederhana dari sendok plastik, atau biodigester mini dari galon bekas.
+    `,
     aplikasi: "Miniatur mobil tenaga surya, kincir air mikrohidro sederhana dari sendok plastik, atau biodigester mini.",
     soalDasar: {
       tanya: "Sebutkan 3 kriteria utama yang harus diperhatikan sebelum membangun sebuah purwarupa energi terbarukan!",
@@ -1812,7 +2148,15 @@ const BAHAN_AJAR_DB = {
     }
   },
   40: {
-    uraian: "Integrasi Akhir Tahun: Seluruh konsep Fisika Kelas X saling terhubung. <strong>Bab 1 (Pengukuran)</strong> memberi keterampilan memperoleh data akurat; <strong>Bab 2 (Usaha & Energi)</strong> menjelaskan hukum kekekalan dan efisiensi; <strong>Bab 3 (Energi Terbarukan)</strong> mengaplikasikan hukum tersebut untuk menyelamatkan bumi.",
+    uraian: `
+      <strong>A. Integrasi Seluruh Fisika Kelas X (40 Pertemuan)</strong><br/>
+      Seluruh materi yang telah dipelajari selama satu tahun membentuk satu kesatuan ilmu yang saling menopang:
+      <ul style="margin:4px 0 6px 18px; padding:0;">
+        <li><strong>Bab 1 (Pengukuran):</strong> melatih ketelitian, kejujuran data, satuan SI, dan analisis ketidakpastian.</li>
+        <li><strong>Bab 2 (Usaha & Energi):</strong> menjelaskan cara energi berpindah, kekekalan energi mekanik, daya, dan efisiensi.</li>
+        <li><strong>Bab 3 (Energi Terbarukan):</strong> menerapkan seluruh hukum tersebut untuk menciptakan solusi energi ramah lingkungan bagi masa depan bumi.</li>
+      </ul>
+    `,
     aplikasi: "Kesiapan menghadapi evaluasi Sumatif Akhir Semester (SAS) Genap dan proyek sains jenjang berikutnya.",
     soalDasar: {
       tanya: "Jelaskan secara singkat keterkaitan antara besaran Energi ($E$) pada Bab 1, Usaha ($W$) pada Bab 2, dan Daya PLTS ($P$) pada Bab 3!",
