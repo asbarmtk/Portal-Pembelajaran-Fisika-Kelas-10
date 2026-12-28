@@ -237,7 +237,7 @@
             <i class="fa-solid fa-book-open-reader w-5 text-center"></i> Perangkat Pembelajaran
           </button>
           <button data-page="kuis" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
-            <i class="fa-solid fa-brain w-5 text-center"></i> Kuis Fisika (40 Pertemuan)
+            <i class="fa-solid fa-brain w-5 text-center"></i> Kuis Fisika
           </button>
           <button data-page="sumatif" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
             <i class="fa-solid fa-file-signature w-5 text-center"></i> Tes Sumatif
@@ -280,17 +280,17 @@
               <i class="fa-solid fa-star-and-crescent"></i> Pondok Pesantren Darul Aman • SMAS Buq'atun Mubarakah
             </div>
             <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">
-              Portal Pembelajaran <span class="text-amber-400">Fisika Kelas X</span> Berbasis Pesantren
+              Portal Pembelajaran <span class="text-amber-400">Fisika Kelas X</span>
             </h1>
             <p class="text-emerald-100 mt-3 text-sm sm:text-base leading-relaxed">
               Selamat datang di ruang belajar digital interaktif yang diampu oleh <strong>Asbar, S.Pd., Gr.</strong> Tersusun atas <strong>40 Pertemuan Terstruktur</strong>: Semester Ganjil (<em>Bab 1: Pengukuran dalam Kerja Ilmiah</em>) serta Semester Genap (<em>Bab 2: Usaha dan Energi</em> & <em>Bab 3: Energi Terbarukan dan Tak Terbarukan</em>).
             </p>
             <div class="flex flex-wrap gap-3 mt-6">
               <button onclick="navigateTo('perangkat')" class="bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold py-2.5 px-5 rounded-xl text-sm shadow-lg transition flex items-center gap-2">
-                <i class="fa-solid fa-book-open"></i> Perangkat 40 Pertemuan
+                <i class="fa-solid fa-book-open"></i> Perangkat pembelajaran
               </button>
               <button onclick="navigateTo('kuis')" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold py-2.5 px-5 rounded-xl text-sm transition flex items-center gap-2">
-                <i class="fa-solid fa-bolt"></i> Kerjakan Kuis TKA
+                <i class="fa-solid fa-bolt"></i> Kerjakan Kuis
               </button>
             </div>
           </div>
@@ -390,7 +390,7 @@
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Kurikulum Merdeka Fase E • Persisten</span>
             <h1 class="text-2xl font-extrabold text-emeraldDeep">Perangkat Pembelajaran (40 Pertemuan)</h1>
-            <p class="text-sm text-slate-500">Promes (Tabel Lengkap), Modul Ajar Terbaru, Bahan Ajar (KaTeX), dan LKPD Lengkap.</p>
+            <p class="text-sm text-slate-500">Promes, Modul Ajar, Bahan Ajar, dan LKPD.</p>
           </div>
           <div class="flex items-center gap-2">
             <select id="filter-semester" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium outline-none focus:border-emeraldDeep">
@@ -404,16 +404,16 @@
         <!-- Tabs Perangkat -->
         <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
           <button data-perangkat="promes" class="perangkat-tab px-4 py-2 rounded-xl text-sm font-semibold transition">
-            <i class="fa-solid fa-table mr-1.5"></i> Promes (Tabel 40 Pertemuan)
+            <i class="fa-solid fa-table mr-1.5"></i> Promes
           </button>
           <button data-perangkat="modul" class="perangkat-tab px-4 py-2 rounded-xl text-sm font-semibold transition">
-            <i class="fa-solid fa-book mr-1.5"></i> Modul Ajar Terbaru
+            <i class="fa-solid fa-book mr-1.5"></i> Modul Ajar
           </button>
           <button data-perangkat="bahan" class="perangkat-tab px-4 py-2 rounded-xl text-sm font-semibold transition">
-            <i class="fa-solid fa-square-root-variable mr-1.5"></i> Bahan Ajar Lengkap
+            <i class="fa-solid fa-square-root-variable mr-1.5"></i> Bahan Ajar
           </button>
           <button data-perangkat="lkpd" class="perangkat-tab px-4 py-2 rounded-xl text-sm font-semibold transition">
-            <i class="fa-solid fa-flask mr-1.5"></i> LKPD Lengkap
+            <i class="fa-solid fa-flask mr-1.5"></i> LKPD
           </button>
         </div>
 
@@ -425,7 +425,7 @@
           </div>
           <div id="promes-export-actions" class="hidden flex gap-2">
             <button onclick="previewFullPromes()" class="bg-emeraldDeep hover:bg-emeraldMid text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
-              <i class="fa-solid fa-eye mr-1"></i> Pratinjau Tabel Promes
+              <i class="fa-solid fa-eye mr-1"></i> Pratinjau
             </button>
             <button onclick="downloadFullPromesWord()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
               <i class="fa-solid fa-file-word mr-1"></i> Unduh Word
@@ -956,9 +956,9 @@
     function buildKopSuratHTML() {
       return `
         <div style="border-bottom: 3px double #064e3b; padding-bottom: 12px; margin-bottom: 18px; text-align: center; font-family: Arial, sans-serif;">
-          <p style="margin:0; font-size:12px; font-weight:bold; letter-spacing:1px; color:#064e3b;">YAYASAN PONDOK PESANTREN DARUL AMAN</p>
+          <p style="margin:0; font-size:12px; font-weight:bold; letter-spacing:1px; color:#064e3b;">PONDOK PESANTREN DARUL AMAN</p>
           <h1 style="margin:2px 0; font-size:20px; font-weight:900; color:#064e3b;">SMAS BUQ'ATUN MUBARAKAH</h1>
-          <p style="margin:0; font-size:11px; color:#334155;">Jl. Poros Pesantren Darul Aman • Mata Pelajaran: Fisika Kelas X (Fase E) • Tahun Ajaran 2026/2027</p>
+          <p style="margin:0; font-size:11px; color:#334155;">Mata Pelajaran: Fisika Kelas X (Fase E) • Tahun Ajaran 2026/2027</p>
         </div>
       `;
     }
@@ -1114,7 +1114,7 @@
                     <th class="py-3 px-3">Semester</th>
                     <th class="py-3 px-3">Bulan/Minggu</th>
                     <th class="py-3 px-3">Bab</th>
-                    <th class="py-3 px-4">Tujuan Pembelajaran / Topik</th>
+                    <th class="py-3 px-4">Materi / Topik</th>
                     <th class="py-3 px-3 text-center">JP</th>
                     <th class="py-3 px-4 text-center">Aksi</th>
                   </tr>
