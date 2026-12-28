@@ -2168,6 +2168,378 @@ const BAHAN_AJAR_DB = {
     }
   }
 };
+
+    // =========================================================================
+// DATABASE 40 LKPD (PEMAHAMAN KONSEP, APLIKASI TKA, & REFLEKSI SANTRI)
+// Soal berbeda dengan contoh soal pada BAHAN_AJAR_DB
+// =========================================================================
+const LKPD_DB = {
+  // ======================== BAB 1: PENGUKURAN (P1–P20) ========================
+  1: {
+    petunjuk: "1. Bacalah Tujuan Pembelajaran dengan saksama.<br/>2. Diskusikan Aktivitas 1 & 2 bersama kelompok.<br/>3. Kerjakan dengan jujur dan teliti, lalu tulis refleksi pada Aktivitas 3.",
+    a1: [
+      "Jelaskan dengan bahasamu sendiri perbedaan antara <em>fisika sebagai produk</em>, <em>fisika sebagai proses</em>, dan <em>fisika sebagai sikap</em>!",
+      "Berikan masing-masing <strong>1 contoh</strong> dari aktivitas di pesantren yang termasuk fakta, konsep, dan hukum fisika."
+    ],
+    a2: "[TKA - PGK] Seorang santri melihat uap air naik dari teko panas, lalu ia mengukur suhu air setiap menit dan mencatatnya dengan jujur meskipun hasilnya berbeda dari perkiraan temannya. Manakah pernyataan yang TEPAT?<br/>(1) Mengukur dan mencatat suhu adalah fisika sebagai proses.<br/>(2) Kejujuran mencatat data sesuai fakta adalah fisika sebagai sikap.<br/>(3) Teko panas merupakan produk akhir teori fisika.<br/>(4) Rasa ingin tahu santri mendorong lahirnya pengetahuan fisika.",
+    a3: "Fenomena fisika apa di asrama atau masjid yang paling ingin kamu pahami lebih dalam setelah pembelajaran hari ini? Bagaimana sikap ilmiah yang perlu kamu tingkatkan?"
+  },
+  2: {
+    petunjuk: "1. Amati skenario eksperimen di bawah.<br/>2. Tentukan variabel bebas, terikat, dan kontrol.<br/>3. Tuliskan langkah K3 laboratorium yang relevan.",
+    a1: [
+      "Urutkan 6 langkah metode ilmiah dari tahap awal hingga akhir secara runtut!",
+      "Jelaskan perbedaan antara <em>variabel bebas</em>, <em>variabel terikat</em>, dan <em>variabel kontrol</em>."
+    ],
+    a2: "[TKA - Analisis] Kelompok B ingin menguji apakah <em>jenis wadah</em> (plastik, kaca, logam) memengaruhi kecepatan pendinginan teh panas. Mereka menuangkan air panas ke 3 wadah tersebut dengan volume berbeda-beda. Identifikasi kesalahan eksperimen Kelompok B dan perbaiki rancangan variabel kontrolnya!",
+    a3: "Mengapa aturan keselamatan kerja (K3) dan sikap <em>tabayyun</em> (tidak tergesa-gesa menyimpulkan) penting dalam kehidupan sehari-hari santri?"
+  },
+  3: {
+    petunjuk: "1. Siapkan tabel 7 besaran pokok SI.<br/>2. Klasifikasikan besaran pada soal berikut.<br/>3. Gunakan satuan SI resmi.",
+    a1: [
+      "Tuliskan 4 besaran pokok beserta satuan SI dan alat ukur yang sesuai (selain yang dipakai untuk mengukur ruang kelas pada bahan ajar)!",
+      "Mengapa satuan jengkal atau depa tidak cocok digunakan dalam perdagangan dan sains modern?"
+    ],
+    a2: "[TKA - Menjodohkan] Pasangkan alat ukur berikut dengan besaran pokok SI yang diukurnya:<br/>(a) Amperemeter   |   (b) Luxmeter   |   (c) Stopwatch   |   (d) Neraca Digital<br/>Pilihan: (1) Waktu (s), (2) Kuat Arus (A), (3) Massa (kg), (4) Intensitas Cahaya (cd).",
+    a3: "Hikmah apa yang kamu tangkap dari QS. Al-Qamar: 49 tentang Allah menciptakan segala sesuatu menurut ukuran yang pasti?"
+  },
+  4: {
+    petunjuk: "1. Turunkan satuan besaran turunan ke satuan pokok SI.<br/>2. Lakukan konversi satuan dengan teliti.<br/>3. Tuliskan langkah perhitungannya.",
+    a1: [
+      "Turunkan satuan SI dari besaran <em>massa jenis</em> ($\\rho = m/V$) dan <em>tekanan</em> ($P = F/A$) ke dalam satuan pokoknya!",
+      "Konversikan kelajuan $54\\,\\text{km/jam}$ ke dalam satuan $\\text{m/s}$."
+    ],
+    a2: "[TKA - Kontekstual] Luas lantai kamar asrama adalah $24\\,\\text{m}^2$. Jika seluruh lantai akan dipasang keramik berukuran $40\\,\\text{cm} \\times 40\\,\\text{cm}$, berapa banyak keramik minimum yang dibutuhkan?",
+    a3: "Bagian mana dalam mengonversi satuan berpangkat (seperti $\\text{cm}^2$ ke $\\text{m}^2$) yang menurutmu paling perlu ketelitian? Mengapa?"
+  },
+  5: {
+    petunjuk: "1. Gunakan dimensi pokok $[M], [L], [T]$.<br/>2. Sederhanakan pangkat dimensi.<br/>3. Simpulkan apakah persamaan valid secara dimensi.",
+    a1: [
+      "Tentukan dimensi dari besaran <em>momentum</em> ($p = m \\cdot v$) dan <em>daya</em> ($P = W/t$)!",
+      "Sebutkan dua fungsi utama analisis dimensi dalam fisika."
+    ],
+    a2: "[TKA - Penalaran] Seorang santri menulis rumus energi potensial pegas sebagai $E_{pp} = \\frac{1}{2} k x^3$, dengan $k$ bersatuan $\\text{N/m}$ dan $x$ bersatuan $\\text{m}$. Gunakan analisis dimensi untuk membuktikan apakah rumus tersebut benar atau salah!",
+    a3: "Bagaimana analisis dimensi membantumu menjadi lebih kritis saat membaca rumus atau persamaan fisika?"
+  },
+  6: {
+    petunjuk: "1. Terapkan aturan notasi ilmiah $a \\times 10^n$ dengan $1 \\le a < 10$.<br/>2. Gunakan awalan satuan SI (kilo, mega, mili, mikro, nano).",
+    a1: [
+      "Tuliskan dalam bentuk notasi ilmiah: (a) $0,000072\\,\\text{m}$, (b) $6.400.000\\,\\text{m}$!",
+      "Ubah besaran berikut ke satuan dasar: (a) $5\\,\\text{MW} = \\dots\\,\\text{W}$, (b) $250\\,\\mu\\text{m} = \\dots\\,\\text{m}$."
+    ],
+    a2: "[TKA - Konversi] Cahaya merambat dengan kelajuan $3 \\times 10^8\\,\\text{m/s}$. Jika jarak matahari ke bumi adalah $1,5 \\times 10^{11}\\,\\text{m}$, berapa detik waktu yang dibutuhkan cahaya matahari untuk sampai ke bumi?",
+    a3: "Bagaimana notasi ilmiah mempermudah kita memahami ukuran ciptaan Allah yang sangat besar (alam semesta) maupun sangat kecil (atom)?"
+  },
+  7: {
+    petunjuk: "1. Perhatikan letak angka nol pada setiap bilangan.<br/>2. Tentukan jumlah angka penting (AP) sesuai 5 aturan baku.",
+    a1: [
+      "Tentukan jumlah angka penting dari: (a) $40,05\\,\\text{g}$, (b) $0,030\\,\\text{m}$, (c) $125,0\\,\\text{cm}$!",
+      "Jelaskan perbedaan antara angka pasti dan angka taksiran pada hasil pengukuran."
+    ],
+    a2: "[TKA - Benar/Salah] Tentukan Benar atau Salah pernyataan berikut:<br/>(a) Bilangan $0,0040$ memiliki 4 angka penting.<br/>(b) Bilangan $302$ memiliki 3 angka penting.<br/>(c) Angka 15 orang santri termasuk angka eksak.",
+    a3: "Mengapa melaporkan jumlah angka penting melebihi kemampuan alat ukur bertentangan dengan nilai kejujuran (<em>shiddiq</em>)?"
+  },
+  8: {
+    petunjuk: "1. Gunakan aturan desimal paling sedikit untuk tambah/kurang.<br/>2. Gunakan aturan AP paling sedikit untuk kali/bagi.<br/>3. Perhatikan aturan pembulatan.",
+    a1: [
+      "Hitung hasil $8,42\\,\\text{cm} + 1,3\\,\\text{cm}$ menurut aturan angka penting!",
+      "Hitung hasil $4,25\\,\\text{m} \\times 2,0\\,\\text{m}$ menurut aturan angka penting!"
+    ],
+    a2: "[TKA - Numerasi] Sebuah tangki air berbentuk balok diukur panjangnya $1,25\\,\\text{m}$, lebarnya $0,80\\,\\text{m}$, dan tingginya $1,5\\,\\text{m}$. Berapakah volume tangki tersebut menurut aturan angka penting?",
+    a3: "Tuliskan satu kalimat tips versimu sendiri agar tidak tertukar antara aturan penjumlahan/pengurangan dan perkalian/pembagian angka penting."
+  },
+  9: {
+    petunjuk: "1. Amati skala mistar secara tegak lurus.<br/>2. Catat NST dan hasil ukur pada lembar jawaban.<br/>3. Hindari kesalahan paralaks.",
+    a1: [
+      "Berapakah Nilai Skala Terkecil (NST) dari mistar biasa dalam satuan $\\text{mm}$ dan $\\text{cm}$?",
+      "Jelaskan apa yang dimaksud dengan <em>kesalahan paralaks</em> dan bagaimana cara menghindarinya!"
+    ],
+    a2: "[TKA - Analisis] Ujung kiri sebuah penggaris patah di angka $0\\,\\text{cm}$. Santri meletakkan sisi kiri buku di angka $3,5\\,\\text{cm}$ dan sisi kanan buku tepat di angka $24,2\\,\\text{cm}$. Berapa panjang buku tersebut dan tuliskan dengan ketelitian mistar?",
+    a3: "Apa hubungan antara posisi mata yang tegak lurus saat membaca skala dengan sikap jujur (QS. Al-Muthaffifin: 1–3)?"
+  },
+  10: {
+    petunjuk: "1. Baca Skala Utama (SU) di kiri angka nol nonius.<br/>2. Cari garis Skala Nonius (SN) yang paling berimpit.<br/>3. Gunakan $x = \\text{SU} + (\\text{SN} \\times 0,01\\,\\text{cm})$.",
+    a1: [
+      "Sebutkan 3 fungsi bagian utama jangka sorong (rahang luar, rahang dalam, dan ekor)!",
+      "Hasil ukur jangka sorong menunjukkan $\\text{SU} = 3,2\\,\\text{cm}$ dan garis nonius ke-4 berimpit. Hitung hasil pengukurannya!"
+    ],
+    a2: "[TKA - Aplikasi] Untuk mengetahui volume sebuah bola besi kecil, santri mengukur diameternya dengan jangka sorong dan memperoleh $\\text{SU} = 1,0\\,\\text{cm}$ serta $\\text{SN} = 5$. Hitung diameter dalam $\\text{cm}$ dan tentukan apakah bola ini lebih kecil daripada diameter dalam pipa $1,20\\,\\text{cm}$!",
+    a3: "Kesulitan apa yang kamu alami saat menentukan garis nonius yang paling berimpit dengan skala utama? Bagaimana kamu mengatasinya?"
+  },
+  11: {
+    petunjuk: "1. Perhatikan apakah garis setengah milimeter ($0,5\\,\\text{mm}$) sudah terlihat pada SU.<br/>2. Gunakan $x = \\text{SU} + (\\text{SN} \\times 0,01\\,\\text{mm})$.",
+    a1: [
+      "Mengapa kita harus memutar <em>ratchet</em> (roda bergerigi) pada mikrometer sekrup saat menjepit benda?",
+      "Pada mikrometer sekrup terbaca $\\text{SU} = 3,0\\,\\text{mm}$ dan $\\text{SN} = 18$. Berapa tebal benda tersebut?"
+    ],
+    a2: "[TKA - Aplikasi] Seorang santri mengukur tebal satu buah koin logam dengan mikrometer sekrup dan mendapatkan $\\text{SU} = 2,5\\,\\text{mm}$ dan $\\text{SN} = 12$. Jika 10 koin identik ditumpuk, berapakah perkiraan tinggi tumpukan dalam satuan $\\text{cm}$?",
+    a3: "Nilai kesabaran (<em>shabr</em>) apa yang kamu rasakan saat mengoperasikan mikrometer sekrup yang sangat presisi?"
+  },
+  12: {
+    petunjuk: "1. Pastikan jarum neraca berada tepat di angka nol sebelum menimbang.<br/>2. Jumlahkan nilai lengan ratusan, puluhan, dan satuan.",
+    a1: [
+      "Mengapa kalibrasi titik nol wajib dilakukan sebelum menggunakan neraca Ohaus?",
+      "Lengan neraca Ohaus menunjukkan ratusan $= 200\\,\\text{g}$, puluhan $= 70\\,\\text{g}$, dan satuan $= 3,4\\,\\text{g}$. Hitung massa benda dalam $\\text{kg}$!"
+    ],
+    a2: "[TKA - Evaluasi] Santri A menimbang batu dengan neraca Ohaus dan mencatat $185,5\\,\\text{g}$. Santri B kemudian menyadari bahwa saat piringan kosong, jarum neraca sudah berada di angka $-1,5\\,\\text{g}$. Berapa massa sebenarnya batu tersebut?",
+    a3: "Bagaimana perasaanmu jika mendapati timbangan di pasar tidak dikalibrasi nol? Nilai Islam apa yang seharusnya dijaga?"
+  },
+  13: {
+    petunjuk: "1. Gunakan konversi $T(\\text{K}) = t(^\\circ\\text{C}) + 273,15$.<br/>2. Catat satuan waktu dalam sekon (s).",
+    a1: [
+      "Konversikan suhu $37^\\circ\\text{C}$ (suhu normal tubuh manusia) ke dalam skala Kelvin!",
+      "Sebutkan perbedaan ketelitian antara stopwatch analog dan stopwatch digital."
+    ],
+    a2: "[TKA - Kontekstual] Seorang santri mencatat waktu lari 100 meter dengan stopwatch digital sebesar $14,25\\,\\text{s}$, sedangkan temannya mencatat $14,50\\,\\text{s}$. Faktor manusia apa yang menyebabkan selisih $0,25\\,\\text{s}$ tersebut dan bagaimana cara menguranginya?",
+    a3: "Mengapa menghargai setiap detik waktu sangat ditekankan dalam QS. Al-Ashr maupun dalam eksperimen fisika?"
+  },
+  14: {
+    petunjuk: "1. Bedakan sumber kesalahan sistematis dan kesalahan acak.<br/>2. Tentukan solusi perbaikan untuk setiap kasus.",
+    a1: [
+      "Sebutkan 2 contoh penyebab kesalahan sistematis dan 2 contoh penyebab kesalahan acak!",
+      "Bagaimana cara meminimalisasi kesalahan acak dalam sebuah percobaan?"
+    ],
+    a2: "[TKA - Analisis] Kelompok 1 memperoleh hasil ukur panjang meja: 120,1 cm; 120,0 cm; 119,9 cm menggunakan mistar yang ujung nolnya aus 0,5 cm. Tentukan jenis kesalahan yang dominan terjadi dan jelaskan mengapa pengulangan 3 kali tidak menyelesaikannya!",
+    a3: "Sikap <em>tawadhu</em> apa yang bisa dipelajari dari fakta bahwa tidak ada alat ukur buatan manusia yang 100% bebas dari galat?"
+  },
+  15: {
+    petunjuk: "1. Gunakan $\\Delta x = \\frac{1}{2} \\times \\text{NST}$.<br/>2. Tulis laporan hasil ukur dalam format $x = (x_0 \\pm \\Delta x)\\,\\text{satuan}$.",
+    a1: [
+      "Hitung ketidakpastian mutlak ($\\Delta x$) pengukuran tunggal untuk jangka sorong ($\\text{NST} = 0,01\\,\\text{cm}$) dan mistar ($\\text{NST} = 0,1\\,\\text{cm}$)!",
+      "Sebuah kelereng diukur sekali dengan jangka sorong dan terbaca $1,42\\,\\text{cm}$. Tuliskan pelaporan lengkapnya!"
+    ],
+    a2: "[TKA - PGK] Hasil ukur tunggal tebal plat logam dengan mikrometer sekrup tertulis $x = (3,200 \\pm 0,005)\\,\\text{mm}$. Manakah nilai yang mungkin merupakan tebal sebenarnya plat logam tersebut?<br/>(1) $3,190\\,\\text{mm}$  |  (2) $3,198\\,\\text{mm}$  |  (3) $3,204\\,\\text{mm}$  |  (4) $3,210\\,\\text{mm}$",
+    a3: "Menurutmu, mengapa menyertakan tanda $\\pm \\Delta x$ membuat laporan ilmiah menjadi lebih jujur dan objektif?"
+  },
+  16: {
+    petunjuk: "1. Hitung nilai rata-rata $\\bar{x}$.<br/>2. Analisis tingkat penyebaran data untuk menilai kepresisian.",
+    a1: [
+      "Empat kali pengukuran waktu ayunan bandul menghasilkan: $2,0\\,\\text{s}$; $2,1\\,\\text{s}$; $1,9\\,\\text{s}$; dan $2,0\\,\\text{s}$. Hitung rata-ratanya ($\\bar{x}$)!",
+      "Apa yang dimaksud dengan <em>pengukuran yang presisi</em>?"
+    ],
+    a2: "[TKA - Analisis] Tim X mendapat data diameter pipa: 2,50; 2,51; 2,49 cm. Tim Y mendapat data: 2,30; 2,70; 2,50 cm. Jika nilai sebenarnya adalah 2,50 cm, bandingkan akurasi dan presisi kedua tim tersebut!",
+    a3: "Mengapa mengulang percobaan dengan sabar (<em>shabr</em>) sangat bernilai dalam memperoleh data yang dapat dipercaya?"
+  },
+  17: {
+    petunjuk: "1. Gunakan $\\text{KSR} = \\frac{\\Delta x}{\\bar{x}} \\times 100\\%$.<br/>2. Tentukan jumlah AP yang berhak dilaporkan (0,1%→4 AP, 1%→3 AP, 10%→2 AP).",
+    a1: [
+      "Sebuah pengukuran massa dilaporkan $m = (50,0 \\pm 0,5)\\,\\text{g}$. Hitung nilai ketidakpastian relatif (KSR)-nya!",
+      "Mengapa KSR jauh lebih baik daripada $\\Delta x$ untuk membandingkan ketelitian dua alat ukur yang berbeda besaran?"
+    ],
+    a2: "[TKA - TKA] Dari hasil pengolahan data didapatkan $\\bar{x} = 12,345\\,\\text{cm}$ dengan $\\text{KSR} = 0,8\\%$. Berapa angka penting yang berhak dilaporkan dan bagaimana penulisan hasil akhirnya?",
+    a3: "Apa hal baru yang kamu pahami tentang hubungan antara persentase kesalahan (KSR) dan jumlah angka penting?"
+  },
+  18: {
+    petunjuk: "1. Tentukan sumbu X (variabel bebas) dan sumbu Y (variabel terikat).<br/>2. Hitung gradien $m = \\frac{y_2 - y_1}{x_2 - x_1}$.",
+    a1: [
+      "Sebuah garis lurus melalui titik $(1, 5)$ dan $(4, 14)$. Hitung gradien ($m$) garis tersebut!",
+      "Mengapa dalam mengolah data eksperimen kita menarik garis <em>best-fit</em> (rata-rata), bukan menghubungkan titik secara zig-zag?"
+    ],
+    a2: "[TKA - Interpretasi Grafik] Pada grafik jarak $s$ (sumbu-$y$, meter) terhadap waktu $t$ (sumbu-$x$, sekon) dari gerak sebuah sepeda, diperoleh gradien $m = 4,5$. Jelaskan makna fisis dari angka $4,5$ tersebut dan tentukan jarak tempuh sepeda pada detik ke-10!",
+    a3: "Mengapa kemampuan menyajikan data dalam bentuk grafik penting untuk menyampaikan informasi secara jelas kepada orang lain?"
+  },
+  19: {
+    petunjuk: "1. Periksa kelengkapan struktur laporan praktikum.<br/>2. Evaluasi sikap kejujuran ilmiah dalam pelaporan.",
+    a1: [
+      "Tuliskan secara urut 6 komponen utama dalam sebuah laporan praktikum fisika!",
+      "Mengapa bagian 'Alat, Bahan, & Prosedur' harus ditulis dengan jelas?"
+    ],
+    a2: "[TKA - Studi Kasus] Saat mengukur massa jenis kuningan (nilai referensi $8,5\\,\\text{g/cm}^3$), kelompokmu memperoleh $7,9\\,\\text{g/cm}^3$. Tuliskan 2 kemungkinan sumber kesalahan eksperimen yang masuk akal dan jelaskan cara mengoreksinya pada laporan tanpa memalsukan data!",
+    a3: "Bagaimana pembagian tugas dan kerja sama tim kelompokmu selama menyusun proyek pengukuran? Apa yang perlu diperbaiki?"
+  },
+  20: {
+    petunjuk: "1. Kerjakan soal review Bab 1 secara mandiri.<br/>2. Identifikasi submateri yang sudah dikuasai dan yang perlu diulang.",
+    a1: [
+      "Sebutkan pasangan dimensi yang benar untuk: (a) Kecepatan, (b) Gaya, (c) Energi!",
+      "Tentukan alat ukur paling tepat untuk mengukur: (a) tebal kertas, (b) diameter dalam pipa, (c) massa batu."
+    ],
+    a2: "[TKA - Terpadu] Sebuah balok kayu panjangnya $10,0\\,\\text{cm}$, lebarnya $4,0\\,\\text{cm}$, dan tingginya $2,5\\,\\text{cm}$, diukur massanya sebesar $80,0\\,\\text{g}$. Hitung massa jenis balok dalam satuan $\\text{kg/m}^3$ dan nyatakan dalam notasi ilmiah!",
+    a3: "Submateri Bab 1 mana yang paling kamu kuasai? Submateri mana yang masih perlu kamu latih sebelum menghadapi SAS Ganjil?"
+  },
+
+  // ======================== BAB 2: USAHA & ENERGI (P21–P30) ========================
+  21: {
+    petunjuk: "1. Gunakan $W = F \\cdot s \\cdot \\cos\\theta$.<br/>2. Perhatikan sudut antara arah gaya dan arah perpindahan.",
+    a1: [
+      "Kapan suatu gaya dikatakan menghasilkan usaha bernilai: (a) positif, (b) negatif, dan (c) nol?",
+      "Sebuah koper ditarik dengan gaya $50\\,\\text{N}$ membentuk sudut $60^\\circ$ terhadap lantai mendatar sejauh $6\\,\\text{m}$. Hitung usahanya! ($\\cos 60^\\circ = 0,5$)"
+    ],
+    a2: "[TKA - Penalaran] Seorang petugas masjid mendorong lemari buku dengan gaya $100\\,\\text{N}$ selama 5 menit hingga berkeringat, tetapi lemari tersebut tidak bergerak sedikit pun. Apakah usaha yang dilakukan bernilai $0\\,\\text{J}$ atau positif? Berikan alasan ilmiahnya!",
+    a3: "Bagaimana analogi 'usaha = gaya × perpindahan searah' dapat menginspirasi cara kita belajar dan beribadah di pesantren?"
+  },
+  22: {
+    petunjuk: "1. Jumlahkan usaha dari setiap gaya.<br/>2. Untuk grafik $F$–$s$, hitung luas daerah di bawah kurva.",
+    a1: [
+      "Gaya $F_1 = 35\\,\\text{N}$ ke kanan dan $F_2 = 15\\,\\text{N}$ ke kiri bekerja pada kotak yang berpindah $6\\,\\text{m}$ ke kanan. Hitung usaha totalnya!",
+      "Apa arti fisis jika luas daerah grafik $F$–$s$ berada di bawah sumbu-$s$ (bernilai negatif)?"
+    ],
+    a2: "[TKA - Grafik] Gaya dorong pada troli berubah secara linear dari $10\\,\\text{N}$ pada $s = 0\\,\\text{m}$ menjadi $30\\,\\text{N}$ pada $s = 8\\,\\text{m}$ (membentuk trapesium). Hitung usaha total yang dilakukan pada troli tersebut!",
+    a3: "Apa makna kerja sama (sinergi) dari konsep resultan usaha beberapa gaya yang searah?"
+  },
+  23: {
+    petunjuk: "1. Gunakan $E_k = \\frac{1}{2} m v^2$.<br/>2. Perhatikan pengaruh pangkat kuadrat pada kecepatan ($v^2$).",
+    a1: [
+      "Sebuah bola bermassa $0,5\\,\\text{kg}$ ditendang hingga melaju $10\\,\\text{m/s}$. Hitung energi kinetik bola tersebut!",
+      "Bandingkan energi kinetik dua benda bermassa sama jika benda B bergerak 2 kali lebih cepat daripada benda A."
+    ],
+    a2: "[TKA - Perbandingan] Sebuah truk bermassa $4\\,\\text{ton}$ melaju dengan kelajuan $10\\,\\text{m/s}$, sedangkan sebuah mobil bermassa $1\\,\\text{ton}$ melaju dengan kelajuan $20\\,\\text{m/s}$. Kendaraan manakah yang memiliki energi kinetik lebih besar? Buktikan dengan perhitungan!",
+    a3: "Bagaimana kamu menyikapi batas kecepatan berkendara setelah mengetahui energi kinetik meningkat secara kuadrat terhadap kecepatan?"
+  },
+  24: {
+    petunjuk: "1. Terapkan Teorema Usaha–Energi Kinetik: $W = \\frac{1}{2}m(v_2^2 - v_1^2)$.<br/>2. Gunakan satuan SI (kg, m/s, Joule).",
+    a1: [
+      "Tuliskan bunyi Teorema Usaha–Energi Kinetik dengan bahasamu sendiri!",
+      "Sebuah benda $4\\,\\text{kg}$ bergerak $2\\,\\text{m/s}$ lalu diberi usaha sehingga kelajuannya menjadi $6\\,\\text{m/s}$. Hitung usaha totalnya!"
+    ],
+    a2: "[TKA - Kontekstual] Seorang santri mengayuh sepeda (massa total $50\\,\\text{kg}$) dengan kelajuan $6\\,\\text{m/s}$, lalu mengerem hingga berhenti dalam jarak $9\\,\\text{m}$. Hitung besar gaya pengereman rata-rata yang bekerja pada sepeda!",
+    a3: "Refleksikan QS. Ar-Ra'd: 11 — usaha apa yang sedang kamu lakukan hari ini untuk mengubah keadaan belajarmu menjadi lebih baik?"
+  },
+  25: {
+    petunjuk: "1. Gunakan $E_p = m g h$.<br/>2. Tentukan titik acuan ketinggian ($h = 0$) dengan jelas.",
+    a1: [
+      "Sebutkan 3 faktor yang memengaruhi besarnya energi potensial gravitasi suatu benda!",
+      "Sebuah pot bunga bermassa $2\\,\\text{kg}$ diletakkan di balkon lantai 2 setinggi $5\\,\\text{m}$ ($g = 10\\,\\text{m/s}^2$). Hitung energi potensialnya!"
+    ],
+    a2: "[TKA - Kontekstual] Mesin pompa mengisi tandon air di menara pesantren setinggi $10\\,\\text{m}$. Jika massa air yang disimpan $2000\\,\\text{kg}$ ($g = 10\\,\\text{m/s}^2$), berapa usaha minimum melawan gravitasi yang telah dilakukan pompa?",
+    a3: "Potensi (<em>energy</em>) apa yang Allah titipkan dalam dirimu saat ini yang ingin kamu manfaatkan untuk kebaikan umat?"
+  },
+  26: {
+    petunjuk: "1. Gunakan Hukum Hooke $F = k \\Delta x$.<br/>2. Hitung energi potensial pegas dengan $E_{pp} = \\frac{1}{2} k (\\Delta x)^2$.",
+    a1: [
+      "Sebuah pegas bertambah panjang $5\\,\\text{cm}$ ($0,05\\,\\text{m}$) ketika ditarik gaya $15\\,\\text{N}$. Berapa konstanta pegasnya?",
+      "Jelaskan makna fisis jika sebuah pegas memiliki nilai konstanta $k$ yang sangat besar!"
+    ],
+    a2: "[TKA - Analisis] Dua pegas A ($k = 100\\,\\text{N/m}$) dan B ($k = 400\\,\\text{N/m}$) sama-sama diregangkan sejauh $0,1\\,\\text{m}$. Berapa perbandingan energi potensial pegas A terhadap pegas B?",
+    a3: "Apa pelajaran kehidupan yang dapat diambil dari sifat elastis pegas saat ditekan beban?"
+  },
+  27: {
+    petunjuk: "1. Gunakan $E_{p1} + E_{k1} = E_{p2} + E_{k2}$.<br/>2. Anggap lintasan licin (gesekan diabaikan).",
+    a1: [
+      "Saat sebuah benda dilempar vertikal ke atas, di titik manakah energi kinetiknya minimum dan energi potensialnya maksimum?",
+      "Sebuah kelapa jatuh dari ketinggian $5\\,\\text{m}$ ($g = 10\\,\\text{m/s}^2$). Hitung kelajuannya tepat saat menyentuh tanah!"
+    ],
+    a2: "[TKA - Penalaran] Sebuah bola bermassa $0,5\\,\\text{kg}$ dilepas dari puncak bidang miring licin setinggi $8\\,\\text{m}$. Hitung kelajuan bola ketika berada pada ketinggian $3\\,\\text{m}$ dari dasar ($g = 10\\,\\text{m/s}^2$)!",
+    a3: "Bagaimana hukum kekekalan energi mekanik membuatmu semakin mengagumi keteraturan ciptaan Allah SWT?"
+  },
+  28: {
+    petunjuk: "1. Bedakan gaya konservatif dan non-konservatif.<br/>2. Gunakan $W_{\\text{gesek}} = E_{m2} - E_{m1}$.",
+    a1: [
+      "Berikan masing-masing 2 contoh gaya konservatif dan gaya non-konservatif!",
+      "Ke dalam bentuk energi apa sajakah energi mekanik berubah akibat adanya gaya gesek?"
+    ],
+    a2: "[TKA - Aplikasi] Sebuah kotak $2\\,\\text{kg}$ meluncur dari keadaan diam di puncak bidang miring kasar setinggi $5\\,\\text{m}$ ($g = 10\\,\\text{m/s}^2$) dan tiba di kaki bidang dengan kelajuan $8\\,\\text{m/s}$. Hitung besar energi mekanik yang hilang akibat gesekan!",
+    a3: "Kebiasaan buruk apa yang berfungsi seperti 'gaya gesek' yang menghambat semangat belajar dan ibadahmu? Bagaimana menguranginya?"
+  },
+  29: {
+    petunjuk: "1. Gunakan $P = \\frac{W}{t} = F \\cdot v$.<br/>2. Gunakan $\\eta = \\frac{P_{\\text{out}}}{P_{\\text{in}}} \\times 100\\%$.",
+    a1: [
+      "Dua orang santri mengangkat kotak yang sama ke lantai 2. Santri A butuh 20 detik, Santri B butuh 40 detik. Siapa yang dayanya lebih besar? Jelaskan!",
+      "Mengapa efisiensi mesin di dunia nyata tidak pernah mencapai $100\\%$?"
+    ],
+    a2: "[TKA - Aplikasi] Sebuah motor listrik menerima daya masukan $400\\,\\text{W}$ dan memiliki efisiensi $75\\%$. Berapa daya keluaran berguna motor tersebut dan berapa daya yang terbuang menjadi panas?",
+    a3: "Bagaimana cara menerapkan prinsip efisiensi (tidak mubazir sesuai QS. Al-Isra: 27) dalam penggunaan waktumu di pesantren?"
+  },
+  30: {
+    petunjuk: "1. Gunakan $E = P(\\text{kW}) \\times t(\\text{jam})$.<br/>2. Hitung estimasi biaya listrik per bulan (30 hari).",
+    a1: [
+      "Sebuah setrika listrik berdaya $300\\,\\text{W}$ digunakan selama $2\\,\\text{jam/hari}$. Berapa kWh energi yang digunakan dalam 10 hari?",
+      "Mengapa satuan tagihan listrik PLN menggunakan kWh, bukan Joule?"
+    ],
+    a2: "[TKA - Audit Energi] Sebuah ruang kelas memiliki 4 lampu LED @ $15\\,\\text{W}$ dan 2 kipas angin @ $50\\,\\text{W}$ yang menyala $6\\,\\text{jam/hari}$ selama 25 hari sekolah dalam sebulan. Jika tarif listrik Rp1.500/kWh, hitung total biaya listrik ruang kelas tersebut dalam sebulan!",
+    a3: "Komitmen nyata apa yang akan kamu mulai hari ini untuk menghemat listrik di kamar asrama atau kelas?"
+  },
+
+  // ======================== BAB 3: ENERGI TERBARUKAN (P31–P40) ========================
+  31: {
+    petunjuk: "1. Bandingkan karakteristik energi fosil dan energi hijau.<br/>2. Kaitkan dengan tanggung jawab menjaga bumi.",
+    a1: [
+      "Jelaskan perbedaan mendasar antara energi terbarukan dan energi tak terbarukan dari segi ketersediaan dan dampak lingkungannya!",
+      "Mengapa minyak bumi dan batubara membutuhkan waktu jutaan tahun untuk terbentuk?"
+    ],
+    a2: "[TKA - PGK] Manakah pernyataan yang BENAR mengenai transisi energi global?<br/>(1) Energi fosil akan habis jika terus dieksploitasi.<br/>(2) Energi terbarukan menghasilkan emisi karbon lebih rendah.<br/>(3) Penggunaan energi surya dan angin dilarang dalam konsep pembangunan berkelanjutan.<br/>(4) Diversifikasi energi meningkatkan ketahanan energi suatu negara.",
+    a3: "Bagaimana peran santri dalam mengamalkan larangan berbuat kerusakan di muka bumi (QS. Al-A'raf: 56) terkait penggunaan energi?"
+  },
+  32: {
+    petunjuk: "1. Jelaskan alur efek rumah kaca.<br/>2. Identifikasi aktivitas penyumbang emisi karbon.",
+    a1: [
+      "Tuliskan 3 gas rumah kaca utama yang berperan dalam pemanasan global!",
+      "Apa dampak kenaikan suhu rata-rata bumi terhadap daerah pesisir seperti kota Makassar?"
+    ],
+    a2: "[TKA - Penalaran] Bandingkan dua skenario: (A) seluruh siswa ke sekolah menggunakan sepeda motor pribadi berbahan bakar bensin, (B) menggunakan sepeda atau transportasi umum. Analisislah dampaknya terhadap jejak karbon dan kualitas udara sekitar sekolah!",
+    a3: "Satu kebiasaan harian apa yang dapat kamu ubah mulai besok untuk mengurangi jejak karbon pribadimu?"
+  },
+  33: {
+    petunjuk: "1. Pahami prinsip efek fotovoltaik pada sel surya.<br/>2. Gunakan $\\eta = \\frac{P_{\\text{out}}}{I \\cdot A} \\times 100\\%$.",
+    a1: [
+      "Apa fungsi komponen <em>inverter</em> dan <em>baterai</em> pada sistem PLTS di rumah atau masjid?",
+      "Sebutkan satu kelebihan dan satu keterbatasan utama pembangkit listrik tenaga surya (PLTS)!"
+    ],
+    a2: "[TKA - TKA] Atap masjid pesantren akan dipasangi panel surya dengan intensitas cahaya rata-rata $800\\,\\text{W/m}^2$ dan efisiensi panel $25\\%$. Jika dibutuhkan daya listrik keluaran $1000\\,\\text{W}$, berapa luas total panel surya ($\text{m}^2$) yang diperlukan?",
+    a3: "Bagaimana cahaya matahari yang menyinari bumi setiap hari mengingatkanmu akan luasnya rahmat Allah SWT?"
+  },
+  34: {
+    petunjuk: "1. Gunakan hubungan daya angin $P = \\frac{1}{2} \\rho A v^3$.<br/>2. Perhatikan pentingnya pemilihan lokasi turbin angin.",
+    a1: [
+      "Jelaskan perubahan bentuk energi yang terjadi secara berurutan pada turbin angin (PLTB)!",
+      "Mengapa bilah turbin angin PLTB Sidrap dibuat sangat panjang dan dipasang tinggi di atas bukit?"
+    ],
+    a2: "[TKA - Perbandingan] Lokasi X memiliki kecepatan angin rata-rata $4\\,\\text{m/s}$, sedangkan lokasi Y memiliki kecepatan angin rata-rata $6\\,\\text{m/s}$. Jika dipasang turbin angin yang identik, berapa kali lipat daya angin di lokasi Y dibandingkan lokasi X?",
+    a3: "Pelajaran tadabbur apa yang kamu petik dari QS. Al-Baqarah: 164 tentang pergerakan angin bagi kehidupan manusia?"
+  },
+  35: {
+    petunjuk: "1. Gunakan rumus daya air $P = \\eta \\rho g Q h$.<br/>2. Gunakan $\\rho = 1000\\,\\text{kg/m}^3$ dan $g = 10\\,\\text{m/s}^2$.",
+    a1: [
+      "Apa perbedaan skala antara PLTA besar dan Pembangkit Listrik Tenaga Mikrohidro (PLTMH)?",
+      "Sebutkan 2 besaran fisis utama sungai yang menentukan besar kecilnya potensi daya PLTMH!"
+    ],
+    a2: "[TKA - TKA] Sebuah desa memiliki aliran sungai dengan tinggi jatuh efektif $5\\,\\text{m}$ dan debit $0,4\\,\\text{m}^3/\\text{s}$. Jika efisiensi turbin–generator adalah $60\\%$, hitung daya listrik yang dihasilkan! Apakah cukup untuk menyalakan 100 rumah jika tiap rumah butuh $100\\,\\text{W}$?",
+    a3: "Mengapa menjaga kelestarian hutan di hulu sungai sangat menentukan keberlanjutan listrik dari PLTA/PLTMH?"
+  },
+  36: {
+    petunjuk: "1. Pahami siklus uap panas bumi pada PLTP.<br/>2. Bandingkan kestabilan PLTP dengan PLTS/PLTB.",
+    a1: [
+      "Mengapa air hasil kondensasi uap di PLTP harus diinjeksikan kembali ke dalam perut bumi?",
+      "Mengapa Indonesia disebut memiliki potensi energi panas bumi yang sangat melimpah?"
+    ],
+    a2: "[TKA - Evaluasi] Suatu wilayah pegunungan vulkanik memerlukan listrik stabil 24 jam untuk rumah sakit daerah. Bandingkan pilihan antara PLTS, PLTB, dan PLTP. Manakah yang paling tepat dijadikan pembangkit utama (<em>base-load</em>) dan mengapa?",
+    a3: "Hikmah apa yang kamu lihat dari kenyataan bahwa jalur gunung berapi (<em>Ring of Fire</em>) juga menyimpan anugerah energi bersih bagi bangsa Indonesia?"
+  },
+  37: {
+    petunjuk: "1. Pahami proses fermentasi anaerob (tanpa oksigen).<br/>2. Rancang pemanfaatan limbah organik pesantren.",
+    a1: [
+      "Apa yang dimaksud dengan <em>fermentasi anaerob</em> dalam pembuatan biogas?",
+      "Selain gas metana ($\\text{CH}_4$) untuk memasak, produk sampingan apa yang dihasilkan biodigester?"
+    ],
+    a2: "[TKA - Desain] Gambarkan secara sederhana skema alur pengolahan sampah organik dapur pesantren menjadi energi memasak di dalam <em>biodigester</em>, lengkap dengan label: (1) tempat masuk limbah, (2) ruang fermentasi anaerob, (3) pipa gas $\\text{CH}_4$, dan (4) saluran pupuk organik!",
+    a3: "Bagaimana konsep mengubah limbah menjadi energi bermanfaat mencerminkan akhlak Islam yang penuh berkah?"
+  },
+  38: {
+    petunjuk: "1. Evaluasi peluang efisiensi energi di sekolah/asrama.<br/>2. Susun ide kampanye <em>Green Pesantren</em>.",
+    a1: [
+      "Jelaskan perbedaan antara <em>konservasi energi</em> dan <em>pencarian sumber energi baru</em>!",
+      "Mengapa desain jendela lebar dan ventilasi silang dapat menurunkan konsumsi listrik gedung?"
+    ],
+    a2: "[TKA - Aksi Nyata] Buatlah rancangan slogan dan 3 poin aksi nyata untuk poster kampanye 'Green Pesantren SMAS Buq'atun Mubarakah' yang dapat ditempel di ruang kelas atau kamar asrama!",
+    a3: "Menurutmu, mana yang lebih menantang: memasang teknologi hemat energi atau mengubah perilaku manusia agar disiplin hemat energi?"
+  },
+  39: {
+    petunjuk: "1. Pilih satu ide purwarupa energi terbarukan.<br/>2. Lengkapi analisis bahan, cara kerja, dan manfaat.",
+    a1: [
+      "Tuliskan judul ide purwarupa energi terbarukan kelompokmu serta perubahan bentuk energi yang terjadi di dalamnya!",
+      "Sebutkan minimal 3 alat/bahan ramah lingkungan atau barang bekas yang digunakan."
+    ],
+    a2: "[TKA - Evaluasi Proyek] Jika purwarupa energi terbarukan kelompokmu diuji pada malam hari atau saat cuaca mendung, apakah alat tersebut masih bisa berfungsi? Jelaskan kelemahan desainmu dan usulkan satu solusi penyempurnaan!",
+    a3: "Hal paling berharga apa yang kamu pelajari dari proses bekerja sama merancang solusi energi masa depan?"
+  },
+  40: {
+    petunjuk: "1. Refleksikan keterkaitan Bab 1, Bab 2, dan Bab 3.<br/>2. Kerjakan soal sintesis terpadu persiapan SAS Genap.",
+    a1: [
+      "Tuliskan rumus kunci masing-masing satu dari: (a) Bab 1 Pengukuran, (b) Bab 2 Usaha & Energi, dan (c) Bab 3 Energi Terbarukan!",
+      "Mengapa keterampilan mengukur (Bab 1) tetap dibutuhkan saat memasang panel surya atau turbin angin (Bab 3)?"
+    ],
+    a2: "[TKA - Sintesis] Sebuah sekolah memasang PLTS berdaya keluaran $1000\\,\\text{W}$ yang bekerja efektif selama $5\\,\\text{jam/hari}$. Hitung total energi listrik yang dihasilkan dalam 1 bulan (30 hari) dalam satuan kWh, dan hitung penghematan biaya jika tarif listrik Rp1.500/kWh!",
+    a3: "Setelah menyelesaikan 40 pertemuan Fisika Kelas X tahun ini, ilmu dan akhlak apa yang paling membekas dalam dirimu? Tuliskan ucapan syukur dan targetmu di kelas XI!"
+  }
+};
     
 function buildDocContent(type, t) {
   if (type === 'modul') {
@@ -2333,33 +2705,59 @@ function buildDocContent(type, t) {
   }
   
   // JIKA TIPE ADALAH LKPD
+  const dl = MODUL_DEEP_LEARNING_DB[t.p] || {
+    tp: `Santri mampu memahami dan menerapkan konsep ${t.topic}.`
+  };
+  const lkpd = LKPD_DB[t.p] || {
+    petunjuk: "1. Bacalah Tujuan Pembelajaran dengan saksama.<br/>2. Kerjakan Aktivitas 1 dan 2 secara jujur dan teliti.<br/>3. Tuliskan refleksi pribadi pada Aktivitas 3.",
+    a1: [`Jelaskan konsep utama dari materi ${t.topic}!`, `Tuliskan persamaan kunci dari ${t.topic} beserta keterangan simbolnya.`],
+    a2: `[TKA] Analisislah satu contoh penerapan ${t.topic} di lingkungan pesantren atau kehidupan sehari-hari!`,
+    a3: `Apa hikmah atau pelajaran bermakna yang kamu peroleh dari materi ${t.topic} hari ini?`
+  };
+
   return `
     ${buildKopSuratHTML()}
-    <div style="font-family:Arial,sans-serif; font-size:12.5px; line-height:1.6;">
-      <h2 style="text-align:center; color:#064e3b; font-size:16px; text-decoration:underline; margin-bottom:12px;">LEMBAR KERJA PESERTA DIDIK (LKPD) — PERTEMUAN ${t.p}</h2>
-      <table style="width:100%; border:1px solid #94a3b8; border-collapse:collapse; margin-bottom:14px; font-size:12px;">
-        <tr><td style="padding:6px; border:1px solid #94a3b8; width:50%;"><strong>Nama/Kelompok:</strong> ......................................</td><td style="padding:6px; border:1px solid #94a3b8;"><strong>Kelas:</strong> X-....</td></tr>
-        <tr><td colspan="2" style="padding:6px; border:1px solid #94a3b8;"><strong>Judul Kegiatan:</strong> ${t.topic} (${t.bab})</td></tr>
+    <div style="font-family:Arial,sans-serif; font-size:12px; line-height:1.55; color:#1e293b;">
+      <h2 style="text-align:center; color:#064e3b; font-size:15.5px; text-decoration:underline; margin-bottom:2px;">LEMBAR KERJA PESERTA DIDIK (LKPD) — PERTEMUAN ${t.p}</h2>
+      <p style="text-align:center; margin-top:0; font-size:11.5px; color:#475569;"><strong>${t.bab.toUpperCase()} (${t.sem}) : ${t.topic}</strong></p>
+
+      <table style="width:100%; border:1px solid #94a3b8; border-collapse:collapse; margin-bottom:12px; font-size:11.5px;">
+        <tr>
+          <td style="padding:6px 8px; border:1px solid #94a3b8; width:55%;"><strong>Nama / Kelompok:</strong> ................................................</td>
+          <td style="padding:6px 8px; border:1px solid #94a3b8; width:20%;"><strong>Kelas:</strong> X-....</td>
+          <td style="padding:6px 8px; border:1px solid #94a3b8; width:25%;"><strong>Tanggal:</strong> ................</td>
+        </tr>
       </table>
-      <p><strong>A. Tujuan:</strong> Memahami dan menerapkan konsep <em>${t.topic}</em> secara jujur dan teliti.</p>
-      <p><strong>B. Dasar Teori Singkat:</strong> ${t.materi} Persamaan: ${t.rumus}</p>
-      <p><strong>C. Langkah Kerja:</strong><br/>
-        1. Siapkan alat tulis/alat praktikum sesuai petunjuk guru.<br/>
-        2. Lakukan pengamatan dan catat hasil pada tabel di bawah ini secara jujur.<br/>
-        3. Lakukan analisis perhitungan menggunakan satuan SI yang tepat.</p>
-      <p><strong>D. Tabel Data Pengamatan:</strong></p>
-      <table style="width:100%; border:1px solid #334155; border-collapse:collapse; text-align:center; margin-bottom:14px;">
-        <thead style="background:#ecfdf5;">
-          <tr><th style="border:1px solid #334155; padding:6px;">No</th><th style="border:1px solid #334155; padding:6px;">Besaran / Parameter</th><th style="border:1px solid #334155; padding:6px;">Hasil Pengukuran</th><th style="border:1px solid #334155; padding:6px;">Satuan SI</th></tr>
-        </thead>
-        <tbody>
-          <tr><td style="border:1px solid #334155; padding:12px;">1</td><td style="border:1px solid #334155;"></td><td style="border:1px solid #334155;"></td><td style="border:1px solid #334155;"></td></tr>
-          <tr><td style="border:1px solid #334155; padding:12px;">2</td><td style="border:1px solid #334155;"></td><td style="border:1px solid #334155;"></td><td style="border:1px solid #334155;"></td></tr>
-        </tbody>
-      </table>
-      <p><strong>E. Pertanyaan Analisis & Kesimpulan:</strong><br/>
-        1. Apa hubungan antara hasil percobaan dengan nilai kepesantrenan <em>"${t.nilaiIslam}"</em>?<br/>
-        2. Tuliskan kesimpulan utama kelompok Anda!</p>
+
+      <div style="background:#ecfdf5; border:1px solid #a7f3d0; padding:8px 12px; border-radius:6px; margin-bottom:10px;">
+        <p style="margin:2px 0;"><strong>Tujuan Pembelajaran:</strong> ${dl.tp}</p>
+        <p style="margin:2px 0; font-size:11px; color:#065f46;"><strong>Integrasi Nilai Kepesantrenan:</strong> <em>${t.nilaiIslam}</em></p>
+      </div>
+
+      <div style="background:#f8fafc; border-left:4px solid #064e3b; padding:7px 12px; margin-bottom:12px;">
+        <strong>Petunjuk Pengerjaan:</strong><br/>${lkpd.petunjuk}
+      </div>
+
+      <h3 style="background:#064e3b; color:#ffffff; padding:4px 10px; font-size:12px; margin:12px 0 6px 0;">AKTIVITAS 1: PEMAHAMAN KONSEP DASAR</h3>
+      <ol style="margin:4px 0 8px 18px; padding:0;">
+        ${lkpd.a1.map(item => `<li style="margin-bottom:6px;">${item}</li>`).join('')}
+      </ol>
+      <div style="border:1px dashed #94a3b8; height:72px; border-radius:4px; padding:4px 8px; font-size:10px; color:#94a3b8; margin-bottom:10px;">Ruang Jawaban Aktivitas 1:</div>
+
+      <h3 style="background:#d97706; color:#ffffff; padding:4px 10px; font-size:12px; margin:12px 0 6px 0;">AKTIVITAS 2: APLIKASI BERSTANDAR TKA (HOTS)</h3>
+      <div style="background:#fffbeb; border:1px solid #fcd34d; padding:8px 12px; border-radius:4px; margin-bottom:8px;">
+        ${lkpd.a2}
+      </div>
+      <div style="border:1px dashed #d97706; height:84px; border-radius:4px; padding:4px 8px; font-size:10px; color:#b45309; margin-bottom:10px;">Ruang Jawaban / Penyelesaian Aktivitas 2:</div>
+
+      <h3 style="background:#047857; color:#ffffff; padding:4px 10px; font-size:12px; margin:12px 0 6px 0;">AKTIVITAS 3: REFLEKSI SANTRI</h3>
+      <p style="margin:4px 0 6px 0;">${lkpd.a3}</p>
+      <div style="border:1px dashed #047857; height:58px; border-radius:4px; padding:4px 8px; font-size:10px; color:#047857; margin-bottom:10px;">Catatan Refleksi Pribadi:</div>
+
+      <div style="margin-top:16px; display:flex; justify-content:space-between; font-size:11px; border-top:1px solid #cbd5e1; padding-top:8px;">
+        <span>Paraf Orang Tua / Wali: __________________</span>
+        <span>Nilai Guru: <strong>________</strong></span>
+      </div>
     </div>
   `;
 }
