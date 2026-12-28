@@ -963,92 +963,536 @@
       `;
     }
 
-    function buildDocContent(type, t) {
-      if (type === 'modul') {
-        return `
-          ${buildKopSuratHTML()}
-          <div style="font-family:Arial,sans-serif; font-size:12.5px; line-height:1.6;">
-            <h2 style="text-align:center; color:#064e3b; font-size:16px; text-decoration:underline; margin-bottom:14px;">MODUL AJAR KURIKULUM MERDEKA — PERTEMUAN ${t.p}</h2>
-            <h3 style="background:#ecfdf5; padding:6px 10px; color:#064e3b; font-size:13px;">I. INFORMASI UMUM</h3>
-            <table style="width:100%; font-size:12px; margin-bottom:12px;">
-              <tr><td style="width:180px;"><strong>Penyusun</strong></td><td>: Asbar, S.Pd., Gr.</td></tr>
-              <tr><td><strong>Satuan Pendidikan</strong></td><td>: SMAS Buq'atun Mubarakah - PP Darul Aman</td></tr>
-              <tr><td><strong>Fase / Kelas / Semester</strong></td><td>: Fase E / X / ${t.sem}</td></tr>
-              <tr><td><strong>Bab / Topik</strong></td><td>: ${t.bab} — ${t.topic}</td></tr>
-              <tr><td><strong>Alokasi Waktu</strong></td><td>: ${t.alokasi} (${t.bulan})</td></tr>
-              <tr><td><strong>Profil Pelajar & Nilai</strong></td><td>: Bernalar Kritis, Mandiri, Gotong Royong • <em>${t.nilaiIslam}</em></td></tr>
-              <tr><td><strong>Model Pembelajaran</strong></td><td>: Problem Based Learning (PBL) / Discovery Learning</td></tr>
-            </table>
-            <h3 style="background:#ecfdf5; padding:6px 10px; color:#064e3b; font-size:13px;">II. KOMPONEN INTI</h3>
-            <p><strong>A. Tujuan Pembelajaran:</strong> Santri mampu menganalisis konsep <em>${t.topic}</em>, menggunakan persamaan fisika secara tepat (${t.rumus}), serta mengaitkannya dengan nilai kepesantrenan.</p>
-            <p><strong>B. Pemahaman Bermakna:</strong> ${t.materi}</p>
-            <p><strong>C. Kegiatan Pembelajaran:</strong><br/>
-              1. <em>Pendahuluan (10 menit):</em> Salam, doa bersama, tadabbur ayat terkait, apersepsi.<br/>
-              2. <em>Inti (65 menit):</em> Orientasi masalah, penyelidikan kelompok menggunakan LKPD Pertemuan ${t.p}, diskusi dan presentasi.<br/>
-              3. <em>Penutup (15 menit):</em> Penguatan konsep oleh guru, kuis TKA singkat, refleksi, dan doa penutup.</p>
-            <p><strong>D. Asesmen:</strong> Asesmen formatif (observasi diskusi & LKPD) dan tes TKA (PG, PGK, MCMA, Menjodohkan).</p>
-            <div style="margin-top:32px; display:flex; justify-content:flex-end;">
-              <div style="text-align:center; width:220px;">
-                <p style="margin:0;">Makassar, ${new Date().toLocaleDateString('id-ID', {day:'numeric',month:'long',year:'numeric'})}</p>
-                <p style="margin:2px 0 44px 0;">Guru Fisika,</p>
-                <p style="margin:0; font-weight:bold; text-decoration:underline;">Asbar, S.Pd., Gr.</p>
-              </div>
-            </div>
-          </div>
-        `;
-      }
-      if (type === 'bahan') {
-        return `
-          ${buildKopSuratHTML()}
-          <div style="font-family:Arial,sans-serif; font-size:12.5px; line-height:1.65;">
-            <h2 style="text-align:center; color:#064e3b; font-size:16px; text-decoration:underline; margin-bottom:14px;">BAHAN AJAR SANTRI — PERTEMUAN ${t.p}</h2>
-            <p><strong>${t.bab} (${t.sem})</strong> — Topik: <strong>${t.topic}</strong></p>
-            <div style="background:#fffbeb; border-left:4px solid #d97706; padding:10px 14px; margin:12px 0;">
-              <strong>Integrasi Nilai Kepesantrenan:</strong> ${t.nilaiIslam}
-            </div>
-            <h3 style="color:#064e3b; font-size:13.5px;">1. Uraian Materi Lengkap</h3>
-            <p>${t.materi}</p>
-            <h3 style="color:#064e3b; font-size:13.5px;">2. Persamaan Kunci & Simbol Fisika</h3>
-            <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:12px; text-align:center; font-size:15px; margin:10px 0;">
-              ${t.rumus}
-            </div>
-            <h3 style="color:#064e3b; font-size:13.5px;">3. Contoh Aplikasi & Latihan TKA</h3>
-            <p>Diskusikan bersama kelompok Anda bagaimana konsep <em>${t.topic}</em> diterapkan di lingkungan Pondok Pesantren Darul Aman, kemudian kerjakan Kuis Pertemuan ${t.p} di portal pembelajaran.</p>
-          </div>
-        `;
-      }
-      // LKPD
-      return `
-        ${buildKopSuratHTML()}
-        <div style="font-family:Arial,sans-serif; font-size:12.5px; line-height:1.6;">
-          <h2 style="text-align:center; color:#064e3b; font-size:16px; text-decoration:underline; margin-bottom:12px;">LEMBAR KERJA PESERTA DIDIK (LKPD) — PERTEMUAN ${t.p}</h2>
-          <table style="width:100%; border:1px solid #94a3b8; border-collapse:collapse; margin-bottom:14px; font-size:12px;">
-            <tr><td style="padding:6px; border:1px solid #94a3b8; width:50%;"><strong>Nama/Kelompok:</strong> ......................................</td><td style="padding:6px; border:1px solid #94a3b8;"><strong>Kelas:</strong> X-....</td></tr>
-            <tr><td colspan="2" style="padding:6px; border:1px solid #94a3b8;"><strong>Judul Kegiatan:</strong> ${t.topic} (${t.bab})</td></tr>
-          </table>
-          <p><strong>A. Tujuan:</strong> Memahami dan menerapkan konsep <em>${t.topic}</em> secara jujur dan teliti.</p>
-          <p><strong>B. Dasar Teori Singkat:</strong> ${t.materi} Persamaan: ${t.rumus}</p>
-          <p><strong>C. Langkah Kerja:</strong><br/>
-            1. Siapkan alat tulis/alat praktikum sesuai petunjuk guru.<br/>
-            2. Lakukan pengamatan dan catat hasil pada tabel di bawah ini secara jujur.<br/>
-            3. Lakukan analisis perhitungan menggunakan satuan SI yang tepat.</p>
-          <p><strong>D. Tabel Data Pengamatan:</strong></p>
-          <table style="width:100%; border:1px solid #334155; border-collapse:collapse; text-align:center; margin-bottom:14px;">
-            <thead style="background:#ecfdf5;">
-              <tr><th style="border:1px solid #334155; padding:6px;">No</th><th style="border:1px solid #334155; padding:6px;">Besaran / Parameter</th><th style="border:1px solid #334155; padding:6px;">Hasil Pengukuran</th><th style="border:1px solid #334155; padding:6px;">Satuan SI</th></tr>
-            </thead>
-            <tbody>
-              <tr><td style="border:1px solid #334155; padding:12px;">1</td><td style="border:1px solid #334155;"></td><td style="border:1px solid #334155;"></td><td style="border:1px solid #334155;"></td></tr>
-              <tr><td style="border:1px solid #334155; padding:12px;">2</td><td style="border:1px solid #334155;"></td><td style="border:1px solid #334155;"></td><td style="border:1px solid #334155;"></td></tr>
-            </tbody>
-          </table>
-          <p><strong>E. Pertanyaan Analisis & Kesimpulan:</strong><br/>
-            1. Apa hubungan antara hasil percobaan dengan nilai kepesantrenan <em>"${t.nilaiIslam}"</em>?<br/>
-            2. Tuliskan kesimpulan utama kelompok Anda!</p>
-        </div>
-      `;
-    }
+    // =========================================================================
+// DATABASE TUJUAN PEMBELAJARAN, ATP, & SKENARIO DEEP LEARNING (40 PERTEMUAN)
+// =========================================================================
+const MODUL_DEEP_LEARNING_DB = {
+  // BAB 1: PENGUKURAN DALAM KERJA ILMIAH (SEMESTER GANJIL)
+  1: {
+    atp: "10.1.1 Menjelaskan hakikat fisika dan perannya dalam kehidupan serta teknologi.",
+    tp: "Santri mampu menjelaskan hakikat fisika sebagai produk, proses, dan sikap ilmiah serta mengaitkan perannya dengan fenomena di lingkungan pesantren.",
+    pemantik: "Mengapa adzan berkumandang bisa terdengar hingga jauh? Bagaimana benda-benda di sekitar asrama bekerja menurut hukum fisika?",
+    memahami: "Santri menyimak tayangan singkat tentang fenomena alam & teknologi, lalu mendiskusikan 3 hakikat fisika (produk, proses, sikap) secara sadar (mindful).",
+    mengaplikasi: "Kelompok santri mengidentifikasi 5 contoh penerapan fisika di area masjid, asrama, dan dapur pesantren serta mempresentasikannya.",
+    merefleksi: "Santri menuliskan refleksi singkat: 'Ilmu fisika apa yang paling membuat saya takjub dengan ciptaan Allah SWT hari ini?'",
+    asesmen: "Observasi keaktifan diskusi kelompok dan kuis TKA Pertemuan 1."
+  },
+  2: {
+    atp: "10.1.2 Menerapkan metode ilmiah dan keselamatan kerja laboratorium.",
+    tp: "Santri mampu merancang urutan langkah metode ilmiah serta mematuhi aturan keselamatan kerja (K3) di laboratorium fisika.",
+    pemantik: "Apa yang terjadi jika seorang peneliti langsung menyimpulkan sesuatu tanpa melakukan eksperimen dan tabayyun?",
+    memahami: "Analisis studi kasus kecelakaan ringan di laboratorium dan bedah diagram alir metode ilmiah (Observasi → Hipotesis → Eksperimen → Kesimpulan).",
+    mengaplikasi: "Simulasi K3 laboratorium dan merancang satu hipotesis sederhana dari masalah nyata (misal: laju pengeringan baju santri di jemuran).",
+    merefleksi: "Santri merefleksikan pentingnya sikap tabayyun dan kehati-hatian dalam menuntut ilmu dan eksperimen.",
+    asesmen: "Unjuk kerja rancangan metode ilmiah (LKPD P2) & Kuis TKA P2."
+  },
+  3: {
+    atp: "10.1.3 Mengidentifikasi besaran pokok dan satuan Sistem Internasional (SI).",
+    tp: "Santri mampu membedakan 7 besaran pokok beserta satuan SI dan alat ukurnya secara tepat.",
+    pemantik: "Mengapa seluruh dunia sepakat menggunakan meter dan kilogram, bukan jengkal atau depa?",
+    memahami: "Eksplorasi konsep 7 besaran pokok SI (Panjang, Massa, Waktu, Kuat Arus, Suhu, Jumlah Zat, Intensitas Cahaya) dan sejarah standarisasi.",
+    mengaplikasi: "Permainan 'Detektif Besaran' (joyful learning): santri mengelompokkan label kemasan makanan/obat di sekitar mereka ke dalam besaran pokok.",
+    merefleksi: "Refleksi tentang QS. Al-Qamar: 49 bahwa Allah menciptakan segala sesuatu dengan ukuran yang pasti.",
+    asesmen: "Penilaian tabel klasifikasi LKPD P3 & Kuis TKA P3."
+  },
+  4: {
+    atp: "10.1.4 Menentukan besaran turunan dan melakukan konversi satuan SI.",
+    tp: "Santri mampu menurunkan satuan besaran turunan dari besaran pokok serta mengkonversi satuan non-SI ke SI dengan akurat.",
+    pemantik: "Jika kecepatan motor di jalan raya tertulis 72 km/jam, berapa meter yang ditempuh motor itu dalam 1 detik?",
+    memahami: "Penjelasan interaktif penurunan satuan luas, volume, kecepatan, percepatan, gaya, dan energi serta jembatan konversi satuan.",
+    mengaplikasi: "Latihan kolaboratif menyelesaikan studi kasus konversi satuan kecepatan, debit air wudhu, dan luas lapangan pesantren.",
+    merefleksi: "Evaluasi diri kesalahan umum saat mengkonversi satuan berpangkat ($m^2$ ke $cm^2$ atau $km/jam$ ke $m/s$).",
+    asesmen: "Tes tertulis konversi satuan LKPD P4 & Kuis TKA P4."
+  },
+  5: {
+    atp: "10.1.5 Menerapkan analisis dimensi untuk memeriksa kebenaran persamaan fisika.",
+    tp: "Santri mampu menentukan dimensi besaran turunan dan membuktikan kesetaraan dua persamaan fisika menggunakan analisis dimensi.",
+    pemantik: "Bisakah kita menjumlahkan panjang meja (meter) dengan massa meja (kilogram)? Mengapa?",
+    memahami: "Memahami simbol dimensi pokok ($[L], [M], [T], [I], [\\theta], [N], [J]$) dan aturan penulisan dimensi besaran turunan.",
+    mengaplikasi: "Tantangan kelompok 'Uji Rumus': memeriksa apakah rumus $s = v_0 t + \\frac{1}{2}at^2$ dan $E_k = \\frac{1}{2}mv^2$ valid secara dimensi.",
+    merefleksi: "Santri menyimpulkan manfaat dimensi sebagai 'pengecek logika' dalam fisika.",
+    asesmen: "Laporan analisis dimensi LKPD P5 & Kuis TKA P5."
+  },
+  6: {
+    atp: "10.1.6 Menuliskan hasil pengukuran dalam notasi ilmiah dan awalan satuan.",
+    tp: "Santri mampu mengubah bilangan sangat besar/kecil ke bentuk notasi ilmiah ($a \\times 10^n$) dan menggunakan prefix SI (kilo, mega, mili, mikro, nano).",
+    pemantik: "Bagaimana cara ilmuwan menulis jarak bumi ke matahari atau ukuran virus tanpa memenuhi satu halaman penuh?",
+    memahami: "Diskusi aturan penulisan notasi ilmiah ($1 \\le a < 10$) dan tangga awalan satuan SI (prefix).",
+    mengaplikasi: "Aktivitas 'Peta Skala Semesta': mengkonversi data astronomi dan ukuran mikroskopis ke bentuk notasi ilmiah.",
+    merefleksi: "Menuliskan kesan tentang efisiensi penulisan ilmu dalam Islam dan sains.",
+    asesmen: "Penilaian LKPD P6 & Kuis TKA P6."
+  },
+  7: {
+    atp: "10.1.7 Menerapkan aturan angka penting (AP) dalam pelaporan hasil ukur.",
+    tp: "Santri mampu mengidentifikasi jumlah angka penting dari berbagai hasil pengukuran sesuai aturan baku.",
+    pemantik: "Apa bedanya penulisan panjang 2,5 cm dengan 2,50 cm dalam laporan ilmiah?",
+    memahami: "Bedah 5 aturan angka penting (termasuk angka nol di depan, di tengah, di belakang desimal, dan angka eksak).",
+    mengaplikasi: "Latihan berpasangan (think-pair-share) menentukan jumlah AP pada 10 data pengukuran laboratorium.",
+    merefleksi: "Refleksi nilai kejujuran: melaporkan angka lebih banyak dari kemampuan alat ukur adalah bentuk ketidakjujuran ilmiah.",
+    asesmen: "Penilaian LKPD P7 & Kuis TKA P7."
+  },
+  8: {
+    atp: "10.1.8 Melakukan operasi hitung angka penting dan pembulatan.",
+    tp: "Santri mampu menghitung penjumlahan, pengurangan, perkalian, dan pembagian hasil ukur sesuai aturan angka penting.",
+    pemantik: "Saat menghitung luas kamar dari panjang 3,12 m dan lebar 2,4 m, mengapa kalkulator menampilkan 7,488 padahal secara fisika harus dibulatkan menjadi 7,5?",
+    memahami: "Memahami perbedaan aturan desimal paling sedikit (tambah/kurang) dan AP paling sedikit (kali/bagi).",
+    mengaplikasi: "Studi kasus menghitung luas dan keliling keramik masjid menggunakan data ukur nyata dan pembulatan AP.",
+    merefleksi: "Santri menuliskan 1 kalimat kunci untuk membedakan aturan tambah/kurang vs kali/bagi.",
+    asesmen: "Penilaian tugas hitungan LKPD P8 & Kuis TKA P8."
+  },
+  9: {
+    atp: "10.1.9 Menggunakan mistar dan memahami Nilai Skala Terkecil (NST).",
+    tp: "Santri mampu mengukur panjang benda dengan mistar tanpa kesalahan paralaks serta menentukan NST alat ukur.",
+    pemantik: "Mengapa membaca skala dari samping membuat hasil pengukuran menjadi tidak akurat?",
+    memahami: "Penjelasan konsep NST (Nilai Skala Terkecil) dan teknik membaca skala tegak lurus mata (menghindari paralaks).",
+    mengaplikasi: "Praktik langsung mengukur panjang, lebar, dan tebal kitab/buku santri menggunakan mistar dari 3 sudut pandang berbeda.",
+    merefleksi: "Mengaitkan ketepatan membaca skala dengan sifat Shiddiq (QS. Al-Muthaffifin: 1-3).",
+    asesmen: "Observasi keterampilan ukur & LKPD P9."
+  },
+  10: {
+    atp: "10.1.10 Mengoperasikan dan membaca hasil ukur jangka sorong.",
+    tp: "Santri mampu mengukur diameter luar, diameter dalam, dan kedalaman benda menggunakan jangka sorong (ketelitian 0,01 cm).",
+    pemantik: "Alat apa yang tepat untuk mengukur ketebalan pipa air wudhu dan diameter dalam cincin secara akurat?",
+    memahami: "Demonstrasi bagian-bagian jangka sorong (rahang luar, rahang dalam, ekor, skala utama, skala nonius).",
+    mengaplikasi: "Praktikum kelompok mengukur koin, kelereng, dan pipa paralon serta mencatat SU dan SN pada LKPD.",
+    merefleksi: "Santri mengevaluasi kendala kelompok saat mencari garis skala yang berimpit.",
+    asesmen: "Unjuk kerja praktikum jangka sorong & Kuis TKA P10."
+  },
+  11: {
+    atp: "10.1.11 Mengoperasikan dan membaca hasil ukur mikrometer sekrup.",
+    tp: "Santri mampu mengukur ketebalan benda sangat tipis (kertas, plat, kawat) menggunakan mikrometer sekrup (ketelitian 0,01 mm).",
+    pemantik: "Mampukah kita mengukur ketebalan selembar kertas mushaf menggunakan penggaris biasa?",
+    memahami: "Pengenalan bagian mikrometer sekrup (poros tetap, poros geser, skala utama, skala putar/nonius, ratchet).",
+    mengaplikasi: "Praktikum mengukur ketebalan 1 lembar kertas, uang logam, dan diameter kawat/isi pulpen dengan teliti.",
+    merefleksi: "Refleksi pentingnya kesabaran (shabr) dalam memutar ratchet agar tidak merusak benda ukur.",
+    asesmen: "Observasi praktikum mikrometer sekrup & LKPD P11."
+  },
+  12: {
+    atp: "10.1.12 Mengoperasikan neraca Ohaus dan neraca digital dengan benar.",
+    tp: "Santri mampu melakukan kalibrasi awal dan mengukur massa benda menggunakan neraca Ohaus tiga lengan.",
+    pemantik: "Apa akibatnya jika penjual di pasar tidak memastikan jarum timbangan tepat di angka nol sebelum menimbang?",
+    memahami: "Prinsip kerja kesetimbangan lengan pada neraca Ohaus dan pentingnya kalibrasi titik nol.",
+    mengaplikasi: "Praktikum menimbang batu, kelereng, dan wadah gelas menggunakan neraca Ohaus serta membandingkannya dengan neraca digital.",
+    merefleksi: "Kajian nilai amanah dalam menyempurnakan takaran dan timbangan.",
+    asesmen: "Unjuk kerja kalibrasi & penimbangan LKPD P12."
+  },
+  13: {
+    atp: "10.1.13 Menggunakan stopwatch dan termometer secara tepat.",
+    tp: "Santri mampu mengukur selang waktu dengan stopwatch dan suhu dengan termometer serta mengkonversi Celsius ke Kelvin.",
+    pemantik: "Mengapa suhu dalam satuan SI menggunakan Kelvin, bukan Celsius?",
+    memahami: "Cara membaca stopwatch digital/analog dan prinsip pemuaian pada termometer raksa/alkohol.",
+    mengaplikasi: "Eksperimen singkat mengukur waktu 10 ayunan bandul sederhana dan mengukur suhu air dingin vs air hangat.",
+    merefleksi: "Refleksi QS. Al-Ashr tentang disiplin menghargai waktu dalam kehidupan santri.",
+    asesmen: "Penilaian tabel pengamatan LKPD P13 & Kuis TKA P13."
+  },
+  14: {
+    atp: "10.1.14 Mengidentifikasi sumber kesalahan pengukuran sistematis dan acak.",
+    tp: "Santri mampu membedakan kesalahan sistematis (kalibrasi, paralaks) dan kesalahan acak serta merumuskan cara meminimalisasinya.",
+    pemantik: "Apakah mungkin sebuah alat ukur buatan manusia menghasilkan nilai yang 100% sempurna tanpa galat?",
+    memahami: "Klasifikasi kesalahan kalibrasi, titik nol, paralaks, kelelahan pengamat, dan fluktuasi lingkungan.",
+    mengaplikasi: "Studi kasus menganalisis penyebab perbedaan hasil pengukuran antar kelompok dari benda yang sama.",
+    merefleksi: "Sikap tawadhu mengakui keterbatasan instrumen manusia dan kesempurnaan ilmu Allah.",
+    asesmen: "Analisis studi kasus LKPD P14 & Kuis TKA P14."
+  },
+  15: {
+    atp: "10.1.15 Menentukan ketidakpastian pengukuran tunggal.",
+    tp: "Santri mampu menghitung ketidakpastian mutlak ($\\Delta x = \\frac{1}{2}\\text{NST}$) dan menuliskan hasil ukur tunggal dalam format $x = x_0 \\pm \\Delta x$.",
+    pemantik: "Mengapa laporan ilmiah yang baik selalu menyertakan tanda plus-minus ($\\pm$) di belakang angka?",
+    memahami: "Konsep nilai terbaik ($x_0$) dan rentang ketidakpastian mutlak dari setengah NST mistar, jangka sorong, dan mikrometer.",
+    mengaplikasi: "Mengolah data hasil praktikum pertemuan 9–11 menjadi format pelaporan $x = (x_0 \\pm \\Delta x)$ satuan.",
+    merefleksi: "Refleksi nilai transparansi: melaporkan rentang kesalahan menunjukkan objektivitas ilmuwan.",
+    asesmen: "Penilaian LKPD P15 & Kuis TKA P15."
+  },
+  16: {
+    atp: "10.1.16 Menentukan ketidakpastian pengukuran berulang.",
+    tp: "Santri mampu menghitung rata-rata ($\\bar{x}$) dan simpangan baku ketidakpastian dari data pengukuran berulang.",
+    pemantik: "Mengapa peneliti mengulang percobaan hingga 5 kali padahal sekali saja sudah keluar angkanya?",
+    memahami: "Penurunan langkah perhitungan $\\bar{x}$, $x_i^2$, dan rumus $\\Delta x$ pengukuran berulang secara bertahap.",
+    mengaplikasi: "Pengolahan data 5 kali pengukuran waktu atau diameter kelereng menggunakan tabel kerja terstruktur.",
+    merefleksi: "Menghubungkan pengulangan eksperimen dengan nilai kesungguhan (mujahadah) dan kesabaran (shabr).",
+    asesmen: "Penilaian perhitungan statistik LKPD P16 & Kuis TKA P16."
+  },
+  17: {
+    atp: "10.1.17 Menghitung ketidakpastian relatif (KSR) dan menentukan jumlah AP yang berhak dilaporkan.",
+    tp: "Santri mampu menghitung KSR ($\\frac{\\Delta x}{\\bar{x}} \\times 100\\%$) dan menentukan jumlah angka penting yang valid.",
+    pemantik: "Seberapa yakin kita terhadap hasil pengukuran kita sendiri? Bagaimana cara mengukurnya dalam persen?",
+    memahami: "Hubungan antara nilai KSR (0,1%, 1%, 10%) dengan hak pelaporan jumlah angka penting (4 AP, 3 AP, 2 AP).",
+    mengaplikasi: "Menentukan KSR dan menyempurnakan pelaporan data praktikum kelompok dari pertemuan sebelumnya.",
+    merefleksi: "Santri mengevaluasi tingkat kepresisian alat ukur mana yang paling tinggi di laboratorium.",
+    asesmen: "Penilaian LKPD P17 & Kuis TKA P17."
+  },
+  18: {
+    atp: "10.1.18 Mengolah data hasil pengukuran menjadi grafik linear.",
+    tp: "Santri mampu memplot data percobaan ke grafik kartesius dan menentukan gradien ($m$) persamaan garis lurus.",
+    pemantik: "Mengapa grafik jauh lebih mudah dipahami pembaca daripada deretan angka di dalam tabel?",
+    memahami: "Teknik menentukan skala sumbu X dan Y, memplot titik, menarik garis *best-fit*, dan menghitung gradien $m = \\Delta y / \\Delta x$.",
+    mengaplikasi: "Membuat grafik hubungan massa vs volume untuk menemukan nilai massa jenis ($\\rho$) sebagai gradien garis.",
+    merefleksi: "Refleksi pentingnya menyajikan ilmu secara jelas dan mudah dipahami sesama.",
+    asesmen: "Produk grafik linear LKPD P18 & Kuis TKA P18."
+  },
+  19: {
+    atp: "10.1.19 Menyusun laporan praktikum dan mempresentasikan proyek pengukuran.",
+    tp: "Santri mampu menyusun laporan tertulis lengkap dan mempresentasikan hasil proyek pengukuran massa jenis benda.",
+    pemantik: "Bagaimana cara meyakinkan orang lain bahwa hasil percobaan kelompok Anda valid secara ilmiah?",
+    memahami: "Review sistematika laporan praktikum (Judul, Tujuan, Alat/Bahan, Data, Analisis Ketidakpastian, Kesimpulan).",
+    mengaplikasi: "Presentasi hasil proyek kelompok (*Gallery Walk* / diskusi panel) dan saling memberi umpan balik konstruktif.",
+    merefleksi: "Evaluasi kolaborasi tim dan pembagian amanah dalam menyelesaikan proyek.",
+    asesmen: "Rubrik penilaian laporan & presentasi proyek."
+  },
+  20: {
+    atp: "10.1.20 Mengevaluasi penguasaan materi Bab 1 Pengukuran.",
+    tp: "Santri mampu menyelesaikan soal-soal terpadu berstandar TKA (PG, PGK, MCMA, Menjodohkan) mencakup seluruh Bab 1.",
+    pemantik: "Bagian mana dari Bab 1 yang sudah paling Anda kuasai dan bagian mana yang masih perlu latihan?",
+    memahami: "Review peta konsep besar Bab 1: Besaran → Dimensi → AP → Alat Ukur → Ketidakpastian → Grafik.",
+    mengaplikasi: "Simulasi latihan soal terpadu berstandar TKA secara berkelompok (*Team Games Tournament*).",
+    merefleksi: "Muhasabah akademik persiapan Sumatif Akhir Semester (SAS) Ganjil.",
+    asesmen: "Skor simulasi kuis TKA P20."
+  },
 
+  // BAB 2: USAHA DAN ENERGI (SEMESTER GENAP)
+  21: {
+    atp: "10.2.1 Menganalisis konsep usaha oleh gaya konstan dan gaya membentuk sudut.",
+    tp: "Santri mampu menghitung besar usaha ($W = F s \\cos\\theta$) dan mengidentifikasi kondisi usaha bernilai positif, negatif, atau nol.",
+    pemantik: "Jika kamu mendorong tembok masjid sekuat tenaga hingga berkeringat tetapi tembok tidak bergeser, apakah kamu melakukan usaha dalam fisika?",
+    memahami: "Memahami perbedaan pengertian 'usaha' dalam bahasa sehari-hari vs fisika (harus ada gaya dan perpindahan searah).",
+    mengaplikasi: "Menganalisis 3 kasus: menarik gerobak sejajar tanah, menarik koper bersudut $60^\\circ$, dan membawa kitab berjalan mendatar.",
+    merefleksi: "Filosofi usaha dalam Islam: ikhtiar harus terarah agar menghasilkan perpindahan menuju kebaikan.",
+    asesmen: "Penilaian soal analisis LKPD P21 & Kuis TKA P21."
+  },
+  22: {
+    atp: "10.2.2 Menentukan usaha oleh resultan gaya dan grafik F terhadap s.",
+    tp: "Santri mampu menghitung usaha total dari beberapa gaya sekaligus serta melalui luas daerah di bawah grafik $F$-$s$.",
+    pemantik: "Bagaimana cara menghitung usaha jika gaya dorong yang diberikan berubah-ubah sepanjang perjalanan?",
+    memahami: "Penjumlahan aljabar usaha dan interpretasi luas bangun datar (persegi, segitiga, trapesium) di bawah grafik $F$-$s$.",
+    mengaplikasi: "Menghitung usaha total pada kasus dorong-menarik benda di lantai dan membaca 2 grafik $F$-$s$.",
+    merefleksi: "Sinergi kebaikan bersama akan menghasilkan resultan usaha yang lebih besar.",
+    asesmen: "Penilaian LKPD P22 & Kuis TKA P22."
+  },
+  23: {
+    atp: "10.2.3 Menganalisis energi kinetik dan faktor yang mempengaruhinya.",
+    tp: "Santri mampu menghitung energi kinetik ($E_k = \\frac{1}{2}mv^2$) dan menganalisis perbandingan $E_k$ jika massa atau kecepatan berubah.",
+    pemantik: "Mana yang lebih berbahaya saat menabrak: sepeda motor melaju lambat atau melaju 2 kali lebih cepat?",
+    memahami: "Eksplorasi hubungan kuadrat antara kecepatan ($v^2$) dengan energi kinetik benda bergerak.",
+    mengaplikasi: "Menghitung dan membandingkan energi kinetik atlet lari, bola, dan kendaraan santri saat berangkat sekolah.",
+    merefleksi: "Menggunakan energi masa muda santri untuk bergerak dalam aktivitas positif dan bermanfaat.",
+    asesmen: "Penilaian LKPD P23 & Kuis TKA P23."
+  },
+  24: {
+    atp: "10.2.4 Menerapkan Teorema Usaha – Energi Kinetik.",
+    tp: "Santri mampu memecahkan masalah perubahan kecepatan benda akibat usaha total menggunakan $W = \\Delta E_k$.",
+    pemantik: "Berapa besar usaha rem sepeda untuk menghentikan sepeda dari kecepatan $10\\,\\text{m/s}$ hingga berhenti?",
+    memahami: "Penurunan matematis $W = F s = m a s = \\frac{1}{2}m(v_2^2 - v_1^2)$ secara visual dan runtut.",
+    mengaplikasi: "Menyelesaikan studi kasus jarak pengereman kendaraan untuk keselamatan berkendara.",
+    merefleksi: "QS. Ar-Ra'd: 11 — perubahan keadaan (energi) sebanding dengan usaha yang dilakukan.",
+    asesmen: "Penilaian LKPD P24 & Kuis TKA P24."
+  },
+  25: {
+    atp: "10.2.5 Menganalisis energi potensial gravitasi.",
+    tp: "Santri mampu menghitung energi potensial gravitasi ($E_p = mgh$) dan memahami peran titik acuan ketinggian.",
+    pemantik: "Mengapa air di tandon lantai 3 asrama memiliki aliran lebih deras daripada air di tandon lantai 1?",
+    memahami: "Konsep energi yang tersimpan akibat posisi ketinggian benda dalam medan gravitasi bumi.",
+    mengaplikasi: "Menghitung energi potensial tandon air pesantren dan buah yang jatuh dari pohon.",
+    merefleksi: "Mengoptimalkan potensi diri yang telah dititipkan Allah SWT untuk kebermanfaatan umat.",
+    asesmen: "Penilaian LKPD P25 & Kuis TKA P25."
+  },
+  26: {
+    atp: "10.2.6 Menganalisis energi potensial pegas dan Hukum Hooke.",
+    tp: "Santri mampu menentukan konstanta pegas ($k = F/\\Delta x$) dan energi potensial elastis pegas ($E_{pp} = \\frac{1}{2}k(\\Delta x)^2$).",
+    pemantik: "Mengapa ketapel atau shockbreaker motor bisa menyimpan dan melepaskan energi saat ditekan?",
+    memahami: "Hubungan antara gaya pemulih pegas, pertambahan panjang, dan luas segitiga grafik $F$-$\\Delta x$.",
+    mengaplikasi: "Simulasi/eksperimen mengukur pertambahan panjang pegas/karet gelang dengan beban berbeda.",
+    merefleksi: "Hikmah sifat elastis: lentur menghadapi ujian hidup tanpa patah semangat.",
+    asesmen: "Penilaian grafik & hitungan LKPD P26."
+  },
+  27: {
+    atp: "10.2.7 Menerapkan Hukum Kekekalan Energi Mekanik.",
+    tp: "Santri mampu menganalisis perubahan $E_p$ dan $E_k$ serta menghitung kecepatan/ketinggian benda dengan $E_{m1} = E_{m2}$.",
+    pemantik: "Saat bola dilempar ke atas hingga titik tertinggi, ke mana perginya energi kinetik bola tersebut?",
+    memahami: "Visualisasi lintasan *roller coaster* dan ayunan bandul: $E_p$ maksimal saat $E_k$ nol, dan sebaliknya.",
+    mengaplikasi: "Menyelesaikan soal kontekstual buah kelapa jatuh dan lintasan luncur tanpa gesekan.",
+    merefleksi: "Menyadari hukum keseimbangan sempurna yang Allah tetapkan di alam semesta.",
+    asesmen: "Penilaian LKPD P27 & Kuis TKA P27."
+  },
+  28: {
+    atp: "10.2.8 Membedakan gaya konservatif dan non-konservatif.",
+    tp: "Santri mampu menganalisis berkurangnya energi mekanik akibat gaya gesek ($W_{\\text{gesek}} = \\Delta E_m$).",
+    pemantik: "Mengapa ayunan yang didorong sekali lama-kelamaan akan berhenti sendiri?",
+    memahami: "Perbandingan sifat gaya gravitasi/pegas (konservatif) vs gaya gesek/hambatan udara (non-konservatif).",
+    mengaplikasi: "Menghitung usaha gaya gesek dan energi yang berubah menjadi panas pada balok yang meluncur di bidang kasar.",
+    merefleksi: "Mengidentifikasi 'gesekan' atau hambatan kebiasaan buruk yang menguras energi belajar santri.",
+    asesmen: "Penilaian LKPD P28 & Kuis TKA P28."
+  },
+  29: {
+    atp: "10.2.9 Menganalisis konsep daya dan efisiensi mesin.",
+    tp: "Santri mampu menghitung daya ($P = W/t = Fv$) dan efisiensi energi ($\\eta = \\frac{W_{\\text{out}}}{W_{\\text{in}}} \\times 100\\%$).",
+    pemantik: "Dua pompa air menaikkan air ke lantai 2 dengan jumlah yang sama, satu selesai 5 menit dan satu 15 menit. Mana yang dayanya lebih besar?",
+    memahami: "Konsep laju melakukan usaha per satuan waktu (Watt) dan mengapa efisiensi mesin tidak pernah mencapai 100%.",
+    mengaplikasi: "Menghitung daya pompa air dan efisiensi motor/lampu pijar dibandingkan lampu LED.",
+    merefleksi: "Prinsip efisiensi waktu dan larangan bersikap mubazir (QS. Al-Isra: 27).",
+    asesmen: "Penilaian LKPD P29 & Kuis TKA P29."
+  },
+  30: {
+    atp: "10.2.10 Menerapkan konsep usaha, energi, dan daya di lingkungan pesantren.",
+    tp: "Santri mampu mengaudit penggunaan energi listrik (kWh) peralatan asrama dan merancang solusi penghematan.",
+    pemantik: "Berapa rupiah biaya listrik yang terbuang jika 10 kipas angin di asrama lupa dimatikan selama 10 jam?",
+    memahami: "Cara membaca daya pada label alat elektronik dan rumus energi listrik $E = P \\cdot t$ (kWh).",
+    mengaplikasi: "Proyek mini audit energi satu ruangan kelas/kamar asrama dan menghitung estimasi biaya per bulan.",
+    merefleksi: "Menumbuhkan komitmen pribadi untuk mematikan lampu/kipas saat tidak digunakan.",
+    asesmen: "Laporan mini audit energi LKPD P30 & Kuis TKA P30."
+  },
+
+  // BAB 3: ENERGI TERBARUKAN & TAK TERBARUKAN (SEMESTER GENAP)
+  31: {
+    atp: "10.3.1 Menganalisis kebutuhan energi global dan karakteristik energi tak terbarukan.",
+    tp: "Santri mampu membedakan sumber energi terbarukan dan tak terbarukan serta menjelaskan proses terbentuknya bahan bakar fosil.",
+    pemantik: "Apa yang akan terjadi 50 tahun lagi jika listrik dan kendaraan kita tetap 100% bergantung pada minyak bumi dan batubara?",
+    memahami: "Eksplorasi infografis bauran energi Indonesia dan dunia serta sifat keterbatasan energi fosil.",
+    mengaplikasi: "Debat terbimbing / diskusi kelompok memetakan ketergantungan aktivitas pesantren terhadap energi fosil.",
+    merefleksi: "Refleksi QS. Al-A'raf: 56 tentang larangan membuat kerusakan di muka bumi.",
+    asesmen: "Peta konsep & LKPD P31."
+  },
+  32: {
+    atp: "10.3.2 Menganalisis dampak lingkungan energi fosil dan pemanasan global.",
+    tp: "Santri mampu menjelaskan mekanisme efek rumah kaca akibat emisi $\\text{CO}_2$ dan dampaknya bagi perubahan iklim.",
+    pemantik: "Mengapa suhu udara di kota Makassar terasa semakin panas dibanding 10–20 tahun lalu?",
+    memahami: "Diagram alir mekanisme efek rumah kaca dan bahaya polusi udara dari PLTU batubara dan knalpot kendaraan.",
+    mengaplikasi: "Menghitung jejak karbon sederhana dari aktivitas harian dan merumuskan aksi pengurangan emisi.",
+    merefleksi: "Kesadaran peran santri sebagai *khalifah fil ardh* yang menjaga bumi.",
+    asesmen: "Penilaian analisis dampak LKPD P32 & Kuis TKA P32."
+  },
+  33: {
+    atp: "10.3.3 Menganalisis prinsip kerja energi surya dan panel surya (PLTS).",
+    tp: "Santri mampu menjelaskan konversi energi cahaya menjadi listrik pada sel fotovoltaik dan menghitung efisiensi panel surya.",
+    pemantik: "Indonesia disinari matahari sepanjang tahun. Mengapa atap masjid pesantren sangat potensial dipasangi panel surya?",
+    memahami: "Prinsip efek fotovoltaik, komponen PLTS (panel surya, inverter, baterai), dan kelebihan/kekurangannya.",
+    mengaplikasi: "Menghitung kebutuhan daya panel surya sederhana untuk menyalakan lampu taman/masjid pesantren.",
+    merefleksi: "Mensyukuri nikmat cahaya matahari yang tidak pernah putus dari Allah SWT.",
+    asesmen: "Penilaian perhitungan PLTS LKPD P33 & Kuis TKA P33."
+  },
+  34: {
+    atp: "10.3.4 Menganalisis prinsip kerja energi angin dan turbin angin (PLTB).",
+    tp: "Santri mampu menganalisis transformasi energi kinetik angin menjadi listrik ($P = \\frac{1}{2}\\rho A v^3$).",
+    pemantik: "Di Sulawesi Selatan terdapat PLTB Sidrap yang terkenal. Mengapa daerah itu cocok untuk kincir angin raksasa?",
+    memahami: "Faktor-faktor yang memengaruhi daya turbin angin (massa jenis udara, luas sapuan baling-baling, dan pangkat tiga kecepatan angin).",
+    mengaplikasi: "Menganalisis grafik hubungan kecepatan angin terhadap daya listrik yang dihasilkan turbin.",
+    merefleksi: "Tadabbur QS. Al-Baqarah: 164 tentang pergerakan angin sebagai tanda kekuasaan Allah.",
+    asesmen: "Penilaian LKPD P34 & Kuis TKA P34."
+  },
+  35: {
+    atp: "10.3.5 Menganalisis prinsip kerja energi air (PLTA) dan pembangkit mikrohidro.",
+    tp: "Santri mampu menghitung potensi daya listrik dari aliran air ($P = \\eta \\rho g Q h$).",
+    pemantik: "Bagaimana aliran sungai atau air terjun kecil di desa bisa menerangi puluhan rumah tanpa bahan bakar bensin?",
+    memahami: "Perubahan energi potensial → energi kinetik → energi mekanik turbin → energi listrik pada generator.",
+    mengaplikasi: "Menyelesaikan studi kasus perhitungan daya pembangkit mikrohidro dari data debit air ($Q$) dan tinggi jatuh ($h$).",
+    merefleksi: "Menjaga kebersihan sungai dan mata air sebagai sumber kehidupan umat.",
+    asesmen: "Penilaian LKPD P35 & Kuis TKA P35."
+  },
+  36: {
+    atp: "10.3.6 Menganalisis potensi dan prinsip kerja energi panas bumi (geotermal).",
+    tp: "Santri mampu menjelaskan mekanisme kerja PLTP (geotermal) dan keunggulannya sebagai sumber energi stabil 24 jam.",
+    pemantik: "Indonesia berada di jalur *Ring of Fire* yang kaya gunung berapi. Bagaimana bencana bisa diubah menjadi berkah energi?",
+    memahami: "Skema sumur produksi uap panas bumi, turbin uap, kondensor, dan sumur injeksi kembali air ke dalam bumi.",
+    mengaplikasi: "Membandingkan kelebihan & keterbatasan PLTP dengan PLTS dan PLTB dalam tabel komparatif.",
+    merefleksi: "Mensyukuri anugerah kekayaan alam Indonesia yang melimpah.",
+    asesmen: "Tabel komparasi LKPD P36 & Kuis TKA P36."
+  },
+  37: {
+    atp: "10.3.7 Menganalisis potensi energi biomassa dan biogas dari limbah organik.",
+    tp: "Santri mampu menjelaskan proses fermentasi anaerob biogas ($\\text{CH}_4$) dan potensinya untuk energi dapur pesantren.",
+    pemantik: "Setiap hari dapur pesantren menghasilkan sampah organik sisa makanan. Bisakah sampah itu diubah menjadi gas memasak?",
+    memahami: "Konsep biodigester anaerob dan jenis-jenis biomassa (sekam padi, limbah ternak, sampah organik).",
+    mengaplikasi: "Merancang sketsa sederhana biodigester mini dari galon/drum bekas untuk skala kecil.",
+    merefleksi: "Nilai keberkahan Islam: mengubah sesuatu yang terbuang menjadi bermanfaat bagi orang banyak.",
+    asesmen: "Sketsa rancangan LKPD P37 & Kuis TKA P37."
+  },
+  38: {
+    atp: "10.3.8 Merancang strategi konservasi energi menuju Green Pesantren.",
+    tp: "Santri mampu menyusun kampanye dan langkah nyata konservasi energi di asrama, kelas, dan masjid.",
+    pemantik: "Langkah kecil apa yang bisa kita mulai hari ini agar pesantren kita menjadi contoh 'Green Pesantren'?",
+    memahami: "Konsep efisiensi energi, pencahayaan alami, ventilasi silang, dan daur ulang air wudhu.",
+    mengaplikasi: "Membuat poster/infografis kampanye hemat energi untuk ditempel di mading asrama.",
+    merefleksi: "Mengamalkan akhlak mulia tidak berlebih-lebihan (QS. Al-A'raf: 31).",
+    asesmen: "Rubrik penilaian produk poster/kampanye."
+  },
+  39: {
+    atp: "10.3.9 Merancang dan mempresentasikan purwarupa energi terbarukan.",
+    tp: "Santri mampu mempresentasikan desain/miniatur solusi energi terbarukan sederhana secara kreatif dan ilmiah.",
+    pemantik: "Jika Anda diberi dana untuk membangun satu proyek energi hijau di pesantren, apa yang akan Anda bangun?",
+    memahami: "Review aspek fisika, biaya, dampak lingkungan, dan keberlanjutan dari desain kelompok.",
+    mengaplikasi: "Pameran mini / presentasi proyek desain miniatur PLTS mini, kincir air mikrohidro, atau biodigester.",
+    merefleksi: "Menumbuhkan kepercayaan diri santri berdakwah melalui inovasi sains dan teknologi.",
+    asesmen: "Rubrik proyek desain & presentasi."
+  },
+  40: {
+    atp: "10.3.10 Mengevaluasi penguasaan materi Semester Genap (Bab 2 & Bab 3).",
+    tp: "Santri mampu mengintegrasikan konsep Usaha, Energi, dan Energi Terbarukan dalam soal-soal berstandar TKA.",
+    pemantik: "Dari seluruh 40 pertemuan tahun ini, konsep fisika mana yang paling mengubah cara pandang Anda terhadap alam?",
+    memahami: "Pemetaan ulang keterkaitan antara Bab 1 (Pengukuran), Bab 2 (Usaha & Energi), dan Bab 3 (Energi Terbarukan).",
+    mengaplikasi: "Latihan soal terpadu berstandar TKA persiapan Sumatif Akhir Semester (SAS) Genap.",
+    merefleksi: "Refleksi akhir tahun & muhasabah syukur atas ilmu yang diperoleh selama kelas X.",
+    asesmen: "Skor latihan terpadu & Kuis TKA P40."
+  }
+};
+
+// =========================================================================
+// FUNGSI BUILD DOC CONTENT (GANTI FUNGSI LAMA ANDA DENGAN INI)
+// =========================================================================
+function buildDocContent(type, t) {
+  if (type === 'modul') {
+    const dl = MODUL_DEEP_LEARNING_DB[t.p] || {
+      atp: `Menganalisis konsep dan penerapan ${t.topic}.`,
+      tp: `Santri mampu memahami dan menerapkan konsep ${t.topic} dalam kehidupan sehari-hari.`,
+      pemantik: `Bagaimana penerapan ${t.topic} dapat kita jumpai di lingkungan pesantren?`,
+      memahami: `Santri mempelajari konsep dasar ${t.topic} dan persamaan ${t.rumus}.`,
+      mengaplikasi: `Kelompok santri mengerjakan LKPD Pertemuan ${t.p} secara kolaboratif.`,
+      merefleksi: `Santri merefleksikan keterkaitan materi dengan nilai ${t.nilaiIslam}.`,
+      asesmen: `Observasi diskusi, LKPD, dan Kuis TKA Pertemuan ${t.p}.`
+    };
+
+    const cpText = t.sem === 'Ganjil'
+      ? "Peserta didik mampu mendeskripsikan gejala alam dalam cakupan keterampilan proses dalam pengukuran, perubahan iklim dan pemanasan global, serta pencemaran lingkungan."
+      : "Peserta didik mampu menerapkan konsep usaha, energi, serta pemanfaatan sumber energi alternatif/terbarukan untuk menyelesaikan permasalahan kehidupan nyata.";
+
+    return `
+      ${buildKopSuratHTML()}
+      <div style="font-family:Arial,sans-serif; font-size:12px; line-height:1.55; color:#1e293b;">
+        <h2 style="text-align:center; color:#064e3b; font-size:15.5px; text-decoration:underline; margin-bottom:2px;">MODUL AJAR DEEP LEARNING (PEMBELAJARAN MENDALAM)</h2>
+        <p style="text-align:center; margin-top:0; font-size:11.5px; color:#475569;"><strong>PERTEMUAN ${t.p} — ${t.bab.toUpperCase()}</strong></p>
+
+        <h3 style="background:#064e3b; color:#ffffff; padding:5px 10px; font-size:12.5px; margin:12px 0 6px 0;">A. IDENTITAS MODUL & INFORMASI UMUM</h3>
+        <table style="width:100%; border-collapse:collapse; font-size:11.5px; margin-bottom:10px;">
+          <tr><td style="width:200px; padding:3px 0;"><strong>Penyusun / Guru Pengampu</strong></td><td>: Asbar, S.Pd., Gr.</td></tr>
+          <tr><td style="padding:3px 0;"><strong>Satuan Pendidikan</strong></td><td>: SMAS Buq'atun Mubarakah - PP Darul Aman</td></tr>
+          <tr><td style="padding:3px 0;"><strong>Mata Pelajaran / Fase / Kelas</strong></td><td>: Fisika / Fase E / Kelas X</td></tr>
+          <tr><td style="padding:3px 0;"><strong>Semester / Bulan / Alokasi</strong></td><td>: ${t.sem} / ${t.bulan} / ${t.alokasi} (2 × 45 Menit)</td></tr>
+          <tr><td style="padding:3px 0;"><strong>Materi Pokok</strong></td><td>: ${t.topic}</td></tr>
+          <tr><td style="padding:3px 0;"><strong>Pendekatan Pembelajaran</strong></td><td>: <em>Deep Learning</em> (Mindful, Meaningful, & Joyful Learning)</td></tr>
+          <tr><td style="padding:3px 0;"><strong>Integrasi Nilai Kepesantrenan</strong></td><td>: <em>${t.nilaiIslam}</em></td></tr>
+          <tr><td style="padding:3px 0;"><strong>Dimensi Profil Lulusan</strong></td><td>: Keimanan & Ketakwaan, Penalaran Kritis, Kreativitas, Kolaborasi, Kemandirian</td></tr>
+        </table>
+
+        <h3 style="background:#064e3b; color:#ffffff; padding:5px 10px; font-size:12.5px; margin:12px 0 6px 0;">B. DESAIN PEMBELAJARAN (CP, ATP, & TUJUAN)</h3>
+        <p style="margin:4px 0;"><strong>1. Capaian Pembelajaran (CP Fase E):</strong> ${cpText}</p>
+        <p style="margin:4px 0;"><strong>2. Alur Tujuan Pembelajaran (ATP):</strong> ${dl.atp}</p>
+        <p style="margin:4px 0;"><strong>3. Tujuan Pembelajaran (TP):</strong> ${dl.tp}</p>
+        <p style="margin:4px 0;"><strong>4. Pemahaman Bermakna:</strong> ${t.materi}</p>
+        <p style="margin:4px 0;"><strong>5. Persamaan Kunci:</strong> ${t.rumus}</p>
+        <div style="background:#fffbeb; border-left:4px solid #d97706; padding:7px 10px; margin:8px 0;">
+          <strong>6. Pertanyaan Pemantik:</strong> <em>"${dl.pemantik}"</em>
+        </div>
+
+        <h3 style="background:#064e3b; color:#ffffff; padding:5px 10px; font-size:12.5px; margin:12px 0 6px 0;">C. PENGALAMAN BELAJAR (SINTAKS DEEP LEARNING)</h3>
+        <table style="width:100%; border-collapse:collapse; border:1px solid #cbd5e1; font-size:11.5px;">
+          <thead style="background:#ecfdf5; color:#064e3b;">
+            <tr>
+              <th style="border:1px solid #cbd5e1; padding:6px; width:140px; text-align:left;">Tahap & Prinsip</th>
+              <th style="border:1px solid #cbd5e1; padding:6px; text-align:left;">Aktivitas Pembelajaran (Guru & Santri)</th>
+              <th style="border:1px solid #cbd5e1; padding:6px; width:75px; text-align:center;">Waktu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="border:1px solid #cbd5e1; padding:6px;"><strong>Pendahuluan</strong><br/><span style="color:#047857; font-size:10.5px;">(Mindful Learning)</span></td>
+              <td style="border:1px solid #cbd5e1; padding:6px;">Salam, doa pembuka, presensi, tadabbur singkat nilai <em>"${t.nilaiIslam}"</em>, apersepsi materi, dan penyampaian pertanyaan pemantik serta tujuan pembelajaran.</td>
+              <td style="border:1px solid #cbd5e1; padding:6px; text-align:center;">15 Menit</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #cbd5e1; padding:6px;"><strong>Inti: 1. Memahami</strong><br/><span style="color:#047857; font-size:10.5px;">(Mindful & Meaningful)</span></td>
+              <td style="border:1px solid #cbd5e1; padding:6px;">${dl.memahami}</td>
+              <td style="border:1px solid #cbd5e1; padding:6px; text-align:center;">20 Menit</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #cbd5e1; padding:6px;"><strong>Inti: 2. Mengaplikasi</strong><br/><span style="color:#047857; font-size:10.5px;">(Meaningful & Joyful)</span></td>
+              <td style="border:1px solid #cbd5e1; padding:6px;">${dl.mengaplikasi}</td>
+              <td style="border:1px solid #cbd5e1; padding:6px; text-align:center;">30 Menit</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #cbd5e1; padding:6px;"><strong>Inti: 3. Merefleksi</strong><br/><span style="color:#047857; font-size:10.5px;">(Mindful Learning)</span></td>
+              <td style="border:1px solid #cbd5e1; padding:6px;">${dl.merefleksi}</td>
+              <td style="border:1px solid #cbd5e1; padding:6px; text-align:center;">10 Menit</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #cbd5e1; padding:6px;"><strong>Penutup</strong><br/><span style="color:#047857; font-size:10.5px;">(Joyful & Berkelanjutan)</span></td>
+              <td style="border:1px solid #cbd5e1; padding:6px;">Penguatan konsep kunci, pengerjaan kuis TKA singkat di portal, informasi tugas/materi pertemuan berikutnya, dan doa penutup majelis.</td>
+              <td style="border:1px solid #cbd5e1; padding:6px; text-align:center;">15 Menit</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="background:#064e3b; color:#ffffff; padding:5px 10px; font-size:12.5px; margin:12px 0 6px 0;">D. ASESMEN & PENGAYAAN / REMEDIAL</h3>
+        <p style="margin:4px 0;"><strong>1. Teknik & Instrumen Asesmen:</strong> ${dl.asesmen}</p>
+        <p style="margin:4px 0;"><strong>2. Tindak Lanjut:</strong> Santri dengan nilai $\\ge 75$ diberikan tantangan soal HOTS/proyek mini; santri dengan nilai $< 75$ diberikan pendampingan tutor sebaya.</p>
+
+        <div style="margin-top:26px; display:flex; justify-content:space-between; font-size:11.5px;">
+          <div style="text-align:center; width:210px;">
+            <p style="margin:0;">Mengetahui,</p>
+            <p style="margin:2px 0 42px 0;">Kepala SMAS Buq'atun Mubarakah,</p>
+            <p style="margin:0; font-weight:bold; text-decoration:underline;">( ________________________ )</p>
+          </div>
+          <div style="text-align:center; width:210px;">
+            <p style="margin:0;">Makassar, ${new Date().toLocaleDateString('id-ID', {day:'numeric',month:'long',year:'numeric'})}</p>
+            <p style="margin:2px 0 42px 0;">Guru Pengampu Fisika,</p>
+            <p style="margin:0; font-weight:bold; text-decoration:underline;">Asbar, S.Pd., Gr.</p>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // JIKA TIPE ADALAH BAHAN AJAR
+  if (type === 'bahan') {
+    return `
+      ${buildKopSuratHTML()}
+      <div style="font-family:Arial,sans-serif; font-size:12.5px; line-height:1.65;">
+        <h2 style="text-align:center; color:#064e3b; font-size:16px; text-decoration:underline; margin-bottom:14px;">BAHAN AJAR SANTRI — PERTEMUAN ${t.p}</h2>
+        <p><strong>${t.bab} (${t.sem})</strong> — Topik: <strong>${t.topic}</strong></p>
+        <div style="background:#fffbeb; border-left:4px solid #d97706; padding:10px 14px; margin:12px 0;">
+          <strong>Integrasi Nilai Kepesantrenan:</strong> ${t.nilaiIslam}
+        </div>
+        <h3 style="color:#064e3b; font-size:13.5px;">1. Uraian Materi Lengkap</h3>
+        <p>${t.materi}</p>
+        <h3 style="color:#064e3b; font-size:13.5px;">2. Persamaan Kunci & Simbol Fisika</h3>
+        <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:12px; text-align:center; font-size:15px; margin:10px 0;">
+          ${t.rumus}
+        </div>
+        <h3 style="color:#064e3b; font-size:13.5px;">3. Contoh Aplikasi & Latihan TKA</h3>
+        <p>Diskusikan bersama kelompok Anda bagaimana konsep <em>${t.topic}</em> diterapkan di lingkungan Pondok Pesantren Darul Aman, kemudian kerjakan Kuis Pertemuan ${t.p} di portal pembelajaran.</p>
+      </div>
+    `;
+  }
+
+  // JIKA TIPE ADALAH LKPD
+  return `
+    ${buildKopSuratHTML()}
+    <div style="font-family:Arial,sans-serif; font-size:12.5px; line-height:1.6;">
+      <h2 style="text-align:center; color:#064e3b; font-size:16px; text-decoration:underline; margin-bottom:12px;">LEMBAR KERJA PESERTA DIDIK (LKPD) — PERTEMUAN ${t.p}</h2>
+      <table style="width:100%; border:1px solid #94a3b8; border-collapse:collapse; margin-bottom:14px; font-size:12px;">
+        <tr><td style="padding:6px; border:1px solid #94a3b8; width:50%;"><strong>Nama/Kelompok:</strong> ......................................</td><td style="padding:6px; border:1px solid #94a3b8;"><strong>Kelas:</strong> X-....</td></tr>
+        <tr><td colspan="2" style="padding:6px; border:1px solid #94a3b8;"><strong>Judul Kegiatan:</strong> ${t.topic} (${t.bab})</td></tr>
+      </table>
+      <p><strong>A. Tujuan:</strong> Memahami dan menerapkan konsep <em>${t.topic}</em> secara jujur dan teliti.</p>
+      <p><strong>B. Dasar Teori Singkat:</strong> ${t.materi} Persamaan: ${t.rumus}</p>
+      <p><strong>C. Langkah Kerja:</strong><br/>
+        1. Siapkan alat tulis/alat praktikum sesuai petunjuk guru.<br/>
+        2. Lakukan pengamatan dan catat hasil pada tabel di bawah ini secara jujur.<br/>
+        3. Lakukan analisis perhitungan menggunakan satuan SI yang tepat.</p>
+      <p><strong>D. Tabel Data Pengamatan:</strong></p>
+      <table style="width:100%; border:1px solid #334155; border-collapse:collapse; text-align:center; margin-bottom:14px;">
+        <thead style="background:#ecfdf5;">
+          <tr><th style="border:1px solid #334155; padding:6px;">No</th><th style="border:1px solid #334155; padding:6px;">Besaran / Parameter</th><th style="border:1px solid #334155; padding:6px;">Hasil Pengukuran</th><th style="border:1px solid #334155; padding:6px;">Satuan SI</th></tr>
+        </thead>
+        <tbody>
+          <tr><td style="border:1px solid #334155; padding:12px;">1</td><td style="border:1px solid #334155;"></td><td style="border:1px solid #334155;"></td><td style="border:1px solid #334155;"></td></tr>
+          <tr><td style="border:1px solid #334155; padding:12px;">2</td><td style="border:1px solid #334155;"></td><td style="border:1px solid #334155;"></td><td style="border:1px solid #334155;"></td></tr>
+        </tbody>
+      </table>
+      <p><strong>E. Pertanyaan Analisis & Kesimpulan:</strong><br/>
+        1. Apa hubungan antara hasil percobaan dengan nilai kepesantrenan <em>"${t.nilaiIslam}"</em>?<br/>
+        2. Tuliskan kesimpulan utama kelompok Anda!</p>
+    </div>
+  `;
+}
+ 
     function buildFullPromesHTML() {
       return `
         ${buildKopSuratHTML()}
