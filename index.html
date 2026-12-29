@@ -5565,31 +5565,43 @@ function buildDocContent(type, t) {
 
     let selectedSumatifId = 'sum-h1';
     let activeSumatifQuestions = [];
-    let activeSumatifTab = 'all';
+    activeSumatifTab = 'all';
 
-    // Ambil tepat 10 soal berstandar TKA (PG, PGK, MCMA, Menjodohkan) dari rentang bab
-    function buildSumatifQuestions(pkgId, doShuffle = false) {
-      const list = (SUMATIF_PACKAGES_DB[pkgId] || []).map(q => JSON.parse(JSON.stringify(q)));
-      if (!doShuffle) return list;
+// Pemetaan ID string (dari SUMATIF_LIST) ke key angka (di SUMATIF_PACKAGES_DB)
+const SUMATIF_ID_MAP = {
+  'sum-h1': 1,
+  'sum-sts1': 2,
+  'sum-sas1': 3,
+  'sum-h2': 4,
+  'sum-sts2': 5,
+  'sum-sas2': 6,
+  'sum-h3': 7
+};
 
-      return shuffleArray(list.map(q => {
-        if (q.type === 'PG') {
-          const correctText = q.options[q.correct];
-          q.options = shuffleArray(q.options);
-          q.correct = q.options.indexOf(correctText);
-        } else if (q.type === 'PGK') {
-          const correctTexts = q.correct.map(i => q.options[i]);
-          q.options = shuffleArray(q.options);
-          q.correct = correctTexts.map(txt => q.options.indexOf(txt)).sort((a, b) => a - b);
-        } else if (q.type === 'MCMA') {
-          q.statements = shuffleArray(q.statements);
-        } else if (q.type === 'MATCH') {
-          q.pairs = shuffleArray(q.pairs);
-        }
-        return q;
-      }));
+// Ambil tepat 10 soal berstandar TKA (PG, PGK, MCMA, Menjodohkan) dari rentang bab
+function buildSumatifQuestions(pkgId, doShuffle = false) {
+  const numericId = SUMATIF_ID_MAP[pkgId] || pkgId;
+  const list = (SUMATIF_PACKAGES_DB[numericId] || []).map(q => JSON.parse(JSON.stringify(q)));
+  if (!doShuffle) return list;
+
+  return shuffleArray(list.map(q => {
+    if (q.type === 'PG') {
+      const correctText = q.options[q.correct];
+      q.options = shuffleArray(q.options);
+      q.correct = q.options.indexOf(correctText);
+    } else if (q.type === 'PGK') {
+      const correctTexts = q.correct.map(i => q.options[i]);
+      q.options = shuffleArray(q.options);
+      q.correct = correctTexts.map(txt => q.options.indexOf(txt)).sort((a, b) => a - b);
+    } else if (q.type === 'MCMA') {
+      q.statements = shuffleArray(q.statements);
+    } else if (q.type === 'MATCH') {
+      q.pairs = shuffleArray(q.pairs);
     }
-
+    return q;
+  }));
+}
+    
     function renderSumatifDropdown() {
       const sel = document.getElementById('filter-sumatif-select');
       const filtered = SUMATIF_LIST.filter(s => activeSumatifTab === 'all' || s.type === activeSumatifTab);
