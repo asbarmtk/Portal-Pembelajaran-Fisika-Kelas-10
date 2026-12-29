@@ -193,10 +193,6 @@
             <input id="guru-password" type="password" required placeholder=""
               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none text-sm" />
           </div>
-          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
-            <i class="fa-solid fa-key text-emerald-700 mr-1"></i>
-            Gunakan password guru: <code class="px-1.5 py-0.5 bg-emerald-200/70 rounded font-bold">guru2025</code> atau <code class="px-1.5 py-0.5 bg-emerald-200/70 rounded font-bold">darulaman</code>.
-          </div>
           <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-5 rounded-xl shadow-lg transition">
             <i class="fa-solid fa-unlock-keyhole mr-1.5"></i> Aktifkan Mode Guru
           </button>
@@ -313,7 +309,7 @@
             <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">
               Portal Pembelajaran <span class="text-amber-400">Fisika Kelas X</span>
             </h1>
-            <p class="text-emerald-100 mt-3 text-sm sm:text-base leading-relaxed">
+            <p class="text-emerald-100 mt-3 text-sm sm:text-base leading-relaxed text-justify">
               Selamat datang di ruang belajar digital interaktif yang diampu oleh <strong>Asbar, S.Pd., Gr.</strong> Portal ini dirancang khusus untuk mendukung pembelajaran Fisika Kelas X (Fase E) secara mendalam, terstruktur, dan menyenangkan melalui integrasi nilai-nilai kepesantrenan, notasi rumus ilmiah, serta evaluasi berstandar TKA. Tersusun atas <strong>40 Pertemuan Terstruktur</strong> yang mencakup Semester Ganjil (<em>Bab 1: Pengukuran dalam Kerja Ilmiah</em>) serta Semester Genap (<em>Bab 2: Usaha dan Energi</em> & <em>Bab 3: Energi Terbarukan dan Tak Terbarukan</em>). Di sini, santri dapat mengakses perangkat pembelajaran lengkap (Promes, Modul Ajar, Bahan Ajar, dan LKPD interaktif), berlatih melalui kuis dan tes sumatif, mengumpulkan tugas secara digital, serta memantau perkembangan nilai secara transparan.
             </p>
             <div class="flex flex-wrap gap-3 mt-6">
@@ -884,8 +880,8 @@
       const nama = document.getElementById('login-nama').value.trim();
       const kelas = document.getElementById('login-kelas').value;
       const password = document.getElementById('login-password').value;
-      if (password !== 'santri123' && password.length < 4) {
-        return showToast('Gunakan password demo: santri123', 'error');
+      if (password !== 'FIS10A') {
+        return showToast('Password santri salah!', 'error');
       }
       applySession({ role: 'santri', nama, kelas });
       showToast(`Ahlan wa sahlan, ${nama}!`);
@@ -895,8 +891,8 @@
       e.preventDefault();
       const nama = document.getElementById('guru-nama').value.trim();
       const pwd = document.getElementById('guru-password').value.trim();
-      if (pwd !== 'guru2025' && pwd !== 'darulaman') {
-        return showToast('Password guru salah! Gunakan guru2025 atau darulaman.', 'error');
+      if (pwd !== '150820') {
+        return showToast('Password guru salah!', 'error');
       }
       applySession({ role: 'guru', nama, kelas: 'Guru Fisika' });
       showToast('Mode Guru Aktif! Anda dapat mengedit & menghapus seluruh data.');
