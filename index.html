@@ -5565,48 +5565,7 @@ function buildDocContent(type, t) {
 
     let selectedSumatifId = 'sum-h1';
     let activeSumatifQuestions = [];
-    activeSumatifTab = 'all';
-
-    // Pastikan semua soal PG & PGK pada Tes Sumatif memiliki tepat 5 pilihan jawaban (A–E / 5 kotak centang)
-    function ensureFiveOptions(q, typePool) {
-      if (!q.options || q.options.length >= 5) return q;
-
-      // Kumpulan pengecoh cadangan dari soal bertipe sama di bab yang sama
-      const extraCandidates = [];
-      typePool.forEach(item => {
-        if (item.options) {
-          item.options.forEach(opt => {
-            if (!q.options.includes(opt) && !extraCandidates.includes(opt)) {
-              extraCandidates.push(opt);
-            }
-          });
-        }
-      });
-
-      // Fallback pengecoh umum jika pilihan di pool belum mencukupi
-      const fallbackPG = [
-        'Semua pernyataan di atas benar',
-        'Tidak ada jawaban yang tepat',
-        'Data tidak mencukupi untuk disimpulkan',
-        'Hanya berlaku pada kondisi ideal tanpa gesekan'
-      ];
-      const fallbackPGK = [
-        'Semua pernyataan di atas tidak relevan dengan konsep fisika',
-        'Tidak memengaruhi besaran fisis yang diukur atau dihitung',
-        'Bertentangan dengan hukum kekekalan energi dan satuan SI',
-        'Hanya berlaku pada suhu ruang dan tekanan atmosfer standar'
-      ];
-      const fallbackList = q.type === 'PG' ? fallbackPG : fallbackPGK;
-
-      while (q.options.length < 5) {
-        let candidate = extraCandidates.shift();
-        if (!candidate) {
-          candidate = fallbackList.find(f => !q.options.includes(f)) || `Opsi tambahan ${q.options.length + 1}`;
-        }
-        q.options.push(candidate);
-      }
-      return q;
-    }
+    let activeSumatifTab = 'all';
 
     // Ambil tepat 10 soal berstandar TKA (PG, PGK, MCMA, Menjodohkan) dari rentang bab
     function buildSumatifQuestions(pkgId, doShuffle = false) {
@@ -5671,8 +5630,8 @@ function buildDocContent(type, t) {
     window.renderSumatifRunner = function(sumatifId, doShuffle = false) {
       selectedSumatifId = sumatifId;
       const sumObj = SUMATIF_LIST.find(s => s.id === sumatifId) || SUMATIF_LIST[0];
-      activeSumatifQuestions = buildSumatifQuestions(sumObj.rangeP, doShuffle);
-
+      activeSumatifQuestions = buildSumatifQuestions(sumObj.id, doShuffle);
+      
       const runner = document.getElementById('sumatif-runner-view');
       const studentName = currentSession?.nama || '-';
       const studentClass = currentSession?.kelas || '-';
@@ -6236,6 +6195,7 @@ function buildDocContent(type, t) {
     function initTugasDropdown() {
       document.getElementById('tugas-pertemuan').innerHTML = appData.topics.map(t => `<option value="${t.p}">P${t.p} — ${t.topic}</option>`).join('');
     }
+    
     function renderTugas() {
       document.getElementById('tugas-count-badge').textContent = `${appData.tasks.length} Tugas`;
       document.getElementById('tugas-list').innerHTML = appData.tasks.map(t => `
