@@ -482,18 +482,32 @@
       </section>
 
       <!-- ============ PAGE 4: TES SUMATIF ============ -->
-      <section id="page-sumatif" class="page-section hidden space-y-6 fade-in">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Evaluasi Akhir Terstruktur</span>
-          <h1 class="text-2xl font-extrabold text-emeraldDeep">Tes Sumatif Berstandar TKA</h1>
-          <p class="text-sm text-slate-500">Sumatif Harian (Bab 1, 2, 3), STS, dan SAS dengan format PG, PGK, MCMA, dan Menjodohkan.</p>
+      <section id="page-sumatif" class="page-section hidden space-y-5 fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Standar TKA (10 Soal: PG, PGK, MCMA, Menjodohkan)</span>
+            <h1 class="text-2xl font-extrabold text-emeraldDeep">Tes Sumatif Fisika Kelas X</h1>
+            <p class="text-sm text-slate-500">Pilih jenis tes sumatif untuk langsung mengerjakan 10 soal di halaman ini, atau acak urutan soal & opsi.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="filter-sumatif-select" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium outline-none focus:border-emeraldDeep max-w-xs sm:max-w-md">
+            </select>
+            <button type="button" onclick="shuffleCurrentSumatif()" class="bg-amber-500 hover:bg-amber-600 text-emerald-950 text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-shuffle"></i> Acak Soal
+            </button>
+          </div>
         </div>
+
+        <!-- Tabs Kategori Tes Sumatif -->
         <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm w-fit">
+          <button data-sumatif="all" class="sumatif-tab px-4 py-2 rounded-xl text-sm font-semibold transition">Semua (7 Tes)</button>
           <button data-sumatif="harian" class="sumatif-tab px-4 py-2 rounded-xl text-sm font-semibold transition">Sumatif Harian (Bab)</button>
-          <button data-sumatif="sts" class="sumatif-tab px-4 py-2 rounded-xl text-sm font-semibold transition">Sumatif Tengah Semester (STS)</button>
-          <button data-sumatif="sas" class="sumatif-tab px-4 py-2 rounded-xl text-sm font-semibold transition">Sumatif Akhir Semester (SAS)</button>
+          <button data-sumatif="sts" class="sumatif-tab px-4 py-2 rounded-xl text-sm font-semibold transition">STS (Tengah Semester)</button>
+          <button data-sumatif="sas" class="sumatif-tab px-4 py-2 rounded-xl text-sm font-semibold transition">SAS (Akhir Semester)</button>
         </div>
-        <div id="sumatif-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        <!-- Lembar Soal Tes Sumatif Langsung Tampil Di Sini -->
+        <div id="sumatif-runner-view" class="space-y-5"></div>
       </section>
 
       <!-- ============ PAGE 5: REKAP NILAI & ARSIP ============ -->
@@ -750,13 +764,13 @@
     }
 
     const SUMATIF_LIST = [
-      { id: 'sum-h1', type: 'harian', title: 'Sumatif Harian Bab 1: Pengukuran dalam Kerja Ilmiah', duration: 25, desc: 'Evaluasi besaran, dimensi $[M][L]^2[T]^{-2}$, angka penting, alat ukur, dan ketidakpastian $\\Delta x$.' },
-      { id: 'sum-h2', type: 'harian', title: 'Sumatif Harian Bab 2: Usaha dan Energi', duration: 25, desc: 'Evaluasi $W = Fs\\cos\\theta$, $E_k = \\frac{1}{2}mv^2$, $E_p = mgh$, daya, dan efisiensi $\\eta$.' },
-      { id: 'sum-h3', type: 'harian', title: 'Sumatif Harian Bab 3: Energi Terbarukan & Tak Terbarukan', duration: 25, desc: 'Evaluasi energi fosil, PLTS, PLTB, PLTA, geotermal, biogas, dan konservasi energi.' },
-      { id: 'sum-sts1', type: 'sts', title: 'STS Semester Ganjil (P1–P10: Pengukuran)', duration: 40, desc: 'Sumatif Tengah Semester Ganjil Bab 1 Pengukuran.' },
-      { id: 'sum-sts2', type: 'sts', title: 'STS Semester Genap (P21–P30: Usaha & Energi)', duration: 40, desc: 'Sumatif Tengah Semester Genap Bab 2 Usaha dan Energi.' },
-      { id: 'sum-sas1', type: 'sas', title: 'SAS Semester Ganjil (P1–P20: Bab 1 Lengkap)', duration: 60, desc: 'Sumatif Akhir Semester Ganjil berstandar TKA.' },
-      { id: 'sum-sas2', type: 'sas', title: 'SAS Semester Genap (P21–P40: Bab 2 & Bab 3)', duration: 60, desc: 'Sumatif Akhir Semester Genap berstandar TKA.' },
+      { id: 'sum-h1', type: 'harian', title: 'Tes Sumatif Harian Bab 1: Pengukuran dalam Kerja Ilmiah', rangeP: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], desc: '10 soal berstandar TKA (PG, PGK, MCMA, Menjodohkan) sesuai materi Bab 1.' },
+      { id: 'sum-h2', type: 'harian', title: 'Tes Sumatif Harian Bab 2: Usaha dan Energi', rangeP: [21, 22, 23, 24, 25, 26, 27, 28, 29, 30], desc: '10 soal berstandar TKA (PG, PGK, MCMA, Menjodohkan) sesuai materi Bab 2.' },
+      { id: 'sum-h3', type: 'harian', title: 'Tes Sumatif Harian Bab 3: Energi Terbarukan & Tak Terbarukan', rangeP: [31, 32, 33, 34, 35, 36, 37, 38, 39, 40], desc: '10 soal berstandar TKA (PG, PGK, MCMA, Menjodohkan) sesuai materi Bab 3.' },
+      { id: 'sum-sts1', type: 'sts', title: 'Tes Sumatif Tengah Semester Ganjil (Setengah Bagian Bab 1)', rangeP: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], desc: '10 soal berstandar TKA (PG, PGK, MCMA, Menjodohkan) sesuai materi P1–P10.' },
+      { id: 'sum-sts2', type: 'sts', title: 'Tes Sumatif Tengah Semester Genap (Bab 2)', rangeP: [21, 22, 23, 24, 25, 26, 27, 28, 29, 30], desc: '10 soal berstandar TKA (PG, PGK, MCMA, Menjodohkan) sesuai materi Bab 2.' },
+      { id: 'sum-sas1', type: 'sas', title: 'Tes Sumatif Akhir Semester Ganjil (Bab 1 Lengkap)', rangeP: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], desc: '10 soal berstandar TKA (PG, PGK, MCMA, Menjodohkan) sesuai materi Bab 1.' },
+      { id: 'sum-sas2', type: 'sas', title: 'Tes Sumatif Akhir Semester Genap (Bab 2 & Bab 3)', rangeP: [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40], desc: '10 soal berstandar TKA (PG, PGK, MCMA, Menjodohkan) sesuai materi Bab 2 dan Bab 3.' }
     ];
 
     // =========================================================================
@@ -4789,42 +4803,333 @@ function buildDocContent(type, t) {
       showToast('Urutan soal dan pilihan jawaban berhasil diacak!');
     };
 
+    let selectedSumatifId = 'sum-h1';
+    let activeSumatifQuestions = [];
+    activeSumatifTab = 'all';
+
+    // Ambil tepat 10 soal berstandar TKA (PG, PGK, MCMA, Menjodohkan) dari rentang bab
+    function buildSumatifQuestions(rangeP, doShuffle = false) {
+      const pool = [];
+      rangeP.forEach(p => {
+        const qList = QUIZ_TKA_DB[p] || [];
+        qList.forEach(q => {
+          pool.push(JSON.parse(JSON.stringify(q)));
+        });
+      });
+
+      const byType = {
+        PG: pool.filter(q => q.type === 'PG'),
+        PGK: pool.filter(q => q.type === 'PGK'),
+        MCMA: pool.filter(q => q.type === 'MCMA'),
+        MATCH: pool.filter(q => q.type === 'MATCH')
+      };
+
+      // Komposisi 10 soal: 3 PG, 3 PGK, 2 MCMA, 2 Menjodohkan
+      const pick = (arr, n) => (doShuffle ? shuffleArray(arr) : arr).slice(0, n);
+      let selected = [
+        ...pick(byType.PG, 3),
+        ...pick(byType.PGK, 3),
+        ...pick(byType.MCMA, 2),
+        ...pick(byType.MATCH, 2)
+      ];
+
+      // Jika diacak, acak urutan soal & isi opsi / pernyataan / pasangan
+      if (doShuffle) {
+        selected = shuffleArray(selected.map(q => {
+          if (q.type === 'PG') {
+            const correctText = q.options[q.correct];
+            q.options = shuffleArray(q.options);
+            q.correct = q.options.indexOf(correctText);
+          } else if (q.type === 'PGK') {
+            const correctTexts = q.correct.map(i => q.options[i]);
+            q.options = shuffleArray(q.options);
+            q.correct = correctTexts.map(txt => q.options.indexOf(txt)).sort((a, b) => a - b);
+          } else if (q.type === 'MCMA') {
+            q.statements = shuffleArray(q.statements);
+          } else if (q.type === 'MATCH') {
+            q.pairs = shuffleArray(q.pairs);
+          }
+          return q;
+        }));
+      }
+
+      return selected;
+    }
+
+    function renderSumatifDropdown() {
+      const sel = document.getElementById('filter-sumatif-select');
+      const filtered = SUMATIF_LIST.filter(s => activeSumatifTab === 'all' || s.type === activeSumatifTab);
+      sel.innerHTML = filtered.map(s => `<option value="${s.id}">${s.title}</option>`).join('');
+      if (filtered.length > 0) {
+        if (!filtered.some(s => s.id === selectedSumatifId)) selectedSumatifId = filtered[0].id;
+        sel.value = selectedSumatifId;
+      }
+    }
+
     function renderSumatifList() {
       document.querySelectorAll('.sumatif-tab').forEach(btn => {
         btn.className = btn.dataset.sumatif === activeSumatifTab
           ? 'sumatif-tab px-4 py-2 rounded-xl text-sm font-bold bg-emeraldDeep text-white shadow-sm transition'
           : 'sumatif-tab px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition';
       });
-      const list = SUMATIF_LIST.filter(s => s.type === activeSumatifTab);
-      const container = document.getElementById('sumatif-list');
-      container.innerHTML = list.map(s => `
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between gap-4">
-          <div>
-            <div class="flex items-center gap-2 mb-2">
-              <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 uppercase">${s.type}</span>
-              <span class="text-xs text-slate-500 font-semibold">Format LKPD TKA • Tanpa Timer</span>
-            </div>
-            <h3 class="text-lg font-bold text-emeraldDeep">${s.title}</h3>
-            <p class="text-sm text-slate-600 mt-1">${s.desc}</p>
-          </div>
-          <button onclick="startSumatif('${s.title}')"
-            class="bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold py-2.5 px-5 rounded-xl text-sm shadow transition w-fit flex items-center gap-2">
-            <i class="fa-solid fa-pen-to-square"></i> Mulai Ujian
-          </button>
-        </div>
-      `).join('');
-      renderMath(container);
+      renderSumatifDropdown();
+      window.renderSumatifRunner(selectedSumatifId, false);
     }
+
     document.querySelectorAll('.sumatif-tab').forEach(btn => {
-      btn.addEventListener('click', () => { activeSumatifTab = btn.dataset.sumatif; renderSumatifList(); });
+      btn.addEventListener('click', () => {
+        activeSumatifTab = btn.dataset.sumatif;
+        renderSumatifList();
+      });
     });
 
-    window.startSumatif = (title) => {
-      selectedQuizP = 20;
-      navigateTo('kuis');
-      window.startQuiz('Sumatif', title, 20, true);
+    document.getElementById('filter-sumatif-select').addEventListener('change', (e) => {
+      selectedSumatifId = e.target.value;
+      window.renderSumatifRunner(selectedSumatifId, false);
+    });
+
+    window.shuffleCurrentSumatif = function() {
+      window.renderSumatifRunner(selectedSumatifId, true);
+      showToast('Urutan 10 soal Tes Sumatif dan pilihan jawaban berhasil diacak!');
     };
 
+    window.renderSumatifRunner = function(sumatifId, doShuffle = false) {
+      selectedSumatifId = sumatifId;
+      const sumObj = SUMATIF_LIST.find(s => s.id === sumatifId) || SUMATIF_LIST[0];
+      activeSumatifQuestions = buildSumatifQuestions(sumObj.rangeP, doShuffle);
+
+      const runner = document.getElementById('sumatif-runner-view');
+      const studentName = currentSession?.nama || '-';
+      const studentClass = currentSession?.kelas || '-';
+      const todayStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      const bobot = 10; // 10 soal × 10 poin = 100
+
+      runner.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-300 shadow-md p-6 sm:p-10" style="font-family: Arial, sans-serif; color: #1e293b;">
+          ${buildKopSuratHTML()}
+
+          <h2 style="text-align:center; color:#064e3b; font-size:16px; font-weight:800; text-decoration:underline; margin:6px 0 2px 0;">
+            ${sumObj.title.toUpperCase()}
+          </h2>
+          <p style="text-align:center; margin:0 0 14px 0; font-size:12px; color:#475569;">
+            <strong>${sumObj.desc}</strong>
+            ${doShuffle ? '<span style="margin-left:8px; background:#fef3c7; color:#92400e; padding:2px 8px; border-radius:999px; font-size:10.5px; font-weight:bold;">🔀 Soal Teracak</span>' : ''}
+          </p>
+
+          <table style="width:100%; border:1px solid #94a3b8; border-collapse:collapse; margin-bottom:14px; font-size:12px;">
+            <tr>
+              <td style="padding:6px 10px; border:1px solid #94a3b8; width:45%;"><strong>Nama Santri:</strong> ${studentName}</td>
+              <td style="padding:6px 10px; border:1px solid #94a3b8; width:25%;"><strong>Kelas:</strong> ${studentClass}</td>
+              <td style="padding:6px 10px; border:1px solid #94a3b8; width:30%;"><strong>Tanggal:</strong> ${todayStr}</td>
+            </tr>
+            <tr>
+              <td colspan="3" style="padding:6px 10px; border:1px solid #94a3b8; background:#ecfdf5; font-size:11.5px; color:#065f46;">
+                <strong>Komposisi Soal:</strong> 3 Pilihan Ganda (PG), 3 PG Kompleks (PGK), 2 Benar/Salah (MCMA), dan 2 Menjodohkan • <strong>Total Skor Maksimal: 100</strong>
+              </td>
+            </tr>
+          </table>
+
+          <form id="active-sumatif-form" class="space-y-6">
+            ${activeSumatifQuestions.map((q, idx) => {
+              const headerColor = q.type === 'PG' ? '#064e3b' : q.type === 'PGK' ? '#047857' : q.type === 'MCMA' ? '#d97706' : '#0f766e';
+              const typeLabel = q.type === 'PG' ? 'PILIHAN GANDA (PG)' : q.type === 'PGK' ? 'PILIHAN GANDA KOMPLEKS (PGK)' : q.type === 'MCMA' ? 'BENAR / SALAH (MCMA)' : 'MENJODOHKAN';
+
+              if (q.type === 'PG') {
+                return `
+                  <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden;">
+                    <div style="background:${headerColor}; color:#fff; padding:6px 12px; font-size:12px; font-weight:bold;">
+                      SOAL ${idx + 1} — ${typeLabel} (Bobot ${bobot} Poin)
+                    </div>
+                    <div style="padding:12px 14px; font-size:13px;">
+                      <p style="margin:0 0 10px 0; font-weight:600; line-height:1.5;">${q.question}</p>
+                      <div class="space-y-2">
+                        ${q.options.map((opt, oi) => `
+                          <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 hover:bg-emerald-50/50 cursor-pointer text-[13px]">
+                            <input type="radio" name="sum-pg-${idx}" value="${oi}" required class="mt-0.5 accent-emerald-700"/>
+                            <span><strong>${String.fromCharCode(65 + oi)}.</strong> ${opt}</span>
+                          </label>
+                        `).join('')}
+                      </div>
+                      <div id="sum-feedback-${idx}" class="hidden mt-3 p-3 rounded-lg text-xs"></div>
+                    </div>
+                  </div>`;
+              }
+
+              if (q.type === 'PGK') {
+                return `
+                  <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden;">
+                    <div style="background:${headerColor}; color:#fff; padding:6px 12px; font-size:12px; font-weight:bold;">
+                      SOAL ${idx + 1} — ${typeLabel} (Bobot ${bobot} Poin)
+                    </div>
+                    <div style="padding:12px 14px; font-size:13px;">
+                      <p style="margin:0 0 4px 0; font-weight:600; line-height:1.5;">${q.question}</p>
+                      <p style="margin:0 0 10px 0; font-size:11px; color:#047857;"><em>*Centang seluruh jawaban yang benar</em></p>
+                      <div class="space-y-2">
+                        ${q.options.map((opt, oi) => `
+                          <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 hover:bg-emerald-50/50 cursor-pointer text-[13px]">
+                            <input type="checkbox" name="sum-pgk-${idx}" value="${oi}" class="mt-0.5 accent-emerald-700"/>
+                            <span>${opt}</span>
+                          </label>
+                        `).join('')}
+                      </div>
+                      <div id="sum-feedback-${idx}" class="hidden mt-3 p-3 rounded-lg text-xs"></div>
+                    </div>
+                  </div>`;
+              }
+
+              if (q.type === 'MCMA') {
+                return `
+                  <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden;">
+                    <div style="background:${headerColor}; color:#fff; padding:6px 12px; font-size:12px; font-weight:bold;">
+                      SOAL ${idx + 1} — ${typeLabel} (Bobot ${bobot} Poin)
+                    </div>
+                    <div style="padding:12px 14px; font-size:13px;">
+                      <p style="margin:0 0 10px 0; font-weight:600; line-height:1.5;">${q.question}</p>
+                      <div class="overflow-x-auto">
+                        <table style="width:100%; border-collapse:collapse; border:1px solid #cbd5e1; font-size:12.5px;">
+                          <thead style="background:#fffbeb; color:#92400e;">
+                            <tr>
+                              <th style="border:1px solid #cbd5e1; padding:8px; text-align:left;">Pernyataan</th>
+                              <th style="border:1px solid #cbd5e1; padding:8px; width:75px; text-align:center;">Benar</th>
+                              <th style="border:1px solid #cbd5e1; padding:8px; width:75px; text-align:center;">Salah</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            ${q.statements.map((st, si) => `
+                              <tr>
+                                <td style="border:1px solid #cbd5e1; padding:8px;">${st.text}</td>
+                                <td style="border:1px solid #cbd5e1; padding:8px; text-align:center;"><input type="radio" name="sum-mcma-${idx}-${si}" value="Benar" required class="accent-emerald-700"/></td>
+                                <td style="border:1px solid #cbd5e1; padding:8px; text-align:center;"><input type="radio" name="sum-mcma-${idx}-${si}" value="Salah" required class="accent-emerald-700"/></td>
+                              </tr>
+                            `).join('')}
+                          </tbody>
+                        </table>
+                      </div>
+                      <div id="sum-feedback-${idx}" class="hidden mt-3 p-3 rounded-lg text-xs"></div>
+                    </div>
+                  </div>`;
+              }
+
+              return `
+                <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden;">
+                  <div style="background:${headerColor}; color:#fff; padding:6px 12px; font-size:12px; font-weight:bold;">
+                    SOAL ${idx + 1} — ${typeLabel} (Bobot ${bobot} Poin)
+                  </div>
+                  <div style="padding:12px 14px; font-size:13px;">
+                    <p style="margin:0 0 10px 0; font-weight:600; line-height:1.5;">${q.question}</p>
+                    <div class="space-y-2">
+                      ${q.pairs.map((pair, pi) => `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                          <span class="font-semibold text-[13px] text-emeraldDeep">${pi + 1}. ${pair.left}</span>
+                          <select name="sum-match-${idx}-${pi}" required class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-[12.5px] outline-none focus:border-emeraldDeep">
+                            <option value="">-- Pilih Pasangan --</option>
+                            ${q.pairs.slice().sort((a, b) => a.right.localeCompare(b.right)).map(p => `<option value="${p.right}">${p.right}</option>`).join('')}
+                          </select>
+                        </div>
+                      `).join('')}
+                    </div>
+                    <div id="sum-feedback-${idx}" class="hidden mt-3 p-3 rounded-lg text-xs"></div>
+                  </div>
+                </div>`;
+            }).join('')}
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 no-print">
+              <button type="button" onclick="shuffleCurrentSumatif()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold py-2.5 px-5 rounded-xl text-xs transition flex items-center gap-1.5">
+                <i class="fa-solid fa-shuffle"></i> Acak Ulang Soal
+              </button>
+              <button type="submit" id="btn-submit-sumatif" class="bg-emeraldDeep hover:bg-emeraldMid text-white font-bold py-3 px-7 rounded-xl text-sm shadow-lg transition flex items-center gap-2">
+                <i class="fa-solid fa-check-double"></i> Koreksi & Lihat Nilai
+              </button>
+            </div>
+          </form>
+
+          <div id="sumatif-result-box" class="hidden mt-6"></div>
+        </div>
+      `;
+
+      renderMath(runner);
+
+      document.getElementById('active-sumatif-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        let totalScore = 0;
+
+        activeSumatifQuestions.forEach((q, idx) => {
+          const fb = document.getElementById(`sum-feedback-${idx}`);
+          if (q.type === 'PG') {
+            const pgAns = parseInt(fd.get(`sum-pg-${idx}`), 10);
+            const ok = pgAns === q.correct;
+            if (ok) totalScore += bobot;
+            fb.className = `mt-3 p-3 rounded-lg text-xs border ${ok ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-rose-50 border-rose-300 text-rose-900'}`;
+            fb.innerHTML = `<strong>${ok ? `✓ Benar (+${bobot} Poin)` : `✗ Kurang Tepat (0 Poin) — Kunci: ${String.fromCharCode(65 + q.correct)}`}</strong><br/>Pembahasan: ${q.explanation}`;
+          } else if (q.type === 'PGK') {
+            const picked = [...e.target.querySelectorAll(`input[name="sum-pgk-${idx}"]:checked`)].map(c => parseInt(c.value, 10)).sort((a, b) => a - b);
+            const key = q.correct.slice().sort((a, b) => a - b);
+            let sc = 0;
+            if (picked.join(',') === key.join(',')) {
+              sc = bobot;
+            } else if (picked.length > 0) {
+              const r = picked.filter(v => key.includes(v)).length;
+              const w = picked.filter(v => !key.includes(v)).length;
+              sc = Math.max(0, Math.round(((r - w) / key.length) * bobot));
+            }
+            totalScore += sc;
+            fb.className = `mt-3 p-3 rounded-lg text-xs border ${sc === bobot ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-amber-50 border-amber-300 text-amber-900'}`;
+            fb.innerHTML = `<strong>${sc === bobot ? `✓ Benar Sempurna (+${bobot} Poin)` : `Skor PGK: +${sc}/${bobot} Poin`}</strong><br/>Pembahasan: ${q.explanation}`;
+          } else if (q.type === 'MCMA') {
+            let mRight = 0;
+            q.statements.forEach((st, si) => { if (fd.get(`sum-mcma-${idx}-${si}`) === st.answer) mRight++; });
+            const sc = Math.round((mRight / q.statements.length) * bobot);
+            totalScore += sc;
+            fb.className = `mt-3 p-3 rounded-lg text-xs border ${mRight === q.statements.length ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-amber-50 border-amber-300 text-amber-900'}`;
+            fb.innerHTML = `<strong>Benar ${mRight}/${q.statements.length} pernyataan (+${sc}/${bobot} Poin)</strong><br/>Pembahasan: ${q.explanation}`;
+          } else if (q.type === 'MATCH') {
+            let mtRight = 0;
+            q.pairs.forEach((pair, pi) => { if (fd.get(`sum-match-${idx}-${pi}`) === pair.right) mtRight++; });
+            const sc = Math.round((mtRight / q.pairs.length) * bobot);
+            totalScore += sc;
+            fb.className = `mt-3 p-3 rounded-lg text-xs border ${mtRight === q.pairs.length ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-amber-50 border-amber-300 text-amber-900'}`;
+            fb.innerHTML = `<strong>Pasangan tepat ${mtRight}/${q.pairs.length} (+${sc}/${bobot} Poin)</strong><br/>Pembahasan: ${q.explanation}`;
+          }
+        });
+
+        e.target.querySelectorAll('input, select').forEach(el => el.disabled = true);
+        const btnSubmit = document.getElementById('btn-submit-sumatif');
+        if (btnSubmit) btnSubmit.classList.add('hidden');
+
+        appData.scores.unshift({
+          id: 's-' + Date.now(),
+          date: new Date().toISOString().split('T')[0],
+          category: 'Tes Sumatif',
+          title: sumObj.title,
+          score: totalScore
+        });
+        saveAppData(appData);
+
+        const pred = getPredikat(totalScore);
+        const res = document.getElementById('sumatif-result-box');
+        res.classList.remove('hidden');
+        res.innerHTML = `
+          <div style="border:2px solid #064e3b; background:#ecfdf5; border-radius:12px; padding:20px; text-align:center;">
+            <p style="margin:0; font-size:12px; font-weight:bold; color:#047857; text-transform:uppercase; letter-spacing:1px;">Hasil Koreksi Otomatis Tes Sumatif</p>
+            <h3 style="margin:4px 0 10px 0; font-size:20px; font-weight:900; color:#064e3b;">Alhamdulillah, Selesai!</h3>
+            <div style="display:inline-block; background:#064e3b; color:#fff; padding:12px 32px; border-radius:12px; margin-bottom:10px;">
+              <span style="font-size:11px; color:#fcd34d; display:block; font-weight:bold;">NILAI AKHIR</span>
+              <span style="font-size:36px; font-weight:900;">${totalScore}</span>
+            </div>
+            <p style="margin:4px 0 14px 0; font-size:13px;">Predikat: <strong class="px-3 py-1 rounded-full ${pred.cls}">${pred.label}</strong></p>
+            <div class="flex flex-wrap justify-center gap-3 no-print">
+              <button type="button" onclick="navigateTo('rekap')" class="bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold py-2.5 px-5 rounded-xl text-sm transition">Lihat Rekap Nilai</button>
+              <button type="button" onclick="shuffleCurrentSumatif()" class="bg-emeraldDeep hover:bg-emeraldMid text-white font-bold py-2.5 px-5 rounded-xl text-sm transition"><i class="fa-solid fa-shuffle mr-1"></i> Kerjakan Lagi (Acak)</button>
+            </div>
+          </div>
+        `;
+        renderMath(document.getElementById('active-sumatif-form'));
+        res.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast(`Tes Sumatif dikoreksi! Nilai ${totalScore} tersimpan ke Rekap Nilai.`);
+      });
+    };
+    
     // ==================== RUNNER KUIS LANGSUNG DI HALAMAN + ACAK SOAL ====================
     window.startQuiz = function(category, title, pNumber, doShuffle = false) {
       if (activeQuizTimer) { clearInterval(activeQuizTimer); activeQuizTimer = null; }
