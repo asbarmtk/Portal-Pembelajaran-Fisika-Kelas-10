@@ -314,7 +314,7 @@
               Portal Pembelajaran <span class="text-amber-400">Fisika Kelas X</span>
             </h1>
             <p class="text-emerald-100 mt-3 text-sm sm:text-base leading-relaxed">
-              Selamat datang di ruang belajar digital interaktif yang diampu oleh <strong>Asbar, S.Pd., Gr.</strong> Tersusun atas <strong>40 Pertemuan Terstruktur</strong>: Semester Ganjil (<em>Bab 1: Pengukuran dalam Kerja Ilmiah</em>) serta Semester Genap (<em>Bab 2: Usaha dan Energi</em> & <em>Bab 3: Energi Terbarukan dan Tak Terbarukan</em>).
+              Selamat datang di ruang belajar digital interaktif yang diampu oleh <strong>Asbar, S.Pd., Gr.</strong> Portal ini dirancang khusus untuk mendukung pembelajaran Fisika Kelas X (Fase E) secara mendalam, terstruktur, dan menyenangkan melalui integrasi nilai-nilai kepesantrenan, notasi rumus ilmiah (KaTeX), serta evaluasi berstandar TKA. Tersusun atas <strong>40 Pertemuan Terstruktur</strong> yang mencakup Semester Ganjil (<em>Bab 1: Pengukuran dalam Kerja Ilmiah</em>) serta Semester Genap (<em>Bab 2: Usaha dan Energi</em> & <em>Bab 3: Energi Terbarukan dan Tak Terbarukan</em>). Di sini, santri dapat mengakses perangkat pembelajaran lengkap (Promes, Modul Ajar, Bahan Ajar, dan LKPD interaktif), berlatih melalui kuis dan tes sumatif, mengumpulkan tugas secara digital, serta memantau perkembangan nilai secara transparan.
             </p>
             <div class="flex flex-wrap gap-3 mt-6">
               <button onclick="navigateTo('perangkat')" class="bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold py-2.5 px-5 rounded-xl text-sm shadow-lg transition flex items-center gap-2">
@@ -325,48 +325,8 @@
               </button>
             </div>
           </div>
-        </div>
-
-        <!-- Ringkasan Statistik -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emeraldDeep flex items-center justify-center text-xl">
-              <i class="fa-solid fa-calendar-check"></i>
-            </div>
-            <div>
-              <p class="text-xs text-slate-500 font-semibold">Total Pertemuan</p>
-              <p id="stat-total-pertemuan" class="text-2xl font-extrabold text-slate-800">40</p>
-            </div>
-          </div>
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl">
-              <i class="fa-solid fa-list-check"></i>
-            </div>
-            <div>
-              <p class="text-xs text-slate-500 font-semibold">Kuis & Tes Selesai</p>
-              <p id="stat-quiz-done" class="text-2xl font-extrabold text-slate-800">0</p>
-            </div>
-          </div>
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl">
-              <i class="fa-solid fa-chart-line"></i>
-            </div>
-            <div>
-              <p class="text-xs text-slate-500 font-semibold">Rata-rata Nilai</p>
-              <p id="stat-avg-score" class="text-2xl font-extrabold text-slate-800">0</p>
-            </div>
-          </div>
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl">
-              <i class="fa-solid fa-file-arrow-up"></i>
-            </div>
-            <div>
-              <p class="text-xs text-slate-500 font-semibold">Tugas Terkumpul</p>
-              <p id="stat-task-done" class="text-2xl font-extrabold text-slate-800">0</p>
-            </div>
-          </div>
-        </div>
-
+        </div>  
+      
         <!-- Peta Kurikulum Baru -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="bg-white rounded-2xl p-5 border-t-4 border-emeraldDeep shadow-sm">
@@ -1010,11 +970,18 @@
     });
 
     function updateDashboardStats() {
-      document.getElementById('stat-total-pertemuan').textContent = appData.topics.length;
-      document.getElementById('stat-quiz-done').textContent = appData.scores.length;
-      document.getElementById('stat-task-done').textContent = appData.tasks.length;
-      const avg = appData.scores.length ? Math.round(appData.scores.reduce((a, b) => a + b.score, 0) / appData.scores.length) : 0;
-      document.getElementById('stat-avg-score').textContent = avg;
+      const elTotal = document.getElementById('stat-total-pertemuan');
+      const elQuiz = document.getElementById('stat-quiz-done');
+      const elTask = document.getElementById('stat-task-done');
+      const elAvg = document.getElementById('stat-avg-score');
+
+      if (elTotal) elTotal.textContent = appData.topics.length;
+      if (elQuiz) elQuiz.textContent = appData.scores.length;
+      if (elTask) elTask.textContent = appData.tasks.length;
+      if (elAvg) {
+        const avg = appData.scores.length ? Math.round(appData.scores.reduce((a, b) => a + b.score, 0) / appData.scores.length) : 0;
+        elAvg.textContent = avg;
+      }
     }
 
     // =========================================================================
