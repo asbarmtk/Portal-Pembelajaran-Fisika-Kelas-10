@@ -3148,7 +3148,7 @@ function buildDocContent(type, t) {
         {
           type: 'PG',
           question: 'Seorang santri mempelajari fenomena gema suara adzan dari menara masjid serta menyusun hukum yang menjelaskan pemantulan bunyi tersebut. Kumpulan hukum dan konsep yang teruji tersebut merupakan contoh hakikat fisika sebagai...',
-          options: ['Produk', 'Proses', 'Sikap', 'Hipotesis'],
+          options: ['Produk', 'Proses', 'Sikap', 'Hipotesis', 'Observasi'],
           correct: 0,
           explanation: 'Fisika sebagai produk (a body of knowledge) meliputi fakta, konsep, prinsip, hukum, dan teori yang telah teruji kebenarannya.'
         },
@@ -3159,10 +3159,11 @@ function buildDocContent(type, t) {
             'Jujur mencatat data praktikum meskipun berbeda dari perkiraan teman',
             'Hukum Kekekalan Energi Mekanik',
             'Terbuka menerima bukti eksperimen baru yang lebih akurat',
-            'Melakukan pengukuran diameter kelereng berulang kali'
+            'Melakukan pengukuran diameter kelereng berulang kali',
+            'Teliti dan sabar saat mengolah data hasil pengukuran'
           ],
-          correct: [0, 2],
-          explanation: 'Jujur (shiddiq) dan terbuka terhadap bukti baru adalah sikap ilmiah. Hukum fisika adalah produk, sedangkan melakukan pengukuran adalah proses.'
+          correct: [0, 2, 4],
+          explanation: 'Jujur (shiddiq), terbuka terhadap bukti baru, serta teliti dan sabar adalah sikap ilmiah. Hukum fisika adalah produk, sedangkan melakukan pengukuran adalah proses.'
         },
         {
           type: 'MCMA',
@@ -3189,7 +3190,7 @@ function buildDocContent(type, t) {
         {
           type: 'PG',
           question: 'Dalam eksperimen "Pengaruh warna kain terhadap kecepatan pengeringan baju di bawah sinar matahari", variabel yang sengaja diubah-ubah oleh peneliti adalah...',
-          options: ['Warna kain', 'Kecepatan pengeringan kain', 'Intensitas cahaya matahari', 'Jenis dan ukuran kain'],
+          options: ['Warna kain', 'Kecepatan pengeringan kain', 'Intensitas cahaya matahari', 'Jenis dan ukuran kain', 'Suhu udara lingkungan'],
           correct: 0,
           explanation: 'Variabel bebas adalah variabel yang sengaja diubah/divariasikan oleh peneliti, yaitu warna kain.'
         },
@@ -3200,10 +3201,11 @@ function buildDocContent(type, t) {
             'Membaca petunjuk alat ukur sebelum menggunakannya',
             'Makan dan minum di dekat rangkaian listrik percobaan',
             'Melaporkan segera jika ada alat kaca yang retak atau kabel terkelupas',
-            'Menempatkan peralatan secara rapi setelah praktikum selesai'
+            'Menempatkan peralatan secara rapi setelah praktikum selesai',
+            'Bercanda dan berlarian di sekitar meja praktikum'
           ],
           correct: [0, 2, 3],
-          explanation: 'Dilarang makan dan minum di dalam area praktikum laboratorium demi keselamatan.'
+          explanation: 'Dilarang makan/minum dan bercanda/berlarian di dalam area praktikum laboratorium demi keselamatan.'
         },
         {
           type: 'MCMA',
@@ -3230,16 +3232,16 @@ function buildDocContent(type, t) {
         {
           type: 'PG',
           question: 'Di antara pilihan berikut, pasangan besaran pokok beserta satuan Sistem Internasional (SI) yang BENAR adalah...',
-          options: ['Suhu – Kelvin (K)', 'Suhu – Celsius (°C)', 'Massa – Gram (g)', 'Panjang – Sentimeter (cm)'],
+          options: ['Suhu – Kelvin (K)', 'Suhu – Celsius (°C)', 'Massa – Gram (g)', 'Panjang – Sentimeter (cm)', 'Waktu – Menit (min)'],
           correct: 0,
-          explanation: 'Satuan SI suhu adalah Kelvin (K), massa adalah kilogram (kg), dan panjang adalah meter (m).'
+          explanation: 'Satuan SI suhu adalah Kelvin (K), massa adalah kilogram (kg), panjang adalah meter (m), dan waktu adalah sekon (s).'
         },
         {
           type: 'PGK',
           question: 'Manakah di antara besaran berikut yang merupakan <strong>besaran pokok SI</strong>?',
-          options: ['Kuat arus listrik', 'Berat benda', 'Intensitas cahaya', 'Jumlah zat'],
+          options: ['Kuat arus listrik', 'Berat benda', 'Intensitas cahaya', 'Jumlah zat', 'Kecepatan gerak'],
           correct: [0, 2, 3],
-          explanation: 'Berat (Newton) adalah besaran turunan, sedangkan kuat arus, intensitas cahaya, dan jumlah zat adalah besaran pokok.'
+          explanation: 'Berat (Newton) dan kecepatan (m/s) adalah besaran turunan, sedangkan kuat arus, intensitas cahaya, dan jumlah zat adalah besaran pokok.'
         },
         {
           type: 'MCMA',
@@ -3940,7 +3942,7 @@ function buildDocContent(type, t) {
         {
           type: 'PG',
           question: 'Sebuah koper ditarik gaya $50\\,\\text{N}$ membentuk sudut $60^\\circ$ terhadap lantai mendatar sehingga berpindah $6\\,\\text{m}$ ($\\cos 60^\\circ = 0,5$). Besar usaha yang dilakukan adalah...',
-          options: ['$150\\,\\text{J}$', '$300\\,\\text{J}$', '$75\\,\\text{J}$', '$0\\,\\text{J}$'],
+          options: ['$150\\,\\text{J}$', '$300\\,\\text{J}$', '$75\\,\\text{J}$', '$0\\,\\text{J}$', '$250\\,\\text{J}$'],
           correct: 0,
           explanation: '$W = F \\cdot s \\cdot \\cos 60^\\circ = 50 \\times 6 \\times 0,5 = 150\\,\\text{J}$.'
         },
@@ -3951,7 +3953,8 @@ function buildDocContent(type, t) {
             'Mendorong tembok masjid sekuat tenaga namun tidak bergeser',
             'Memikul karung beras sambil berjalan lurus mendatar',
             'Menarik gerobak sejajar lantai hingga berpindah 10 m',
-            'Gaya yang bekerja tegak lurus dengan arah perpindahan ($\\theta = 90^\\circ$)'
+            'Gaya yang bekerja tegak lurus dengan arah perpindahan ($\\theta = 90^\\circ$)',
+            'Menjatuhkan bola besi dari ketinggian 5 m menuju lantai'
           ],
           correct: [0, 1, 3],
           explanation: 'Usaha nol jika perpindahan $s = 0$ atau sudut gaya terhadap perpindahan $90^\\circ$.'
@@ -3981,7 +3984,7 @@ function buildDocContent(type, t) {
         {
           type: 'PG',
           question: 'Gaya $F_1 = 50\\,\\text{N}$ ke kanan dan $F_2 = 20\\,\\text{N}$ ke kiri bekerja pada balok yang bergeser $4\\,\\text{m}$ ke kanan. Usaha total yang bekerja adalah...',
-          options: ['$120\\,\\text{J}$', '$280\\,\\text{J}$', '$80\\,\\text{J}$', '$200\\,\\text{J}$'],
+          options: ['$120\\,\\text{J}$', '$280\\,\\text{J}$', '$80\\,\\text{J}$', '$200\\,\\text{J}$', '$30\\,\\text{J}$'],
           correct: 0,
           explanation: '$F_{\\text{net}} = 50 - 20 = 30\\,\\text{N}$, maka $W = 30 \\times 4 = 120\\,\\text{J}$.'
         },
@@ -3992,10 +3995,11 @@ function buildDocContent(type, t) {
             'Usaha sama dengan luas daerah di bawah grafik $F$–$s$',
             'Luas di atas sumbu-$s$ bernilai positif',
             'Luas di bawah sumbu-$s$ bernilai negatif',
-            'Hanya berlaku jika besar gaya selalu konstan'
+            'Hanya berlaku jika besar gaya selalu konstan',
+            'Usaha ditentukan dari kemiringan (gradien) garis grafik $F$–$s$'
           ],
           correct: [0, 1, 2],
-          explanation: 'Metode luas grafik justru sangat berguna untuk gaya yang berubah-ubah.'
+          explanation: 'Metode luas grafik sangat berguna untuk gaya yang berubah-ubah; gradien grafik $F$–$s$ bukan usaha.'
         },
         {
           type: 'MCMA',
@@ -4022,7 +4026,7 @@ function buildDocContent(type, t) {
         {
           type: 'PG',
           question: 'Sebuah bola bermassa $2\\,\\text{kg}$ bergerak dengan kelajuan $6\\,\\text{m/s}$. Besar energi kinetik bola adalah...',
-          options: ['$36\\,\\text{J}$', '$12\\,\\text{J}$', '$18\\,\\text{J}$', '$72\\,\\text{J}$'],
+          options: ['$36\\,\\text{J}$', '$12\\,\\text{J}$', '$18\\,\\text{J}$', '$72\\,\\text{J}$', '$24\\,\\text{J}$'],
           correct: 0,
           explanation: '$E_k = \\frac{1}{2}(2)(6)^2 = 36\\,\\text{J}$.'
         },
@@ -4033,10 +4037,11 @@ function buildDocContent(type, t) {
             'Energi kinetiknya menjadi 4 kali lipat semula',
             'Energi kinetik sebanding dengan kuadrat kelajuan ($v^2$)',
             'Risiko bahaya benturan saat tabrakan meningkat drastis',
-            'Energi kinetiknya hanya menjadi 2 kali lipat semula'
+            'Energi kinetiknya hanya menjadi 2 kali lipat semula',
+            'Jarak pengereman tetap sama seperti sebelumnya'
           ],
           correct: [0, 1, 2],
-          explanation: 'Karena $E_k \\propto v^2$, maka $2^2 = 4$ kali lipat.'
+          explanation: 'Karena $E_k \\propto v^2$, maka $2^2 = 4$ kali lipat sehingga jarak pengereman ikut membesar 4 kali lipat.'
         },
         {
           type: 'MCMA',
@@ -4342,7 +4347,13 @@ function buildDocContent(type, t) {
         {
           type: 'PG',
           question: 'Manakah kelompok sumber energi yang <strong>seluruhnya termasuk energi terbarukan</strong>?',
-          options: ['Surya, angin, dan air', 'Batubara, minyak bumi, dan angin', 'Gas alam, surya, dan geotermal', 'Minyak bumi, batubara, dan gas alam'],
+          options: [
+            'Surya, angin, dan air',
+            'Batubara, minyak bumi, dan angin',
+            'Gas alam, surya, dan geotermal',
+            'Minyak bumi, batubara, dan gas alam',
+            'Solar, bensin, dan biomassa'
+          ],
           correct: 0,
           explanation: 'Surya, angin, dan air dapat diperbarui secara alami terus-menerus.'
         },
@@ -4353,7 +4364,8 @@ function buildDocContent(type, t) {
             'Terbentuk dari sisa organisme purba selama jutaan tahun',
             'Cadangannya terbatas dan akan habis jika dipakai terus',
             'Pembakarannya menghasilkan emisi $\\text{CO}_2$ tinggi',
-            'Tersedia melimpah tanpa batas dan bebas polusi udara'
+            'Tersedia melimpah tanpa batas dan bebas polusi udara',
+            'Dapat dipulihkan kembali hanya dalam waktu beberapa hari'
           ],
           correct: [0, 1, 2],
           explanation: 'Energi fosil bersifat terbatas dan menghasilkan emisi gas rumah kaca.'
@@ -4383,7 +4395,13 @@ function buildDocContent(type, t) {
         {
           type: 'PG',
           question: 'Gas rumah kaca utama penyumbang pemanasan global akibat pembakaran bahan bakar fosil di kendaraan dan PLTU adalah...',
-          options: ['Karbon dioksida ($\\text{CO}_2$)', 'Oksigen ($\\text{O}_2$)', 'Nitrogen ($\\text{N}_2$)', 'Hidrogen ($\\text{H}_2$)'],
+          options: [
+            'Karbon dioksida ($\\text{CO}_2$)',
+            'Oksigen ($\\text{O}_2$)',
+            'Nitrogen ($\\text{N}_2$)',
+            'Hidrogen ($\\text{H}_2$)',
+            'Helium ($\\text{He}$)'
+          ],
           correct: 0,
           explanation: 'Pembakaran fosil melepaskan $\\text{CO}_2$ berlebih yang memerangkap panas di atmosfer.'
         },
@@ -4394,10 +4412,11 @@ function buildDocContent(type, t) {
             'Mencairnya es di daerah kutub',
             'Kenaikan permukaan air laut',
             'Meningkatnya cuaca ekstrem dan suhu rata-rata bumi',
-            'Menurunnya suhu udara seluruh dunia secara drastis'
+            'Menurunnya suhu udara seluruh dunia secara drastis',
+            'Luas lapisan es kutub semakin melebar setiap tahun'
           ],
           correct: [0, 1, 2],
-          explanation: 'Pemanasan global menaikkan suhu rata-rata bumi.'
+          explanation: 'Pemanasan global menaikkan suhu rata-rata bumi dan mencairkan es kutub.'
         },
         {
           type: 'MCMA',
@@ -4424,7 +4443,7 @@ function buildDocContent(type, t) {
         {
           type: 'PG',
           question: 'Sebuah panel surya seluas $2\\,\\text{m}^2$ menerima intensitas cahaya matahari $1000\\,\\text{W/m}^2$. Jika efisiensi panel $20\\%$, maka daya listrik keluarannya adalah...',
-          options: ['$400\\,\\text{W}$', '$200\\,\\text{W}$', '$2000\\,\\text{W}$', '$1000\\,\\text{W}$'],
+          options: ['$400\\,\\text{W}$', '$200\\,\\text{W}$', '$2000\\,\\text{W}$', '$1000\\,\\text{W}$', '$800\\,\\text{W}$'],
           correct: 0,
           explanation: '$P_{\\text{in}} = 1000 \\times 2 = 2000\\,\\text{W}$; $P_{\\text{out}} = 20\\% \\times 2000 = 400\\,\\text{W}$.'
         },
@@ -4435,7 +4454,8 @@ function buildDocContent(type, t) {
             'Panel surya (sel fotovoltaik) penangkap cahaya',
             'Inverter pengubah arus DC menjadi AC',
             'Baterai penyimpan energi listrik',
-            'Cerobong asap pembakar batubara'
+            'Cerobong asap pembakar batubara',
+            'Ketel uap (boiler) berbahan bakar solar'
           ],
           correct: [0, 1, 2],
           explanation: 'PLTS ramah lingkungan dan tidak memiliki proses pembakaran.'
@@ -4755,6 +4775,394 @@ function buildDocContent(type, t) {
       ]
     };
 
+    // Bank soal KHUSUS Tes Sumatif (soal berbeda dari Kuis, indikator sama, PG & PGK tepat 5 opsi A–E)
+    const SUMATIF_TKA_DB = {
+      1: [
+        {
+          type: 'PG',
+          question: 'Seorang peneliti merumuskan teori pemuaian zat padat setelah melakukan serangkaian eksperimen di laboratorium. Teori pemuaian yang dihasilkan tersebut merupakan wujud hakikat fisika sebagai...',
+          options: ['Produk', 'Proses', 'Sikap', 'Variabel', 'Hipotesis'],
+          correct: 0,
+          explanation: 'Teori, hukum, konsep, dan prinsip yang telah teruji kebenarannya termasuk hakikat fisika sebagai produk.'
+        },
+        {
+          type: 'PGK',
+          question: 'Manakah di antara perilaku berikut yang mencerminkan <strong>fisika sebagai sikap ilmiah</strong>? (Pilih semua yang benar)',
+          options: [
+            'Mengakui kesalahan pengukuran tanpa memanipulasi angka',
+            'Rumus energi potensial gravitasi $E_p = mgh$',
+            'Rasa ingin tahu yang tinggi terhadap fenomena alam sekitar',
+            'Mengukur suhu air menggunakan termometer raksa',
+            'Bersikap objektif dan tidak memihak saat menarik kesimpulan'
+          ],
+          correct: [0, 2, 4],
+          explanation: 'Jujur, rasa ingin tahu, dan objektif adalah sikap ilmiah. Rumus adalah produk, sedangkan mengukur adalah proses.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan kebenaran pernyataan berikut mengenai hakikat fisika!',
+          statements: [
+            { text: 'Menganalisis grafik hasil percobaan termasuk fisika sebagai proses.', answer: 'Benar' },
+            { text: 'Hukum Archimedes adalah contoh fisika sebagai sikap ilmiah.', answer: 'Salah' },
+            { text: 'Ketelitian saat membaca skala alat ukur mencerminkan sikap ilmiah.', answer: 'Benar' }
+          ],
+          explanation: 'Hukum Archimedes termasuk produk fisika, bukan sikap ilmiah.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan pilar hakikat fisika berikut dengan contoh yang sesuai:',
+          pairs: [
+            { left: 'Produk', right: 'Teori relativitas & Hukum Newton' },
+            { left: 'Proses', right: 'Merancang percobaan & mengolah data' },
+            { left: 'Sikap', right: 'Objektif, kritis, & bertanggung jawab' }
+          ],
+          explanation: 'Ketiga pilar ini merupakan kesatuan dalam mempelajari fisika.'
+        }
+      ],
+      2: [
+        {
+          type: 'PG',
+          question: 'Dalam penelitian "Pengaruh panjang tali terhadap periode ayunan bandul sederhana", besaran yang diamati/diukur sebagai hasil percobaan adalah...',
+          options: ['Periode ayunan bandul', 'Panjang tali bandul', 'Massa beban bandul', 'Sudut simpangan awal', 'Jenis benang yang digunakan'],
+          correct: 0,
+          explanation: 'Variabel terikat adalah besaran yang diukur atau diamati perubahannya akibat perlakuan variabel bebas, yaitu periode ayunan.'
+        },
+        {
+          type: 'PGK',
+          question: 'Pilih tindakan yang <strong>BENAR</strong> terkait Keselamatan Kerja (K3) saat praktikum di laboratorium!',
+          options: [
+            'Menggunakan jas laboratorium dan sepatu tertutup',
+            'Mencium zat kimia secara langsung dari mulut botol',
+            'Memastikan tangan kering saat menyentuh stopkontak listrik',
+            'Membersihkan meja praktikum setelah selesai digunakan',
+            'Meninggalkan pembakar spiritus menyala tanpa pengawasan'
+          ],
+          correct: [0, 2, 3],
+          explanation: 'Mencium zat kimia langsung dan meninggalkan api menyala sangat berbahaya dan melanggar aturan K3.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar atau Salah mengenai metode ilmiah berikut:',
+          statements: [
+            { text: 'Langkah pertama metode ilmiah adalah melakukan observasi atau merumuskan masalah.', answer: 'Benar' },
+            { text: 'Variabel bebas harus dijaga selalu sama pada setiap pengujian.', answer: 'Salah' },
+            { text: 'Kesimpulan disusun berdasarkan data hasil eksperimen, bukan dugaan.', answer: 'Benar' }
+          ],
+          explanation: 'Variabel yang dijaga tetap sama adalah variabel kontrol, sedangkan variabel bebas sengaja diubah.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan komponen metode ilmiah berikut dengan fungsinya:',
+          pairs: [
+            { left: 'Hipotesis', right: 'Dugaan sementara sebelum uji coba' },
+            { left: 'Variabel Terikat', right: 'Hasil yang diukur dalam eksperimen' },
+            { left: 'Variabel Kontrol', right: 'Faktor yang dibuat konstan' }
+          ],
+          explanation: 'Metode ilmiah memastikan hasil penelitian sistematis dan dapat diuji ulang.'
+        }
+      ],
+      3: [
+        {
+          type: 'PG',
+          question: 'Pasangan besaran pokok beserta satuan Sistem Internasional (SI) yang TEPAT di bawah ini adalah...',
+          options: ['Massa – Kilogram (kg)', 'Panjang – Kilometer (km)', 'Waktu – Jam (h)', 'Suhu – Fahrenheit (°F)', 'Kuat arus – Miliampere (mA)'],
+          correct: 0,
+          explanation: 'Satuan SI untuk massa adalah kilogram (kg), panjang meter (m), waktu sekon (s), suhu Kelvin (K), dan kuat arus Ampere (A).'
+        },
+        {
+          type: 'PGK',
+          question: 'Manakah yang termasuk kelompok <strong>besaran pokok dalam SI</strong>?',
+          options: ['Waktu', 'Gaya', 'Massa', 'Suhu', 'Energi'],
+          correct: [0, 2, 3],
+          explanation: 'Gaya (N) dan energi (J) adalah besaran turunan, sedangkan waktu, massa, dan suhu adalah besaran pokok.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Evaluasi pernyataan mengenai besaran dan satuan berikut:',
+          statements: [
+            { text: 'Kilogram adalah satuan SI untuk besaran massa.', answer: 'Benar' },
+            { text: 'Kecepatan termasuk ke dalam tujuh besaran pokok SI.', answer: 'Salah' },
+            { text: 'Stopwatch digunakan untuk mengukur besaran waktu.', answer: 'Benar' }
+          ],
+          explanation: 'Kecepatan adalah besaran turunan yang diturunkan dari panjang dan waktu.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan besaran pokok SI berikut dengan alat ukurnya:',
+          pairs: [
+            { left: 'Massa (kg)', right: 'Neraca Ohaus' },
+            { left: 'Waktu (s)', right: 'Stopwatch' },
+            { left: 'Panjang (m)', right: 'Mikrometer sekrup' }
+          ],
+          explanation: 'Alat ukur dipilih sesuai jenis besaran dan ketelitian yang dibutuhkan.'
+        }
+      ],
+      21: [
+        {
+          type: 'PG',
+          question: 'Sebuah peti ditarik gaya $40\\,\\text{N}$ membentuk sudut $60^\\circ$ terhadap lantai mendatar sejauh $5\\,\\text{m}$ ($\\cos 60^\\circ = 0,5$). Besar usaha yang dilakukan adalah...',
+          options: ['$100\\,\\text{J}$', '$200\\,\\text{J}$', '$50\\,\\text{J}$', '$0\\,\\text{J}$', '$150\\,\\text{J}$'],
+          correct: 0,
+          explanation: '$W = F \\cdot s \\cdot \\cos 60^\\circ = 40 \\times 5 \\times 0,5 = 100\\,\\text{J}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Keadaan manakah yang menyebabkan <strong>usaha fisika sama dengan NOL ($W = 0$)</strong>?',
+          options: [
+            'Mendorong mobil mogok sekuat tenaga tetapi tidak bergerak',
+            'Menjinjing tas buku sambil berjalan lurus di lantai datar',
+            'Menarik kotak kayu sejajar lantai hingga bergeser 4 m',
+            'Arah gaya tegak lurus dengan arah perpindahan benda',
+            'Mengangkat ember air dari lantai ke atas meja'
+          ],
+          correct: [0, 1, 3],
+          explanation: 'Usaha bernilai nol bila perpindahan nol ($s=0$) atau sudut gaya terhadap perpindahan $90^\\circ$.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah untuk pernyataan mengenai usaha:',
+          statements: [
+            { text: 'Gaya pengereman mobil melakukan usaha negatif karena berlawanan arah gerak.', answer: 'Benar' },
+            { text: 'Satuan usaha dalam SI adalah Newton.', answer: 'Salah' },
+            { text: 'Usaha maksimum terjadi saat arah gaya searah perpindahan ($\\theta = 0^\\circ$).', answer: 'Benar' }
+          ],
+          explanation: 'Satuan usaha adalah Joule (J), sedangkan Newton adalah satuan gaya.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan sudut gaya $\\theta$ dengan hasil usahanya:',
+          pairs: [
+            { left: '$\\theta = 0^\\circ$', right: '$W = +F \\cdot s$ (positif)' },
+            { left: '$\\theta = 90^\\circ$', right: '$W = 0$ (nol)' },
+            { left: '$\\theta = 180^\\circ$', right: '$W = -F \\cdot s$ (negatif)' }
+          ],
+          explanation: 'Nilai $\\cos\\theta$ menentukan tanda positif, nol, atau negatif pada usaha.'
+        }
+      ],
+      22: [
+        {
+          type: 'PG',
+          question: 'Dua gaya berlawanan arah, $F_1 = 60\\,\\text{N}$ ke kanan dan $F_2 = 35\\,\\text{N}$ ke kiri, bekerja pada meja yang bergeser $4\\,\\text{m}$ ke kanan. Usaha totalnya adalah...',
+          options: ['$100\\,\\text{J}$', '$380\\,\\text{J}$', '$240\\,\\text{J}$', '$140\\,\\text{J}$', '$25\\,\\text{J}$'],
+          correct: 0,
+          explanation: '$F_{\\text{net}} = 60 - 35 = 25\\,\\text{N}$, sehingga $W = 25 \\times 4 = 100\\,\\text{J}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Pernyataan yang <strong>TEPAT</strong> mengenai grafik gaya ($F$) terhadap perpindahan ($s$) adalah...',
+          options: [
+            'Besar usaha dihitung dari luas daerah di bawah kurva $F$–$s$',
+            'Daerah di atas sumbu-$s$ menyatakan usaha positif',
+            'Daerah di bawah sumbu-$s$ menyatakan usaha negatif',
+            'Metode grafik tidak dapat digunakan untuk gaya yang berubah',
+            'Usaha dicari dengan membagi sumbu vertikal dengan sumbu horizontal'
+          ],
+          correct: [0, 1, 2],
+          explanation: 'Luas grafik $F$–$s$ justru sangat efektif untuk menghitung usaha oleh gaya yang berubah-ubah.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Periksa pernyataan usaha pada grafik $F$–$s$ berikut:',
+          statements: [
+            { text: 'Gaya naik linear dari 0 ke 30 N sejauh $4\\,\\text{m}$ menghasilkan usaha $60\\,\\text{J}$.', answer: 'Benar' },
+            { text: 'Usaha total adalah jumlah aljabar usaha dari tiap gaya.', answer: 'Benar' },
+            { text: 'Jika luas di atas dan di bawah sumbu-$s$ sama besar, usaha total bernilai negatif.', answer: 'Salah' }
+          ],
+          explanation: 'Jika luas positif dan negatif sama besar, usaha totalnya bernilai nol.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan bentuk bangun pada grafik $F$–$s$ dengan rumus luasnya:',
+          pairs: [
+            { left: 'Persegi panjang', right: 'Panjang × Lebar' },
+            { left: 'Segitiga', right: '$\\frac{1}{2} \\times \\text{alas} \\times \\text{tinggi}$' },
+            { left: 'Trapesium', right: '$\\frac{1}{2}(a + b) \\times t$' }
+          ],
+          explanation: 'Usaha total dari grafik sama dengan jumlah luas bangun di bawah kurva.'
+        }
+      ],
+      23: [
+        {
+          type: 'PG',
+          question: 'Sebuah sepeda motor dan pengendaranya bermassa total $100\\,\\text{kg}$ melaju dengan kelajuan $4\\,\\text{m/s}$. Energi kinetiknya adalah...',
+          options: ['$800\\,\\text{J}$', '$400\\,\\text{J}$', '$1600\\,\\text{J}$', '$200\\,\\text{J}$', '$1000\\,\\text{J}$'],
+          correct: 0,
+          explanation: '$E_k = \\frac{1}{2}(100)(4)^2 = 50 \\times 16 = 800\\,\\text{J}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Apabila kelajuan mobil ditingkatkan menjadi <strong>3 kali lipat</strong> semula (massa tetap), akibatnya adalah...',
+          options: [
+            'Energi kinetiknya meningkat menjadi 9 kali semula',
+            'Energi kinetik berbanding lurus dengan kuadrat kelajuan ($v^2$)',
+            'Dibutuhkan gaya atau jarak pengereman yang jauh lebih besar',
+            'Energi kinetiknya naik menjadi 3 kali lipat saja',
+            'Energi kinetiknya tidak berubah karena massa tetap'
+          ],
+          correct: [0, 1, 2],
+          explanation: 'Karena $E_k \\propto v^2$, kenaikan kelajuan 3× menyebabkan energi kinetik naik $3^2 = 9$×.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah mengenai energi kinetik:',
+          statements: [
+            { text: 'Benda yang bergerak lebih cepat memiliki energi kinetik lebih besar.', answer: 'Benar' },
+            { text: 'Energi kinetik termasuk besaran vektor yang memiliki arah.', answer: 'Salah' },
+            { text: 'Jika massa benda menjadi setengahnya (kelajuan tetap), $E_k$ menjadi setengahnya.', answer: 'Benar' }
+          ],
+          explanation: 'Energi kinetik adalah besaran skalar sehingga hanya memiliki nilai tanpa arah.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan perubahan besaran dengan perubahan energi kinetiknya:',
+          pairs: [
+            { left: 'Massa 3×, $v$ tetap', right: '$E_k$ menjadi 3×' },
+            { left: 'Massa tetap, $v$ 2×', right: '$E_k$ menjadi 4×' },
+            { left: 'Massa tetap, $v$ 4×', right: '$E_k$ menjadi 16×' }
+          ],
+          explanation: 'Massa berpengaruh linear, sedangkan kelajuan berpengaruh kuadrat.'
+        }
+      ],
+      31: [
+        {
+          type: 'PG',
+          question: 'Kelompok sumber energi berikut yang <strong>seluruhnya tergolong energi terbarukan</strong> adalah...',
+          options: [
+            'Geotermal, biomassa, dan angin',
+            'Batubara, air, dan surya',
+            'Minyak bumi, gas alam, dan biomassa',
+            'Solar, bensin, dan batubara',
+            'Gas alam, nuklir, dan minyak bumi'
+          ],
+          correct: 0,
+          explanation: 'Geotermal, biomassa, dan angin merupakan sumber energi terbarukan yang ramah lingkungan.'
+        },
+        {
+          type: 'PGK',
+          question: 'Ciri-ciri utama dari <strong>energi tak terbarukan (fosil)</strong> meliputi...',
+          options: [
+            'Proses pembentukannya memakan waktu jutaan tahun',
+            'Persediaannya di alam terbatas dan bisa habis',
+            'Menghasilkan emisi karbon saat dibakar',
+            'Tidak pernah habis meskipun digunakan terus-menerus',
+            'Sama sekali tidak mencemari udara'
+          ],
+          correct: [0, 1, 2],
+          explanation: 'Energi fosil bersifat terbatas dan menghasilkan gas rumah kaca saat dibakar.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah untuk konsep transisi energi:',
+          statements: [
+            { text: 'Pemanfaatan panel surya membantu mengurangi ketergantungan pada energi fosil.', answer: 'Benar' },
+            { text: 'Batubara dapat diperbarui kembali dalam waktu beberapa bulan.', answer: 'Salah' },
+            { text: 'Penghematan listrik merupakan bagian dari menjaga kelestarian lingkungan.', answer: 'Benar' }
+          ],
+          explanation: 'Batubara memerlukan proses geologis jutaan tahun untuk terbentuk.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan contoh sumber energi dengan jenisnya:',
+          pairs: [
+            { left: 'Minyak Bumi & Batubara', right: 'Energi Tak Terbarukan' },
+            { left: 'Surya & Angin', right: 'Energi Terbarukan' },
+            { left: 'Beralih ke PLTS', right: 'Upaya Transisi Energi' }
+          ],
+          explanation: 'Transisi ke energi terbarukan penting untuk mengurangi emisi.'
+        }
+      ],
+      32: [
+        {
+          type: 'PG',
+          question: 'Gas rumah kaca yang paling banyak dilepaskan dari asap kendaraan bermotor dan pembakaran batubara di PLTU adalah...',
+          options: [
+            'Karbon dioksida ($\\text{CO}_2$)',
+            'Nitrogen ($\\text{N}_2$)',
+            'Oksigen ($\\text{O}_2$)',
+            'Argon ($\\text{Ar}$)',
+            'Neon ($\\text{Ne}$)'
+          ],
+          correct: 0,
+          explanation: 'Pembakaran bahan bakar fosil menghasilkan gas karbon dioksida ($\\text{CO}_2$) yang memicu pemanasan global.'
+        },
+        {
+          type: 'PGK',
+          question: 'Dampak pemanasan global yang dirasakan di berbagai belahan bumi adalah...',
+          options: [
+            'Meningkatnya suhu rata-rata permukaan bumi',
+            'Mencairnya gletser dan lapisan es kutub',
+            'Permukaan air laut semakin naik',
+            'Suhu bumi turun drastis setiap dekade',
+            'Musim hujan dan kemarau menjadi sangat stabil'
+          ],
+          correct: [0, 1, 2],
+          explanation: 'Pemanasan global memicu kenaikan suhu, es mencair, naiknya air laut, serta cuaca ekstrem.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah mengenai efek rumah kaca:',
+          statements: [
+            { text: 'Tanpa efek rumah kaca alami, suhu bumi akan terlalu dingin untuk dihuni.', answer: 'Benar' },
+            { text: 'Menggunakan transportasi umum memperbesar jejak karbon per orang.', answer: 'Salah' },
+            { text: 'Penumpukan $\\text{CO}_2$ menyebabkan panas terperangkap di atmosfer.', answer: 'Benar' }
+          ],
+          explanation: 'Transportasi umum justru menekan jejak karbon per penumpang dibanding kendaraan pribadi.'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan istilah perubahan iklim berikut dengan pengertiannya:',
+          pairs: [
+            { left: 'Karbon Dioksida ($\\text{CO}_2$)', right: 'Gas Rumah Kaca Utama' },
+            { left: 'Jejak Karbon', right: 'Total emisi dari aktivitas harian' },
+            { left: 'Pemanasan Global', right: 'Kenaikan suhu rata-rata bumi' }
+          ],
+          explanation: 'Mengurangi emisi karbon dapat dilakukan dari kebiasaan sehari-hari.'
+        }
+      ],
+      33: [
+        {
+          type: 'PG',
+          question: 'Sebuah panel surya seluas $4\\,\\text{m}^2$ menerima intensitas cahaya matahari $1000\\,\\text{W/m}^2$. Jika efisiensi panel $15\\%$, daya listrik yang dihasilkan adalah...',
+          options: ['$600\\,\\text{W}$', '$400\\,\\text{W}$', '$4000\\,\\text{W}$', '$1500\\,\\text{W}$', '$300\\,\\text{W}$'],
+          correct: 0,
+          explanation: '$P_{\\text{in}} = 1000 \\times 4 = 4000\\,\\text{W}$; $P_{\\text{out}} = 15\\% \\times 4000 = 600\\,\\text{W}$.'
+        },
+        {
+          type: 'PGK',
+          question: 'Komponen penting yang terdapat pada instalasi <strong>PLTS (Pembangkit Listrik Tenaga Surya)</strong> adalah...',
+          options: [
+            'Modul surya (fotovoltaik)',
+            'Inverter pengubah DC menjadi AC',
+            'Baterai penyimpan energi',
+            'Turbin uap pembakar batubara',
+            'Tangki bahan bakar bensin'
+          ],
+          correct: [0, 1, 2],
+          explanation: 'PLTS mengubah cahaya langsung menjadi listrik tanpa pembakaran bahan bakar fosil.'
+        },
+        {
+          type: 'MCMA',
+          question: 'Tentukan Benar/Salah mengenai cara kerja PLTS:',
+          statements: [
+            { text: 'Arus listrik yang keluar langsung dari panel surya berjenis arus searah (DC).', answer: 'Benar' },
+            { text: 'Inverter berfungsi mengubah arus AC menjadi DC.', answer: 'Salah' },
+            { text: 'Baterai menyimpan energi listrik agar tetap bisa dipakai malam hari.', answer: 'Benar' }
+          ],
+          explanation: 'Inverter mengubah arus searah (DC) dari panel/baterai menjadi arus bolak-balik (AC).'
+        },
+        {
+          type: 'MATCH',
+          question: 'Pasangkan komponen PLTS berikut dengan fungsinya:',
+          pairs: [
+            { left: 'Panel Surya', right: 'Mengubah cahaya menjadi listrik DC' },
+            { left: 'Inverter', right: 'Mengubah DC menjadi AC' },
+            { left: 'Baterai', right: 'Menyimpan cadangan listrik' }
+          ],
+          explanation: 'Sinergi ketiga komponen membuat PLTS dapat menyuplai listrik dengan stabil.'
+        }
+      ]
+    };
+
     function getQuizQuestions(pNumber) {
       if (QUIZ_TKA_DB[pNumber]) return QUIZ_TKA_DB[pNumber];
       return QUIZ_TKA_DB[1];
@@ -4852,7 +5260,7 @@ function buildDocContent(type, t) {
     function buildSumatifQuestions(rangeP, doShuffle = false) {
       const pool = [];
       rangeP.forEach(p => {
-        const qList = QUIZ_TKA_DB[p] || [];
+        const qList = SUMATIF_TKA_DB[p] || QUIZ_TKA_DB[p] || [];
         qList.forEach(q => {
           pool.push(JSON.parse(JSON.stringify(q)));
         });
